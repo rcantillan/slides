@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/06_matching_estimator_audit.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/06_matching_estimator_audit.R</header><p>Captured source; SHA-256: <code>6e3fab41effec23c8eeb1434f657cee754748cd4455c6bb689b7880f486666fc</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Cross outcome estimators while holding the active panel and design weights fixed.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>matching_estimator_audit &lt;- function(panel, designs, out) {</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>  outcomes &lt;- c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;)</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>  fit &lt;- function(d, outcome, term) {</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>    formula &lt;- as.formula(paste0(outcome, &quot; ~ &quot;, term, &quot; | user_id + t_week&quot;))</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>    model &lt;- fixest::feols(formula, d, weights = ~weight, vcov = ~user_id, fixef.rm = &quot;none&quot;,</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>                          ssc = fixest::ssc(K.fixef = &quot;none&quot;, G.adj = FALSE, t.df = &quot;conventional&quot;),</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>                          nthreads = 2L, notes = FALSE)</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>    stopifnot(nobs(model) == nrow(d))</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>    model</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>  }</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>  results &lt;- rbindlist(Map(function(design, weights) {</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>    stopifnot(!anyDuplicated(weights$user_id), all(is.finite(weights$weight)),</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>              all(weights$weight &gt; 0))</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>    d &lt;- merge(panel, weights[, .(user_id, weight)], by = &quot;user_id&quot;)</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>    stopifnot(!anyNA(d[, ..outcomes]), d[, uniqueN(t_week), by = treated][, all(V1 == 52L)])</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>    pre_post &lt;- d[, .(both_periods = uniqueN(post) == 2L), by = .(user_id, treated)]</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a></span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>    # Match the pooled estimator&#x27;s equal weighting of weeks within each group and period.</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>    weekly &lt;- d[, lapply(.SD, weighted.mean, w = weight), by = .(treated, post, t_week),</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>                .SDcols = outcomes]</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>    period_means &lt;- weekly[, lapply(.SD, mean), by = .(treated, post), .SDcols = outcomes]</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>    pooled &lt;- period_means[order(post), lapply(.SD, diff), by = treated, .SDcols = outcomes]</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a></span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>    rbindlist(lapply(outcomes, function(outcome) {</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>      model &lt;- fit(d, outcome, &quot;treated:post&quot;)</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>      ci &lt;- confint(model)[&quot;treated:post&quot;, ]</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>      data.table(design = design, outcome = outcome, rows = nrow(d),</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>                 treated_users = pre_post[treated == 1L, .N],</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>                 control_users = pre_post[treated == 0L, .N],</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>                 treated_both_periods = pre_post[treated == 1L &amp; both_periods, .N],</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>                 control_both_periods = pre_post[treated == 0L &amp; both_periods, .N],</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>                 pooled = pooled[treated == 1L][[outcome]] - pooled[treated == 0L][[outcome]],</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>                 twfe = unname(coef(model)[&quot;treated:post&quot;]), twfe_low = ci[[1L]], twfe_high = ci[[2L]])</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>    }))</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>  }, names(designs), designs))</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>  psm &lt;- fread(file.path(out, &quot;policy_revision_matched_average.csv&quot;),</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>               colClasses = c(design = &quot;character&quot;))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>  psm &lt;- psm[design %chin% sub(&quot;^PSM &quot;, &quot;&quot;, grep(&quot;^PSM &quot;, names(designs), value = TRUE))]</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>  psm[, design := paste(&quot;PSM&quot;, design)]</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>  cem &lt;- fread(file.path(out, &quot;cem_main_bands_average.csv&quot;))[</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>    design %chin% setdiff(names(designs), psm$design)]</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>  unmatched &lt;- fread(file.path(out, &quot;policy_revision_unmatched_average.csv&quot;))[</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>    specification == &quot;No activity adjustment&quot;]</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>  reference &lt;- rbindlist(list(psm, cem, unmatched), use.names = TRUE, fill = TRUE)[</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>    , .(design, outcome, estimate, ci_low, ci_high)]</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>  stopifnot(!anyDuplicated(reference, by = c(&quot;design&quot;, &quot;outcome&quot;)))</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>  results &lt;- results[reference, on = .(design, outcome)]</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>  stopifnot(nrow(results) == length(designs) * length(outcomes),</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>            all(abs(results$pooled - results$estimate) &lt; 1e-8))</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>  results[, `:=`(estimate = NULL, pooled_low = ci_low, pooled_high = ci_high,</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>                 ci_low = NULL, ci_high = NULL)]</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>  fwrite(results, file.path(out, &quot;matching_estimator_audit.csv&quot;))</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a></span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>  # The main weekly comparison uses the same fixed effects and matching weights.</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a>  weekly_designs &lt;- designs[!grepl(&quot;^PSM &quot;, names(designs)) | names(designs) == &quot;PSM 0.30&quot;]</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>  event_studies &lt;- rbindlist(Map(function(design, weights) {</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>    d &lt;- merge(panel, weights[, .(user_id, weight)], by = &quot;user_id&quot;)</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>    rbindlist(lapply(outcomes, function(outcome) {</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>      model &lt;- fit(d, outcome, &quot;i(t_week, treated, ref = -1)&quot;)</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>      beta &lt;- coef(model)</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>      weeks &lt;- as.integer(sub(&quot;^t_week::(-?[0-9]+):treated$&quot;, &quot;\\1&quot;, names(beta)))</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>      stopifnot(setequal(weeks, c(-26L:-2L, 1L:26L)))</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>      ci &lt;- confint(model)</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>      data.table(design = design, outcome = outcome, t_week = weeks, estimate = unname(beta),</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>                 ci_low = ci[, 1L], ci_high = ci[, 2L])</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>    }))</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a>  }, names(weekly_designs), weekly_designs))</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>  fwrite(event_studies, file.path(out, &quot;matching_twfe_weekly.csv&quot;))</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a></span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a>  pooled_weekly &lt;- rbindlist(Map(function(design, weights) {</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>    d &lt;- merge(panel, weights[, .(user_id, weight)], by = &quot;user_id&quot;)</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>    d[, share := weight / sum(weight), by = .(treated, t_week)]</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>    rbindlist(lapply(outcomes, function(outcome) {</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>      d[, mean_y := sum(share * get(outcome)), by = .(treated, t_week)]</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>      d[, score := (2 * treated - 1) * share * (get(outcome) - mean_y)]</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>      gap &lt;- unique(d[, .(t_week, treated, mean_y)])[</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>        , .(gap = mean_y[treated == 1L] - mean_y[treated == 0L]), by = t_week]</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>      pre_gap &lt;- gap[t_week &lt; 0L, mean(gap)]</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>      influence &lt;- d[, .(score = sum(score)), by = .(user_id, t_week)]</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>      baseline &lt;- influence[t_week &lt; 0L, .(pre_score = sum(score) / 26), by = user_id]</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>      baseline_ss &lt;- sum(baseline$pre_score^2)</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>      influence[baseline, on = &quot;user_id&quot;, pre_score := i.pre_score]</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>      influence[is.na(pre_score), pre_score := 0]</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>      # Subtract the baseline influence on the same user, including for pre weeks.</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>      errors &lt;- influence[, .(se = sqrt(baseline_ss + sum(score^2 - 2 * score * pre_score))),</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>                          by = t_week]</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>      z &lt;- gap[errors, on = &quot;t_week&quot;]</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>      z[, .(design, outcome, t_week, estimate = gap - pre_gap,</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>            ci_low = gap - pre_gap - qnorm(.975) * se,</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>            ci_high = gap - pre_gap + qnorm(.975) * se)]</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>    }))</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>  }, names(weekly_designs), weekly_designs))</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>  checks &lt;- pooled_weekly[t_week &gt; 0L, .(weekly_mean = mean(estimate)), by = .(design, outcome)]</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>  checks &lt;- results[checks, on = .(design, outcome)]</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>  stopifnot(nrow(pooled_weekly) == length(weekly_designs) * length(outcomes) * 52L,</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>            all(abs(checks$weekly_mean - checks$pooled) &lt; 1e-10))</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>  fwrite(pooled_weekly, file.path(out, &quot;matching_pooled_weekly.csv&quot;))</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a>}</span></pre></html>

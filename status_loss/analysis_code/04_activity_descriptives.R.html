@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/04_activity_descriptives.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/04_activity_descriptives.R</header><p>Captured source; SHA-256: <code>9537aa685173853eb1726b3330dd9b48aa4c142dfc24efc03287757ed878ca1e</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Describe the saved activity panel; do not read the raw data or fit models.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>library(data.table)</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>library(ggplot2)</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a></span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a># Set the input and output folders.</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>ROOT &lt;- &quot;/home/rober/Documents/RA/status_loss&quot;</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>DATA_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>OUT_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;outputs&quot;, &quot;reviewed&quot;, &quot;activity_descriptives&quot;)</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a></span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a># Load the weekly panel and the full eligible user population saved by 03.</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>panel &lt;- readRDS(file.path(DATA_DIR, &quot;activity_panel.rds&quot;))</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>users &lt;- fread(file.path(DATA_DIR, &quot;activity_users.csv&quot;))</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a># Count eligible users separately from users with observed activity in the window.</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>sample &lt;- users[, .(eligible_users = .N), by = treated]</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>active_sample &lt;- panel[, .(active_users = uniqueN(user_id), active_user_weeks = .N), by = treated]</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>sample &lt;- merge(sample, active_sample, by = &quot;treated&quot;, all.x = TRUE)</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>fwrite(sample, file.path(OUT_DIR, &quot;sample.csv&quot;))</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a></span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a># Describe every activity measure in a long table to avoid repeated calculation code.</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>variables &lt;- c(&quot;q&quot;, &quot;a&quot;, &quot;aa&quot;, &quot;c&quot;, &quot;q_log&quot;, &quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;,</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>               &quot;weekly_activity_volume&quot;, &quot;days_all&quot;, &quot;days_questions_answers&quot;, &quot;days_questions_comments&quot;)</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a></span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a># Use a common numeric type when combining counts and transformed values in one column.</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>for (variable in variables) {</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>  panel[, (variable) := as.numeric(get(variable))]</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>}</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>activity &lt;- melt(panel, id.vars = c(&quot;user_id&quot;, &quot;t_week&quot;, &quot;treated&quot;),</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>                 measure.vars = variables, variable.name = &quot;outcome&quot;, value.name = &quot;value&quot;)</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a></span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a># Label observations before and after the announcement.</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>activity[, period := ifelse(t_week &lt; 0, &quot;pre&quot;, &quot;post&quot;)]</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a></span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a># Give every observed active user-week equal weight, matching the original descriptives.</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>weekly &lt;- activity[, .(mean = mean(value), sd = sd(value), n_users = .N),</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>                   by = .(treated, t_week, outcome)][order(outcome, treated, t_week)]</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>period &lt;- activity[, .(mean = mean(value), sd = sd(value), n_user_weeks = .N,</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>                      n_users = uniqueN(user_id)), by = .(treated, period, outcome)]</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a></span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a># Save the descriptive tables for later reports and figures.</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>fwrite(weekly, file.path(OUT_DIR, &quot;weekly.csv&quot;))</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>fwrite(period, file.path(OUT_DIR, &quot;period.csv&quot;))</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a></span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a># Use the same ink, terracotta, cream and muted gray as the recent presentation.</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>ink &lt;- &quot;#123E49&quot;</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>terracotta &lt;- &quot;#B9543E&quot;</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>cream &lt;- &quot;#FAF8F2&quot;</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>muted &lt;- &quot;#67767A&quot;</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a></span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a># Give the three activity outcomes readable labels and a fixed panel order.</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>figure_data &lt;- copy(weekly[outcome %in% c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;)])</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>figure_data[, outcome_label := factor(outcome, levels = c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;),</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>                                       labels = c(&quot;Answers&quot;, &quot;Accepted answers&quot;, &quot;Comments&quot;))]</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>figure_data[, group_label := factor(treated, levels = c(0, 1), labels = c(&quot;Control&quot;, &quot;Treated&quot;))]</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a># Draw the periods separately so lines do not bridge the announcement date.</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>figure_data[, period := ifelse(t_week &lt; 0, &quot;pre&quot;, &quot;post&quot;)]</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a># Adapt the horizontal axis to the weeks included in the saved data.</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>week_breaks &lt;- unique(round(seq(min(figure_data$t_week), max(figure_data$t_week), length.out = 5)))</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a># Show observed weekly means; each outcome keeps its own vertical scale.</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>figure &lt;- ggplot(figure_data, aes(t_week, mean, color = group_label,</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>                                  group = interaction(group_label, period))) +</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>  geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = muted, linewidth = 0.5) +</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>  geom_line(linewidth = 0.9) +</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a>  geom_point(size = 1.25, alpha = 0.9) +</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>  facet_wrap(~outcome_label, scales = &quot;free_y&quot;, nrow = 1) +</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>  scale_color_manual(values = c(&quot;Control&quot; = ink, &quot;Treated&quot; = terracotta)) +</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a>  scale_x_continuous(breaks = week_breaks, expand = expansion(mult = 0.025)) +</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>  scale_y_continuous(expand = expansion(mult = c(0.08, 0.12))) +</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>  labs(title = &quot;Activity before and after the announcement&quot;,</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>       subtitle = &quot;Weekly averages among users with observed activity&quot;,</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>       x = &quot;Weeks from announcement&quot;, y = &quot;Mean log(1 + count)&quot;, color = NULL,</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>       caption = &quot;Separate vertical scale for each outcome. Week 0 marks the policy announcement.&quot;) +</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>  theme_minimal(base_family = &quot;Noto Sans&quot;, base_size = 13) +</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>  theme(text = element_text(color = ink),</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>        plot.title = element_text(face = &quot;bold&quot;, size = 19, margin = margin(b = 7)),</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>        plot.subtitle = element_text(color = muted, size = 12, margin = margin(b = 18)),</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>        plot.title.position = &quot;plot&quot;,</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>        plot.caption = element_text(color = muted, size = 10, hjust = 0, margin = margin(t = 12)),</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>        plot.caption.position = &quot;plot&quot;,</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>        strip.text = element_text(face = &quot;bold&quot;, size = 13, hjust = 0, margin = margin(b = 12)),</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>        axis.text = element_text(color = ink, size = 10.5),</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>        axis.title.x = element_text(margin = margin(t = 10)),</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>        axis.title.y = element_text(margin = margin(r = 10)),</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>        panel.grid.minor = element_blank(),</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>        panel.grid.major.x = element_blank(),</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>        panel.grid.major.y = element_line(color = &quot;#E2E5DF&quot;, linewidth = 0.35),</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>        panel.spacing = grid::unit(1.5, &quot;lines&quot;),</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>        legend.position = &quot;bottom&quot;,</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>        legend.text = element_text(size = 11),</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>        legend.key.width = grid::unit(1.8, &quot;lines&quot;),</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>        plot.background = element_rect(fill = cream, color = NA),</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>        panel.background = element_rect(fill = cream, color = NA),</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>        legend.background = element_rect(fill = cream, color = NA),</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>        plot.margin = margin(18, 22, 14, 18))</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a></span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a># Save a high-resolution figure with the presentation&#x27;s cream background.</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a>ggsave(file.path(OUT_DIR, &quot;weekly_activity.png&quot;), figure, width = 12.5, height = 5,</span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a>       dpi = 240, bg = cream)</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a></span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a># Save the available weeks so the descriptive window is visible.</span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a>fwrite(unique(panel[, .(t_week)])[order(t_week)], file.path(OUT_DIR, &quot;observed_weeks.csv&quot;))</span></pre></html>

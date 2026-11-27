@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/06_matching_attgt.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/06_matching_attgt.R</header><p>Captured source; SHA-256: <code>faa9f479832d0e2c17c88d663ea0955ba1c4b77a11a561c51814102136aea90e</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Apply the original group-time specification to every matching design.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>matching_attgt &lt;- function(panel, designs, out) {</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>  jobs &lt;- CJ(design = names(designs), outcome = c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;))</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>  fit_one &lt;- function(i) {</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>    design &lt;- jobs$design[[i]]</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>    outcome &lt;- jobs$outcome[[i]]</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>    weights &lt;- designs[[design]]</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>    stopifnot(!anyDuplicated(weights$user_id), all(is.finite(weights$weight)), all(weights$weight &gt; 0))</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>    d &lt;- merge(panel[, c(&quot;user_id&quot;, &quot;t_week&quot;, &quot;treated&quot;, outcome), with = FALSE],</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>               weights[, .(user_id, weight)], by = &quot;user_id&quot;)</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>    # All treated users first receive treatment in week 1. Controls are never treated.</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>    d[, first_treated_week := fifelse(treated == 1L, 1L, 0L)]</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>    stopifnot(setequal(d$t_week, c(-26L:-1L, 1L:26L)))</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>    fit &lt;- did::att_gt(yname = outcome, tname = &quot;t_week&quot;, idname = &quot;user_id&quot;,</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>                       gname = &quot;first_treated_week&quot;, data = as.data.frame(d),</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>                       weightsname = &quot;weight&quot;, allow_unbalanced_panel = TRUE,</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>                       control_group = &quot;nevertreated&quot;, base_period = &quot;varying&quot;,</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>                       est_method = &quot;dr&quot;, bstrap = FALSE, cband = FALSE)</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>    average &lt;- did::aggte(fit, type = &quot;simple&quot;)</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>    dynamic &lt;- did::aggte(fit, type = &quot;dynamic&quot;)</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>    post &lt;- dynamic$egt &gt;= 0</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>    # With a single treated cohort, the aggregate is the mean of its post weeks.</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>    stopifnot(sum(post) == 26L, all(is.finite(dynamic$att.egt)),</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>              all(is.finite(dynamic$se.egt)), is.finite(average$overall.se),</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>              abs(average$overall.att - mean(dynamic$att.egt[post])) &lt; 1e-10)</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>    message(design, &quot; / &quot;, outcome, &quot; = &quot;, signif(average$overall.att, 5))</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>    q &lt;- qnorm(.975)</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>    list(average = data.table(design, outcome, estimate = average$overall.att,</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>                              std_error = average$overall.se, pretest_p = as.numeric(fit$Wpval)[1L],</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>                              ci_low = average$overall.att - q * average$overall.se,</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>                              ci_high = average$overall.att + q * average$overall.se),</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>         weekly = data.table(design, outcome, t_week = dynamic$egt + 1L,</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>                             estimate = dynamic$att.egt, std_error = dynamic$se.egt,</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>                             ci_low = dynamic$att.egt - q * dynamic$se.egt,</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>                             ci_high = dynamic$att.egt + q * dynamic$se.egt))</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>  }</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>  results &lt;- parallel::mclapply(seq_len(nrow(jobs)), fit_one, mc.cores = 4L)</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>  stopifnot(all(vapply(results, function(x) is.list(x) &amp;&amp; !is.null(x$average), logical(1))))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>  fwrite(rbindlist(lapply(results, `[[`, &quot;average&quot;)), file.path(out, &quot;matching_attgt_average.csv&quot;))</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>  fwrite(rbindlist(lapply(results, `[[`, &quot;weekly&quot;)), file.path(out, &quot;matching_attgt_weekly.csv&quot;))</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>}</span></pre></html>

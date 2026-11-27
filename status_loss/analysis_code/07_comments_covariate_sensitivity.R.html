@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/07_comments_covariate_sensitivity.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/07_comments_covariate_sensitivity.R</header><p>Captured source; SHA-256: <code>7b070490d751dec78e9ed8ef94aa7d0dbdc8f78c1888c3a4211e3dd016bf8741</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Compare the comments shifts on fixed training and target samples.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a># Run from the repository root: Rscript text_analysis/code/07_comments_covariate_sensitivity.R</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>suppressPackageStartupMessages({</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>  library(data.table)</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>  library(mgcv)</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>})</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>setDTthreads(1L)</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>index &lt;- jsonlite::fromJSON(&quot;text_analysis/presentation/data/full26_sources.json&quot;)</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>stopifnot(file.exists(file.path(index$shifts, &quot;VALIDATED&quot;)))</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>prep &lt;- readRDS(file.path(index$shifts, &quot;prepared.rds&quot;))</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>manifest &lt;- readRDS(file.path(index$shifts, &quot;manifest.rds&quot;))</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>source(&quot;text_analysis/code/reference_versions/05_continuous_treatment/38_relative_shift_training_target_helpers.R&quot;)</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>data &lt;- prep$data$activity</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>outcome &lt;- &quot;comments&quot;</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>baseline &lt;- &quot;base_comments&quot;</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>common &lt;- c(&quot;pre_comments&quot;, &quot;n_answers_pre&quot;, &quot;reputation_pre&quot;, &quot;tenure&quot;)</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>asking &lt;- c(&quot;n_questions_pre&quot;, &quot;pct_questions_pre&quot;)</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>specifications &lt;- list(</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>  &quot;Full history and baseline&quot; = c(prep$covariates, baseline),</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>  &quot;Four PSM covariates&quot; = common,</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>  &quot;Four PSM covariates and baseline&quot; = c(common, baseline),</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>  &quot;Four PSM covariates and prior questions&quot; = c(common, asking)</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>)</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>shifts &lt;- c(.15, .20, .25)</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>target_rows &lt;- lapply(shifts, function(shift) {</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>  which(data[[paste0(&quot;supported_&quot;, shift)]] &amp; data$rel_loss &gt; 0)</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>})</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>stopifnot(prep$window_weeks == 26L, nrow(data) == 34450L,</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>          !anyDuplicated(data$user_id), identical(lengths(target_rows), c(9066L, 5930L, 3522L)),</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>          all(complete.cases(data[, c(outcome, &quot;rel_loss&quot;, specifications[[1L]]), with = FALSE])))</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a># Use the original user draws so each reduced model can be compared with the full fit draw by draw.</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>set.seed(manifest$seed)</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>boot &lt;- replicate(manifest$draws, tabulate(sample.int(length(prep$ids), replace = TRUE),</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>                                           nbins = length(prep$ids)))</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>weights &lt;- boot[match(data$user_id, prep$ids), , drop = FALSE]</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>models &lt;- c(&quot;Nonlinear additive GAM&quot;, &quot;Linear dose with interactions&quot;)</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a></span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>fit_specification &lt;- function(specification, model) {</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>  predictors &lt;- specifications[[specification]]</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>  fit &lt;- if (model == models[1L]) {</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>    formula &lt;- reformulate(c(&quot;s(rel_loss, k = 10)&quot;, paste0(&quot;s(&quot;, predictors, &quot;, k = 6)&quot;)), outcome)</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>    gam(formula, data = data, method = &quot;REML&quot;)</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>  } else {</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>    formula &lt;- as.formula(paste(outcome, &quot;~ rel_loss * (&quot;, paste(predictors, collapse = &quot; + &quot;), &quot;)&quot;))</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>    lm(formula, data = data)</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>  }</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a></span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>  targets &lt;- lapply(target_rows, function(rows) data[rows])</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>  bases &lt;- Map(function(target, shift) relative_basis(fit, data, target, shift), targets, shifts)</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>  estimates &lt;- Map(function(target, shift) {</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>    higher_loss &lt;- copy(target)[, rel_loss := rel_loss + shift]</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>    mean(predict(fit, higher_loss) - predict(fit, target))</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a>  }, targets, shifts)</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>  estimate &lt;- unlist(estimates)</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>  y &lt;- data[[outcome]]</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>  basis &lt;- bases[[1L]]</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>  point_beta &lt;- relative_coefficients(basis, y, rep(1, nrow(data)))</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>  stopifnot(max(abs(estimate - vapply(bases, function(b) mean(b$K %*% point_beta), numeric(1)))) &lt; 1e-7)</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>  draws &lt;- vapply(seq_len(ncol(weights)), function(i) {</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>    w &lt;- weights[, i]</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>    beta &lt;- relative_coefficients(basis, y, w)</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>    vapply(seq_along(shifts), function(j)</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>      relative_target_mean(bases[[j]]$K, beta, w[target_rows[[j]]]), numeric(1))</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>  }, numeric(length(shifts)))</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a></span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>  list(estimate = estimate, draws = draws)</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>}</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a></span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>saved &lt;- fread(&quot;text_analysis/presentation/data/full26_shift_average.csv&quot;)</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>saved &lt;- saved[outcome == &quot;comments&quot; &amp; shift %in% shifts]</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>fit_grid &lt;- CJ(model = models, specification = names(specifications), sorted = FALSE)</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>fits &lt;- parallel::mclapply(seq_len(nrow(fit_grid)), function(i)</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>  fit_specification(fit_grid$specification[i], fit_grid$model[i]), mc.cores = 4L)</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>stopifnot(all(vapply(fits, function(x) is.list(x) &amp;&amp; !inherits(x, &quot;try-error&quot;), logical(1))))</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>result &lt;- rbindlist(lapply(seq_along(fits), function(i) {</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>  model_name &lt;- fit_grid$model[i]</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>  specification &lt;- fit_grid$specification[i]</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>  fit &lt;- fits[[i]]</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>  full &lt;- fits[[which(fit_grid$model == model_name &amp; fit_grid$specification == names(specifications)[1L])]]</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>  if (specification == names(specifications)[1L]) {</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>    reference &lt;- saved[model == model_name][order(shift)]</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>    stopifnot(max(abs(fit$estimate - reference$estimate)) &lt; 1e-7,</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>              max(abs(apply(fit$draws, 1L, sd) - reference$std_error)) &lt; 1e-7)</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>  }</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>  se &lt;- apply(fit$draws, 1L, sd)</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>  difference &lt;- fit$estimate - full$estimate</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>  difference_se &lt;- apply(fit$draws - full$draws, 1L, sd)</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>  data.table(model = model_name, specification, shift = shifts, training_users = nrow(data),</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>             target_users = lengths(target_rows), estimate = fit$estimate,</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>             ci_low = fit$estimate - 1.96 * se, ci_high = fit$estimate + 1.96 * se,</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>             difference_vs_full = difference, difference_low = difference - 1.96 * difference_se,</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>             difference_high = difference + 1.96 * difference_se, draws = ncol(weights))</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>}))</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>fwrite(result, &quot;text_analysis/presentation/data/continuous_comments_covariate_sensitivity.csv&quot;)</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>print(result[, .(model, specification, shift, estimate, ci_low, ci_high)])</span></pre></html>

@@ -1,0 +1,175 @@
+variable,rule,band,lower_exclusive,upper_inclusive,interval,group,users,share_within_group
+pre_comments,Distribution bands,1,-Inf,0,"(-Inf,   0]",No status loss,33762,0.717256909774596
+pre_comments,Distribution bands,1,-Inf,0,"(-Inf,   0]",Status loss,17651,0.355953053158022
+pre_comments,Distribution bands,2,0,1,"(   0,   1]",No status loss,5888,0.125087633574813
+pre_comments,Distribution bands,2,0,1,"(   0,   1]",Status loss,6843,0.13799709607163
+pre_comments,Distribution bands,3,1,4,"(   1,   4]",No status loss,4770,0.101336279237747
+pre_comments,Distribution bands,3,1,4,"(   1,   4]",Status loss,10108,0.203839638622247
+pre_comments,Distribution bands,4,4,10,"(   4,  10]",No status loss,1516,0.0322066665250367
+pre_comments,Distribution bands,4,4,10,"(   4,  10]",Status loss,6801,0.137150116963782
+pre_comments,Distribution bands,5,10,25,"(  10,  25]",No status loss,648,0.0137664379341845
+pre_comments,Distribution bands,5,10,25,"(  10,  25]",Status loss,4447,0.0896789545857869
+pre_comments,Distribution bands,6,25,Inf,"(  25, Inf]",No status loss,487,0.0103460729536232
+pre_comments,Distribution bands,6,25,Inf,"(  25, Inf]",Status loss,3738,0.0753811405985319
+pre_comments,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",No status loss,33762,0.717256909774596
+pre_comments,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",Status loss,17651,0.355953053158022
+pre_comments,Pre-period-selected bands,2,0,1,"(   0,   1]",No status loss,5888,0.125087633574813
+pre_comments,Pre-period-selected bands,2,0,1,"(   0,   1]",Status loss,6843,0.13799709607163
+pre_comments,Pre-period-selected bands,3,1,5,"(   1,   5]",No status loss,5259,0.11172484119734
+pre_comments,Pre-period-selected bands,3,1,5,"(   1,   5]",Status loss,11911,0.240199241752037
+pre_comments,Pre-period-selected bands,4,5,Inf,"(   5, Inf]",No status loss,2162,0.0459306154532515
+pre_comments,Pre-period-selected bands,4,5,Inf,"(   5, Inf]",Status loss,13183,0.265850609018311
+pre_comments,Cluster-based bands,1,-Inf,0,"(-Inf,   0]",No status loss,33762,0.717256909774596
+pre_comments,Cluster-based bands,1,-Inf,0,"(-Inf,   0]",Status loss,17651,0.355953053158022
+pre_comments,Cluster-based bands,2,0,1,"(   0,   1]",No status loss,5888,0.125087633574813
+pre_comments,Cluster-based bands,2,0,1,"(   0,   1]",Status loss,6843,0.13799709607163
+pre_comments,Cluster-based bands,3,1,5,"(   1,   5]",No status loss,5259,0.11172484119734
+pre_comments,Cluster-based bands,3,1,5,"(   1,   5]",Status loss,11911,0.240199241752037
+pre_comments,Cluster-based bands,4,5,16,"(   5,  16]",No status loss,1412,0.029997238214612
+pre_comments,Cluster-based bands,4,5,16,"(   5,  16]",Status loss,7587,0.153000725982092
+pre_comments,Cluster-based bands,5,16,58,"(  16,  58]",No status loss,536,0.011387053599881
+pre_comments,Cluster-based bands,5,16,58,"(  16,  58]",Status loss,4073,0.0821368072920868
+pre_comments,Cluster-based bands,6,58,Inf,"(  58, Inf]",No status loss,214,0.00454632363875847
+pre_comments,Cluster-based bands,6,58,Inf,"(  58, Inf]",Status loss,1523,0.0307130757441316
+n_answers_pre,Distribution bands,1,-Inf,0,"(-Inf,   0]",No status loss,13798,0.293131652184997
+n_answers_pre,Distribution bands,1,-Inf,0,"(-Inf,   0]",Status loss,22556,0.454868113253206
+n_answers_pre,Distribution bands,2,0,1,"(   0,   1]",No status loss,19040,0.404495336831595
+n_answers_pre,Distribution bands,2,0,1,"(   0,   1]",Status loss,7343,0.148080180688876
+n_answers_pre,Distribution bands,3,1,4,"(   1,   4]",No status loss,7881,0.167427928023624
+n_answers_pre,Distribution bands,3,1,4,"(   1,   4]",Status loss,7278,0.146769379688634
+n_answers_pre,Distribution bands,4,4,12,"(   4,  12]",No status loss,3739,0.0794331966603641
+n_answers_pre,Distribution bands,4,4,12,"(   4,  12]",Status loss,5370,0.108292328789223
+n_answers_pre,Distribution bands,5,12,30,"(  12,  30]",No status loss,1625,0.0345223173503856
+n_answers_pre,Distribution bands,5,12,30,"(  12,  30]",Status loss,3424,0.0690489634589014
+n_answers_pre,Distribution bands,6,30,Inf,"(  30, Inf]",No status loss,988,0.0209895689490344
+n_answers_pre,Distribution bands,6,30,Inf,"(  30, Inf]",Status loss,3617,0.0729410341211584
+n_answers_pre,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",No status loss,13798,0.293131652184997
+n_answers_pre,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",Status loss,22556,0.454868113253206
+n_answers_pre,Pre-period-selected bands,2,0,1,"(   0,   1]",No status loss,19040,0.404495336831595
+n_answers_pre,Pre-period-selected bands,2,0,1,"(   0,   1]",Status loss,7343,0.148080180688876
+n_answers_pre,Pre-period-selected bands,3,1,3,"(   1,   3]",No status loss,6535,0.138832827006012
+n_answers_pre,Pre-period-selected bands,3,1,3,"(   1,   3]",Status loss,5704,0.115027829313544
+n_answers_pre,Pre-period-selected bands,4,3,10,"(   3,  10]",No status loss,4598,0.0976822247243526
+n_answers_pre,Pre-period-selected bands,4,3,10,"(   3,  10]",Status loss,6155,0.1241227716383
+n_answers_pre,Pre-period-selected bands,5,10,Inf,"(  10, Inf]",No status loss,3100,0.0658579592530433
+n_answers_pre,Pre-period-selected bands,5,10,Inf,"(  10, Inf]",Status loss,7830,0.157901105106074
+n_answers_pre,Cluster-based bands,1,-Inf,0,"(-Inf,   0]",No status loss,13798,0.293131652184997
+n_answers_pre,Cluster-based bands,1,-Inf,0,"(-Inf,   0]",Status loss,22556,0.454868113253206
+n_answers_pre,Cluster-based bands,2,0,1,"(   0,   1]",No status loss,19040,0.404495336831595
+n_answers_pre,Cluster-based bands,2,0,1,"(   0,   1]",Status loss,7343,0.148080180688876
+n_answers_pre,Cluster-based bands,3,1,5,"(   1,   5]",No status loss,8842,0.187843895392067
+n_answers_pre,Cluster-based bands,3,1,5,"(   1,   5]",Status loss,8449,0.170383963862225
+n_answers_pre,Cluster-based bands,4,5,17,"(   5,  17]",No status loss,3561,0.0756516751290604
+n_answers_pre,Cluster-based bands,4,5,17,"(   5,  17]",Status loss,5673,0.114402678067274
+n_answers_pre,Cluster-based bands,5,17,65,"(  17,  65]",No status loss,1465,0.0311231968728092
+n_answers_pre,Cluster-based bands,5,17,65,"(  17,  65]",Status loss,3829,0.0772162619988707
+n_answers_pre,Cluster-based bands,6,65,Inf,"(  65, Inf]",No status loss,365,0.00775424358947122
+n_answers_pre,Cluster-based bands,6,65,Inf,"(  65, Inf]",Status loss,1738,0.0350488021295475
+reputation_pre,Distribution bands,1,-Inf,0,"(-Inf,    0]",No status loss,22690,0.482037772726307
+reputation_pre,Distribution bands,1,-Inf,0,"(-Inf,    0]",Status loss,95,0.00191578607727676
+reputation_pre,Distribution bands,2,0,10,"(   0,   10]",No status loss,9093,0.193176265641265
+reputation_pre,Distribution bands,2,0,10,"(   0,   10]",Status loss,6668,0.134468016455594
+reputation_pre,Distribution bands,3,10,25,"(  10,   25]",No status loss,3969,0.0843194323468802
+reputation_pre,Distribution bands,3,10,25,"(  10,   25]",Status loss,10338,0.208477857546181
+reputation_pre,Distribution bands,4,25,75,"(  25,   75]",No status loss,5373,0.114146714537613
+reputation_pre,Distribution bands,4,25,75,"(  25,   75]",Status loss,13282,0.267847059772526
+reputation_pre,Distribution bands,5,75,250,"(  75,  250]",No status loss,3621,0.0769263453081515
+reputation_pre,Distribution bands,5,75,250,"(  75,  250]",Status loss,10181,0.205311768976365
+reputation_pre,Distribution bands,6,250,1000,"( 250, 1000]",No status loss,1744,0.0370504132055831
+reputation_pre,Distribution bands,6,250,1000,"( 250, 1000]",Status loss,6035,0.121702831330161
+reputation_pre,Distribution bands,7,1000,Inf,"(1000,  Inf]",No status loss,581,0.0123430562341994
+reputation_pre,Distribution bands,7,1000,Inf,"(1000,  Inf]",Status loss,2989,0.0602766798418972
+reputation_pre,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",No status loss,22690,0.482037772726307
+reputation_pre,Pre-period-selected bands,1,-Inf,0,"(-Inf,   0]",Status loss,95,0.00191578607727676
+reputation_pre,Pre-period-selected bands,2,0,20,"(   0,  20]",No status loss,11858,0.251917316394383
+reputation_pre,Pre-period-selected bands,2,0,20,"(   0,  20]",Status loss,14062,0.28357667177543
+reputation_pre,Pre-period-selected bands,3,20,79,"(  20,  79]",No status loss,6667,0.141637101400013
+reputation_pre,Pre-period-selected bands,3,20,79,"(  20,  79]",Status loss,16689,0.336553198354441
+reputation_pre,Pre-period-selected bands,4,79,Inf,"(  79, Inf]",No status loss,5856,0.124407809479297
+reputation_pre,Pre-period-selected bands,4,79,Inf,"(  79, Inf]",Status loss,18742,0.377954343792853
+reputation_pre,Cluster-based bands,1,-Inf,0,"(-Inf,    0]",No status loss,22690,0.482037772726307
+reputation_pre,Cluster-based bands,1,-Inf,0,"(-Inf,    0]",Status loss,95,0.00191578607727676
+reputation_pre,Cluster-based bands,2,0,14,"(   0,   14]",No status loss,9425,0.200229440632236
+reputation_pre,Cluster-based bands,2,0,14,"(   0,   14]",Status loss,10272,0.207146890376704
+reputation_pre,Cluster-based bands,3,14,42,"(  14,   42]",No status loss,6229,0.132332009092647
+reputation_pre,Cluster-based bands,3,14,42,"(  14,   42]",Status loss,13696,0.276195853835605
+reputation_pre,Cluster-based bands,4,42,108,"(  42,  108]",No status loss,4054,0.0861252151005927
+reputation_pre,Cluster-based bands,4,42,108,"(  42,  108]",Status loss,10060,0.202871662498992
+reputation_pre,Cluster-based bands,5,108,316,"( 108,  316]",No status loss,2775,0.0589534957829662
+reputation_pre,Cluster-based bands,5,108,316,"( 108,  316]",Status loss,7661,0.154493022505445
+reputation_pre,Cluster-based bands,6,316,1258,"( 316, 1258]",No status loss,1453,0.0308682628369909
+reputation_pre,Cluster-based bands,6,316,1258,"( 316, 1258]",Status loss,5452,0.109945954666452
+reputation_pre,Cluster-based bands,7,1258,Inf,"(1258,  Inf]",No status loss,445,0.00945380382825944
+reputation_pre,Cluster-based bands,7,1258,Inf,"(1258,  Inf]",Status loss,2352,0.0474308300395257
+tenure,Distribution bands,1,-Inf,7,"(-Inf,   7]",No status loss,11141,0.236685007754244
+tenure,Distribution bands,1,-Inf,7,"(-Inf,   7]",Status loss,8086,0.163063644430104
+tenure,Distribution bands,2,7,14,"(   7,  14]",No status loss,9810,0.208408574281405
+tenure,Distribution bands,2,7,14,"(   7,  14]",Status loss,7229,0.145781237396144
+tenure,Distribution bands,3,14,26,"(  14,  26]",No status loss,14457,0.307131779652015
+tenure,Distribution bands,3,14,26,"(  14,  26]",Status loss,10682,0.215415019762846
+tenure,Distribution bands,4,26,39,"(  26,  39]",No status loss,5301,0.112617110322704
+tenure,Distribution bands,4,26,39,"(  26,  39]",Status loss,9042,0.182342502218279
+tenure,Distribution bands,5,39,52,"(  39,  52]",No status loss,4055,0.0861464596035776
+tenure,Distribution bands,5,39,52,"(  39,  52]",Status loss,8550,0.172420746954908
+tenure,Distribution bands,6,52,Inf,"(  52, Inf]",No status loss,2307,0.0490110683860551
+tenure,Distribution bands,6,52,Inf,"(  52, Inf]",Status loss,5999,0.120976849237719
+tenure,Pre-period-selected bands,1,-Inf,5.89428736772487,"(          -Inf,  5.89428736772]",No status loss,9390,0.199485883027767
+tenure,Pre-period-selected bands,1,-Inf,5.89428736772487,"(          -Inf,  5.89428736772]",Status loss,6720,0.135516657255788
+tenure,Pre-period-selected bands,2,5.89428736772487,12.3159986772487,"( 5.89428736772, 12.31599867725]",No status loss,9103,0.193388710671114
+tenure,Pre-period-selected bands,2,5.89428736772487,12.3159986772487,"( 5.89428736772, 12.31599867725]",Status loss,7007,0.141304347826087
+tenure,Pre-period-selected bands,3,12.3159986772487,18.8433482142857,"(12.31599867725, 18.84334821429]",No status loss,9727,0.206645280533662
+tenure,Pre-period-selected bands,3,12.3159986772487,18.8433482142857,"(12.31599867725, 18.84334821429]",Status loss,6383,0.128720658223764
+tenure,Pre-period-selected bands,4,18.8433482142857,28.931982473545,"(18.84334821429, 28.93198247354]",No status loss,8362,0.177646533959338
+tenure,Pre-period-selected bands,4,18.8433482142857,28.931982473545,"(18.84334821429, 28.93198247354]",Status loss,7748,0.156247479228846
+tenure,Pre-period-selected bands,5,28.931982473545,43.4312681878307,"(28.93198247354, 43.43126818783]",No status loss,5746,0.122070914150963
+tenure,Pre-period-selected bands,5,28.931982473545,43.4312681878307,"(28.93198247354, 43.43126818783]",Status loss,10364,0.209002177946277
+tenure,Pre-period-selected bands,6,43.4312681878307,Inf,"(43.43126818783,            Inf]",No status loss,4743,0.100762677657156
+tenure,Pre-period-selected bands,6,43.4312681878307,Inf,"(43.43126818783,            Inf]",Status loss,11366,0.229208679519239
+tenure,Cluster-based bands,1,-Inf,7.77130787037037,"(          -Inf,  7.77130787037]",No status loss,12273,0.260733785133097
+tenure,Cluster-based bands,1,-Inf,7.77130787037037,"(          -Inf,  7.77130787037]",Status loss,9072,0.182947487295313
+tenure,Cluster-based bands,2,7.77130787037037,15.9749007936508,"( 7.77130787037, 15.97490079365]",No status loss,11602,0.246478723630261
+tenure,Cluster-based bands,2,7.77130787037037,15.9749007936508,"( 7.77130787037, 15.97490079365]",Status loss,8096,0.163265306122449
+tenure,Cluster-based bands,3,15.9749007936508,26.0365691137566,"(15.97490079365, 26.03656911376]",No status loss,11550,0.245374009475048
+tenure,Cluster-based bands,3,15.9749007936508,26.0365691137566,"(15.97490079365, 26.03656911376]",Status loss,8877,0.179015084294587
+tenure,Cluster-based bands,4,26.0365691137566,37.5983399470899,"(26.03656911376, 37.59833994709]",No status loss,4808,0.102143570351172
+tenure,Cluster-based bands,4,26.0365691137566,37.5983399470899,"(26.03656911376, 37.59833994709]",Status loss,8077,0.162882148906994
+tenure,Cluster-based bands,5,37.5983399470899,49.7621593915344,"(37.59833994709, 49.76215939153]",No status loss,3974,0.0844256548618045
+tenure,Cluster-based bands,5,37.5983399470899,49.7621593915344,"(37.59833994709, 49.76215939153]",Status loss,8161,0.164576107122691
+tenure,Cluster-based bands,6,49.7621593915344,Inf,"(49.76215939153,            Inf]",No status loss,2864,0.060844256548618
+tenure,Cluster-based bands,6,49.7621593915344,Inf,"(49.76215939153,            Inf]",Status loss,7305,0.147313866257966
+prior_hhi,Distribution bands,1,-Inf,0,{0},No status loss,6973,0.148137919313378
+prior_hhi,Distribution bands,1,-Inf,0,{0},Status loss,7508,0.151407598612568
+prior_hhi,Distribution bands,2,0,0.25,"(0, 0.25]",No status loss,1867,0.0396634870727199
+prior_hhi,Distribution bands,2,0,0.25,"(0, 0.25]",Status loss,10294,0.207590546099863
+prior_hhi,Distribution bands,3,0.25,0.5,"(0.25, 0.5]",No status loss,5661,0.120265131397251
+prior_hhi,Distribution bands,3,0.25,0.5,"(0.25, 0.5]",Status loss,10983,0.221485036702428
+prior_hhi,Distribution bands,4,0.5,0.75,"(0.5, 0.75]",No status loss,2974,0.0631811518769518
+prior_hhi,Distribution bands,4,0.5,0.75,"(0.5, 0.75]",Status loss,5278,0.10643704121965
+prior_hhi,Distribution bands,5,0.75,1,"(0.75, 1)",No status loss,259,0.00550232627307684
+prior_hhi,Distribution bands,5,0.75,1,"(0.75, 1)",Status loss,430,0.00867145277083165
+prior_hhi,Distribution bands,6,1,1,{1},No status loss,29337,0.623249984066623
+prior_hhi,Distribution bands,6,1,1,{1},Status loss,15095,0.30440832459466
+prior_hhi,Pre-period-selected bands,1,-Inf,0,{0},No status loss,6973,0.148137919313378
+prior_hhi,Pre-period-selected bands,1,-Inf,0,{0},Status loss,7508,0.151407598612568
+prior_hhi,Pre-period-selected bands,2,0,0.25,"(0, 0.25]",No status loss,1867,0.0396634870727199
+prior_hhi,Pre-period-selected bands,2,0,0.25,"(0, 0.25]",Status loss,10294,0.207590546099863
+prior_hhi,Pre-period-selected bands,3,0.25,0.5,"(0.25, 0.5]",No status loss,5661,0.120265131397251
+prior_hhi,Pre-period-selected bands,3,0.25,0.5,"(0.25, 0.5]",Status loss,10983,0.221485036702428
+prior_hhi,Pre-period-selected bands,4,0.5,0.75,"(0.5, 0.75]",No status loss,2974,0.0631811518769518
+prior_hhi,Pre-period-selected bands,4,0.5,0.75,"(0.5, 0.75]",Status loss,5278,0.10643704121965
+prior_hhi,Pre-period-selected bands,5,0.75,1,"(0.75, 1)",No status loss,259,0.00550232627307684
+prior_hhi,Pre-period-selected bands,5,0.75,1,"(0.75, 1)",Status loss,430,0.00867145277083165
+prior_hhi,Pre-period-selected bands,6,1,1,{1},No status loss,29337,0.623249984066623
+prior_hhi,Pre-period-selected bands,6,1,1,{1},Status loss,15095,0.30440832459466
+prior_hhi,Cluster-based bands,1,-Inf,0,{0},No status loss,6973,0.148137919313378
+prior_hhi,Cluster-based bands,1,-Inf,0,{0},Status loss,7508,0.151407598612568
+prior_hhi,Cluster-based bands,2,0,0.25,"(0, 0.25]",No status loss,1867,0.0396634870727199
+prior_hhi,Cluster-based bands,2,0,0.25,"(0, 0.25]",Status loss,10294,0.207590546099863
+prior_hhi,Cluster-based bands,3,0.25,0.5,"(0.25, 0.5]",No status loss,5661,0.120265131397251
+prior_hhi,Cluster-based bands,3,0.25,0.5,"(0.25, 0.5]",Status loss,10983,0.221485036702428
+prior_hhi,Cluster-based bands,4,0.5,0.75,"(0.5, 0.75]",No status loss,2974,0.0631811518769518
+prior_hhi,Cluster-based bands,4,0.5,0.75,"(0.5, 0.75]",Status loss,5278,0.10643704121965
+prior_hhi,Cluster-based bands,5,0.75,1,"(0.75, 1)",No status loss,259,0.00550232627307684
+prior_hhi,Cluster-based bands,5,0.75,1,"(0.75, 1)",Status loss,430,0.00867145277083165
+prior_hhi,Cluster-based bands,6,1,1,{1},No status loss,29337,0.623249984066623
+prior_hhi,Cluster-based bands,6,1,1,{1},Status loss,15095,0.30440832459466

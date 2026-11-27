@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Original panel model</title><style>body{max-width:1100px;margin:3em auto;padding:0 1em;font:16px Arial;color:#123e49;background:#faf8f2}pre span{display:block}a{color:#b9543e}span:target{background:#ffe7c4}</style><p><a href="../slides.html#/prior-activity-model-code">Return to the presentation</a></p><h1>Original panel model</h1><p>Excerpt from code/analysis/03_modeling.R</p><pre><span id="L74"><a href="#L74"> 74</a>  # Unbalanced Panel (using pd)</span>
+<span id="L75"><a href="#L75"> 75</a>  twfe_unbal.2.1 = plm(a_log ~ treated*post</span>
+<span id="L76"><a href="#L76"> 76</a>                     , data=pd </span>
+<span id="L77"><a href="#L77"> 77</a>                     , index=c(&quot;user_id&quot;,&quot;t_week&quot;),</span>
+<span id="L78"><a href="#L78"> 78</a>                     model=&quot;within&quot;, effect=&quot;twoways&quot; )</span>
+<span id="L79"><a href="#L79"> 79</a>  </span>
+<span id="L80"><a href="#L80"> 80</a>  </span>
+<span id="L81"><a href="#L81"> 81</a>  # Coefs with clustered s.e.</span>
+<span id="L82"><a href="#L82"> 82</a>  twfe_unbal.2.1.coef  = coeftest(twfe_unbal.2.1, vcov = function(x)</span>
+<span id="L83"><a href="#L83"> 83</a>    vcovHC(x, cluster = &quot;group&quot;, type = &quot;HC1&quot;))</span>
+<span id="L84"><a href="#L84"> 84</a>  </span>
+<span id="L85"><a href="#L85"> 85</a>  </span>
+<span id="L86"><a href="#L86"> 86</a>  </span>
+<span id="L87"><a href="#L87"> 87</a>  </span>
+<span id="L88"><a href="#L88"> 88</a>  ### 3. Comments</span>
+<span id="L89"><a href="#L89"> 89</a>  </span>
+<span id="L90"><a href="#L90"> 90</a>  # Unbalanced Panel (using pd)</span>
+<span id="L91"><a href="#L91"> 91</a>  twfe_unbal.3.1 = plm(c_log ~ treated*post # + s + factor(cohort)</span>
+<span id="L92"><a href="#L92"> 92</a>                       , data=pd </span>
+<span id="L93"><a href="#L93"> 93</a>                       , index=c(&quot;user_id&quot;,&quot;t_week&quot;),</span>
+<span id="L94"><a href="#L94"> 94</a>                       model=&quot;within&quot;, effect=&quot;twoways&quot; )</span>
+<span id="L95"><a href="#L95"> 95</a>  </span>
+<span id="L96"><a href="#L96"> 96</a>  </span>
+<span id="L97"><a href="#L97"> 97</a>  # Coefs with clustered s.e.</span>
+<span id="L98"><a href="#L98"> 98</a>  twfe_unbal.3.1.coef  = coeftest(twfe_unbal.3.1, vcov = function(x)</span>
+<span id="L99"><a href="#L99"> 99</a>    vcovHC(x, cluster = &quot;group&quot;, type = &quot;HC1&quot;))</span></pre></html>

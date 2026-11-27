@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/07_continuous_shared_history.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/07_continuous_shared_history.R</header><p>Captured source; SHA-256: <code>1d647708039df0bba1cfdb6077c1a18448263b88f239d521433a031f46369f62</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Activity shifts using the four raw PSM covariates in both the model and support rule.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>suppressPackageStartupMessages({library(data.table); library(mgcv)})</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>setDTthreads(1L)</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>index &lt;- jsonlite::fromJSON(&quot;text_analysis/presentation/data/full26_sources.json&quot;)</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>prep &lt;- readRDS(file.path(index$shifts, &quot;prepared.rds&quot;))</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>manifest &lt;- readRDS(file.path(index$shifts, &quot;manifest.rds&quot;))</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>source(&quot;text_analysis/code/reference_versions/05_continuous_treatment/38_relative_shift_training_target_helpers.R&quot;)</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>stopifnot(file.exists(file.path(index$shifts, &quot;VALIDATED&quot;)), prep$window_weeks == 26L)</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a></span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>covariates &lt;- c(&quot;pre_comments&quot;, &quot;n_answers_pre&quot;, &quot;reputation_pre&quot;, &quot;tenure&quot;)</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>shifts &lt;- c(.15, .20, .25)</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>frame &lt;- fread(file.path(index$matching_frame, &quot;matching_frame.csv&quot;),</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>               select = c(&quot;user_id&quot;, covariates))</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>loss &lt;- fread(&quot;text_analysis/data/user_treatment_r.csv&quot;, select = c(&quot;user_id&quot;, &quot;status_penalty&quot;))</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>frame &lt;- frame[match(prep$ids, user_id)]</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>frame[loss, rel_loss := pmax(-i.status_penalty, 0) / pmax(reputation_pre + 1, 1), on = &quot;user_id&quot;]</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>stopifnot(identical(frame$user_id, prep$ids), all(complete.cases(frame)),</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>          all(frame$rel_loss &gt;= 0 &amp; frame$rel_loss &lt;= 1))</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a># Retain the previous cutoffs for the four shared covariates.</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>band &lt;- function(x, breaks) cut(x, breaks, include.lowest = TRUE, right = FALSE)</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>frame[, history := interaction(</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>  band(pre_comments, c(-Inf, 1, 6, 21, Inf)),</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>  band(n_answers_pre, c(-Inf, 1, 6, 21, Inf)),</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>  band(reputation_pre, c(-Inf, 10, 100, 1000, 10000, Inf)),</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>  band(tenure, c(-Inf, 52, 104, 208, Inf)),</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>  drop = TRUE)]</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>dose_bin &lt;- function(x) floor(x / .025 + 1e-9)</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>observed &lt;- frame[, .N, by = .(history, bin = dose_bin(rel_loss))]</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>support &lt;- sapply(shifts, function(delta) {</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>  target &lt;- frame[, .(history, bin = dose_bin(rel_loss + delta))]</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>  neighbors &lt;- observed[target, on = .(history, bin), N]</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>  frame$rel_loss &gt; 0 &amp; frame$rel_loss + delta &lt;= 1 &amp; !is.na(neighbors) &amp; neighbors &gt;= 5L</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>})</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>for (input in list(prep$data$activity, prep$week_data$activity)) {</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>  idx &lt;- match(input$user_id, frame$user_id)</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>  stopifnot(!anyNA(idx))</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>  for (variable in c(covariates, &quot;rel_loss&quot;))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>    stopifnot(isTRUE(all.equal(input[[variable]], frame[[variable]][idx], tolerance = 1e-10)))</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>}</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>print(data.table(shift = shifts, eligible_supported = colSums(support),</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>                 average_supported = colSums(support[match(prep$data$activity$user_id, frame$user_id), ])))</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a># Keep the same user resamples as the previous analysis and fixed penalties within each fit.</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>set.seed(manifest$seed)</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>bootstrap &lt;- replicate(manifest$draws, tabulate(sample.int(nrow(frame), replace = TRUE), nbins = nrow(frame)))</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>smooth &lt;- &quot;Nonlinear additive GAM&quot;</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>linear &lt;- &quot;Linear dose with interactions&quot;</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>outcomes &lt;- prep$outcomes$activity</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>tasks &lt;- rbind(CJ(outcome = outcomes, t_week = NA_integer_, model = c(smooth, linear)),</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>               CJ(outcome = outcomes, t_week = prep$weeks, model = smooth))</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>tasks[, task := .I]</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>estimate &lt;- function(task_id) {</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>  task &lt;- tasks[task_id]</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a>  average &lt;- is.na(task$t_week)</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>  data &lt;- if (average) prep$data$activity else prep$week_data$activity[t_week == task$t_week]</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>  rows &lt;- match(data$user_id, frame$user_id)</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>  targets &lt;- lapply(seq_along(shifts), function(j) which(support[rows, j]))</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>  stopifnot(!anyDuplicated(data$user_id), all(lengths(targets) &gt; 0))</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>  if (task$model == smooth) {</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>    formula &lt;- reformulate(c(&quot;s(rel_loss, k = 10)&quot;, paste0(&quot;s(&quot;, covariates, &quot;, k = 6)&quot;)), task$outcome)</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>    fit &lt;- if (average) gam(formula, data = data, method = &quot;REML&quot;) else bam(formula, data = data, method = &quot;fREML&quot;)</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>  } else {</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>    formula &lt;- as.formula(paste(task$outcome, &quot;~ rel_loss * (&quot;, paste(covariates, collapse = &quot; + &quot;), &quot;)&quot;))</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>    fit &lt;- lm(formula, data = data)</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>  }</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a>  bases &lt;- Map(function(idx, delta) relative_basis(fit, data, data[idx], delta), targets, shifts)</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>  basis &lt;- bases[[1L]]</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>  y &lt;- data[[task$outcome]]</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a>  point &lt;- vapply(seq_along(shifts), function(j) {</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>    target &lt;- data[targets[[j]]]</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>    higher &lt;- copy(target)[, rel_loss := rel_loss + shifts[j]]</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>    mean(predict(fit, higher) - predict(fit, target))</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>  }, numeric(1))</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>  beta &lt;- relative_coefficients(basis, y, rep(1, nrow(data)))</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>  point_error &lt;- max(abs(point - vapply(bases, function(b) mean(b$K %*% beta), numeric(1))))</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>  weights &lt;- bootstrap[rows, , drop = FALSE]</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>  draws &lt;- vapply(seq_len(ncol(weights)), function(i) {</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>    w &lt;- weights[, i]</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>    beta &lt;- relative_coefficients(basis, y, w)</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>    vapply(seq_along(shifts), function(j)</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>      relative_target_mean(bases[[j]]$K, beta, w[targets[[j]]]), numeric(1))</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>  }, numeric(length(shifts)))</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>  penalty &lt;- eigen(basis$P, symmetric = TRUE)</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>  root &lt;- diag(sqrt(pmax(penalty$values, 0))) %*% t(penalty$vectors)</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>  w &lt;- weights[, 1L]</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>  beta_qr &lt;- qr.solve(rbind(basis$X * sqrt(w), root),</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>                     c(y * sqrt(w), rep(0, ncol(basis$X))), tol = 1e-13)</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>  qr_point &lt;- vapply(seq_along(shifts), function(j)</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>    relative_target_mean(bases[[j]]$K, beta_qr, w[targets[[j]]]), numeric(1))</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>  qr_error &lt;- max(abs(qr_point - draws[, 1L]))</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>  stopifnot(point_error &lt; 1e-7, qr_error &lt; 1e-7)</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>  se &lt;- apply(draws, 1L, sd)</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>  cbind(task, data.table(family = &quot;activity&quot;, kind = if (average) &quot;average&quot; else &quot;weekly&quot;,</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>                        shift = shifts, estimate = point, std_error = se,</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>                        ci_low = point - 1.96 * se, ci_high = point + 1.96 * se,</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>                        training_users = nrow(data), target_users = lengths(targets),</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a>                        target_no_loss = 0L, draws = ncol(weights), point_error, qr_error))</span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a>}</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a>fits &lt;- parallel::mclapply(seq_len(nrow(tasks)), estimate, mc.cores = 8L)</span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a>stopifnot(all(vapply(fits, is.data.table, logical(1))))</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a>results &lt;- rbindlist(fits)</span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a>stopifnot(nrow(results[kind == &quot;average&quot;]) == 18L, nrow(results[kind == &quot;weekly&quot;]) == 468L)</span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a>out &lt;- &quot;text_analysis/presentation/data&quot;</span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a>fwrite(results[kind == &quot;average&quot;], file.path(out, &quot;shared_history_shift_average.csv&quot;))</span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a>fwrite(results[kind == &quot;weekly&quot;], file.path(out, &quot;shared_history_shift_weekly.csv&quot;))</span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a>print(results[kind == &quot;average&quot;, .(outcome, model, shift, target_users, estimate, ci_low, ci_high)])</span></pre></html>

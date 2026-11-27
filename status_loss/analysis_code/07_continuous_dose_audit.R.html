@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/07_continuous_dose_audit.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/07_continuous_dose_audit.R</header><p>Captured source; SHA-256: <code>98bf544694ab8db54ccac32f19ffe006c4b6515a8a1d0d512f4ec7a495e120bc</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Reconstruct the displayed treatment, audit its source, and test the date convention.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>suppressPackageStartupMessages({library(data.table); library(mgcv)})</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>setDTthreads(4L)</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>data_dir &lt;- &quot;text_analysis/data&quot;</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>out &lt;- &quot;text_analysis/presentation/data&quot;</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>index &lt;- jsonlite::fromJSON(file.path(out, &quot;full26_sources.json&quot;))</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>prep &lt;- readRDS(file.path(index$shifts, &quot;prepared.rds&quot;))</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>cck_manifest &lt;- readRDS(file.path(index$cck, &quot;manifest.rds&quot;))</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>cck &lt;- readRDS(file.path(cck_manifest$prepared_run, &quot;prepared.rds&quot;))$data$activity</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>training &lt;- copy(as.data.table(prep$data$activity))</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>frame &lt;- fread(file.path(index$matching_frame, &quot;matching_frame.csv&quot;))</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>panel &lt;- as.data.table(readRDS(file.path(data_dir, &quot;activity_panel.rds&quot;)))</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>saved &lt;- fread(file.path(data_dir, &quot;user_treatment_r.csv&quot;),</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>               select = c(&quot;user_id&quot;, &quot;status_penalty&quot;, &quot;reputation_pre&quot;, &quot;n_qualifying_events&quot;, &quot;treated&quot;))</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>saved[, loss_points := pmax(-status_penalty, 0)]</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>saved[, dose := loss_points / pmax(reputation_pre + 1, 1)]</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>users &lt;- unique(panel[, .(user_id, rel_loss, penalty_prop, treated)])</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>stopifnot(!anyDuplicated(users$user_id), !anyDuplicated(saved$user_id),</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>          all(saved$treated == as.integer(saved$dose &gt; 0)))</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>check_dose &lt;- function(x) {</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>  j &lt;- match(x$user_id, saved$user_id)</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>  stopifnot(!anyNA(j), max(abs(x$rel_loss - saved$dose[j])) &lt; 1e-10)</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>}</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>invisible(lapply(list(users, training, prep$week_data$activity, cck), check_dose))</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>stopifnot(all(users$treated == as.integer(users$rel_loss &gt; 0)),</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>          setequal(training$user_id, cck$user_id))</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>counts &lt;- data.table(</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>  sample = c(&quot;Eligible event records&quot;, &quot;Observed activity panel&quot;, &quot;Continuous outcome fits&quot;),</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>  users = c(nrow(saved), nrow(users), nrow(training)),</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>  zero_loss = c(sum(saved$dose == 0), sum(users$rel_loss == 0), sum(training$rel_loss == 0)),</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>  positive_loss = c(sum(saved$dose &gt; 0), sum(users$rel_loss &gt; 0), sum(training$rel_loss &gt; 0)),</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>  above_one = c(sum(saved$dose &gt; 1), sum(users$rel_loss &gt; 1), sum(training$rel_loss &gt; 1)))</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>fwrite(counts, file.path(out, &quot;continuous_dose_sample_audit.csv&quot;))</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a></span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a># Optional source check. Supply a previously reconstructed table to avoid rescanning the large CSV.</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>raw_path &lt;- Sys.getenv(&quot;STATUS_LOSS_RAW_DOSE_CHECK&quot;)</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>if (nzchar(raw_path)) {</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>  raw &lt;- fread(raw_path)</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>} else {</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>  events &lt;- fread(&quot;users_2009.csv&quot;, select = c(&quot;user_id&quot;, &quot;post_id&quot;, &quot;post_type&quot;, &quot;creation_date&quot;,</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>                                             &quot;reputation_change&quot;, &quot;reputation_history_type&quot;))</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>  question_ids &lt;- unique(events[post_type == &quot;question&quot;, post_id])</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>  events &lt;- events[user_id %in% saved$user_id &amp; creation_date &lt; 1269115200]</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>  prior &lt;- events[creation_date &lt; 1268942400, .(raw_reputation = sum(reputation_change, na.rm = TRUE)),</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>                  by = user_id]</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>  votes &lt;- events[post_id %in% question_ids &amp; ((reputation_history_type == &quot;post_upvoted&quot; &amp;</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>                  reputation_change == 10) | (reputation_history_type == &quot;post_unupvoted&quot; &amp;</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>                  reputation_change == -10))]</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>  raw &lt;- votes[, .(raw_penalty = -5 * sum(sign(reputation_change)),</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>                   pre_announcement_penalty = -5 * sum(sign(reputation_change[creation_date &lt; 1268942400])),</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>                   raw_qualifying = sum(reputation_change == 10)), by = user_id]</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>  raw &lt;- merge(raw, prior, by = &quot;user_id&quot;, all = TRUE)</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>  raw &lt;- merge(saved[, .(user_id)], raw, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>  for (v in setdiff(names(raw), &quot;user_id&quot;)) set(raw, which(is.na(raw[[v]])), v, 0)</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>}</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a>raw &lt;- raw[match(saved$user_id, user_id)]</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>stopifnot(identical(raw$user_id, saved$user_id), all(raw$raw_penalty == saved$status_penalty),</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>          all(raw$raw_reputation == saved$reputation_pre),</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>          all(raw$raw_qualifying == saved$n_qualifying_events))</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>saved[, announcement_dose := pmax(-raw$pre_announcement_penalty, 0) / pmax(reputation_pre + 1, 1)]</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>checks &lt;- data.table(</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>  check = c(&quot;Raw users checked&quot;, &quot;Raw penalty discrepancies&quot;, &quot;Raw reputation discrepancies&quot;,</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>            &quot;Penalty changes between announcement and implementation&quot;,</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>            &quot;Binary reclassifications if votes stop at announcement&quot;, &quot;Training doses that change&quot;,</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>            &quot;Training binary reclassifications if votes stop at announcement&quot;),</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>  value = c(nrow(saved), sum(raw$raw_penalty != saved$status_penalty),</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>            sum(raw$raw_reputation != saved$reputation_pre),</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a>            sum(raw$raw_penalty != raw$pre_announcement_penalty),</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>            sum((raw$raw_penalty &lt; 0) != (raw$pre_announcement_penalty &lt; 0)),</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>            saved[match(training$user_id, user_id), sum(dose != announcement_dose)],</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a>            saved[match(training$user_id, user_id), sum((dose &gt; 0) != (announcement_dose &gt; 0))]))</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>fwrite(checks, file.path(out, &quot;continuous_dose_source_audit.csv&quot;))</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a></span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a># Show the dose where models are fit, and observed response changes before adjustment.</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>positive &lt;- training[rel_loss &gt; 0, rel_loss]</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>probs &lt;- c(.10, .25, .50, .75, .90)</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>fwrite(data.table(quantile = probs, dose = unname(quantile(positive, probs))),</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>       file.path(out, &quot;continuous_dose_quantiles.csv&quot;))</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>training[, dose_group := cut(rel_loss, c(-Inf, 0, .10, .20, .30, .40, .50, 1),</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>                              labels = c(&quot;Zero&quot;, &quot;0–10&quot;, &quot;10–20&quot;, &quot;20–30&quot;, &quot;30–40&quot;, &quot;40–50&quot;, &quot;50–100&quot;))]</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>response &lt;- training[, .(users = .N, observed_change = mean(answers),</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>                         std_error = sd(answers) / sqrt(.N)), by = dose_group][order(dose_group)]</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>fwrite(response, file.path(out, &quot;continuous_dose_observed_answers.csv&quot;))</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>fwrite(training[rel_loss &gt; 0, .(users = .N),</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>                 by = .(bin = pmin(floor(100 * rel_loss / 2) * 2, 98))][order(bin)],</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>       file.path(out, &quot;continuous_dose_histogram.csv&quot;))</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a></span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a># Hold model form, training users and target users fixed across dose definitions.</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>covariates &lt;- c(&quot;pre_comments&quot;, &quot;n_answers_pre&quot;, &quot;reputation_pre&quot;, &quot;tenure&quot;)</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>frame &lt;- frame[match(prep$ids, user_id)]</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>frame[saved, on = &quot;user_id&quot;, c(&quot;recorded&quot;, &quot;announcement&quot;) := .(i.dose, i.announcement_dose)]</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>legacy &lt;- fread(file.path(data_dir, &quot;activity_users.csv&quot;), select = c(&quot;user_id&quot;, &quot;penalty_prop&quot;))</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>frame[legacy, legacy := i.penalty_prop, on = &quot;user_id&quot;]</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>band &lt;- function(x, breaks) cut(x, breaks, include.lowest = TRUE, right = FALSE)</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>frame[, history := interaction(</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>  band(pre_comments, c(-Inf, 1, 6, 21, Inf)),</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>  band(n_answers_pre, c(-Inf, 1, 6, 21, Inf)),</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>  band(reputation_pre, c(-Inf, 10, 100, 1000, 10000, Inf)),</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a>  band(tenure, c(-Inf, 52, 104, 208, Inf)), drop = TRUE)]</span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a>delta &lt;- .15</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a>bin &lt;- function(x) floor(x / .025 + 1e-9)</span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a>support &lt;- function(x) {</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a>  observed &lt;- frame[, .(history, dose = x)][is.finite(dose) &amp; dose &gt;= 0 &amp; dose &lt;= 1,</span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a>                                          .N, by = .(history, bin = bin(dose))]</span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a>  nearby &lt;- observed[frame[, .(history, bin = bin(x + delta))], on = .(history, bin), N]</span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a>  is.finite(x) &amp; x &gt; 0 &amp; x + delta &lt;= 1 &amp; !is.na(nearby) &amp; nearby &gt;= 5L</span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a>}</span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a>j &lt;- match(training$user_id, frame$user_id)</span>
+<span class="line" id="L109"><a class="ln" href="#L109">109</a>stopifnot(!anyNA(j), sum(support(frame$recorded)[j]) == 18438L)</span>
+<span class="line" id="L110"><a class="ln" href="#L110">110</a>sensitivity &lt;- function(alternative) {</span>
+<span class="line" id="L111"><a class="ln" href="#L111">111</a>  alt &lt;- frame[[alternative]]</span>
+<span class="line" id="L112"><a class="ln" href="#L112">112</a>  fit_users &lt;- which(is.finite(alt[j]) &amp; alt[j] &gt;= 0 &amp; alt[j] &lt;= 1)</span>
+<span class="line" id="L113"><a class="ln" href="#L113">113</a>  eligible &lt;- support(frame$recorded)[j] &amp; support(alt)[j]</span>
+<span class="line" id="L114"><a class="ln" href="#L114">114</a>  target &lt;- which(eligible[fit_users])</span>
+<span class="line" id="L115"><a class="ln" href="#L115">115</a>  stopifnot(length(target) &gt; 0)</span>
+<span class="line" id="L116"><a class="ln" href="#L116">116</a>  rbindlist(lapply(c(&quot;recorded&quot;, alternative), function(definition) {</span>
+<span class="line" id="L117"><a class="ln" href="#L117">117</a>    x &lt;- copy(training[fit_users])</span>
+<span class="line" id="L118"><a class="ln" href="#L118">118</a>    x[, rel_loss := frame[[definition]][j[fit_users]]]</span>
+<span class="line" id="L119"><a class="ln" href="#L119">119</a>    rbindlist(parallel::mclapply(c(&quot;answers&quot;, &quot;accepted_answers&quot;, &quot;comments&quot;), function(outcome) {</span>
+<span class="line" id="L120"><a class="ln" href="#L120">120</a>      smooth &lt;- gam(reformulate(c(&quot;s(rel_loss, k = 10)&quot;, paste0(&quot;s(&quot;, covariates, &quot;, k = 6)&quot;)),</span>
+<span class="line" id="L121"><a class="ln" href="#L121">121</a>                               outcome), data = x, method = &quot;REML&quot;)</span>
+<span class="line" id="L122"><a class="ln" href="#L122">122</a>      linear &lt;- lm(as.formula(paste(outcome, &quot;~ rel_loss * (&quot;, paste(covariates, collapse = &quot; + &quot;), &quot;)&quot;)),</span>
+<span class="line" id="L123"><a class="ln" href="#L123">123</a>                   data = x)</span>
+<span class="line" id="L124"><a class="ln" href="#L124">124</a>      observed &lt;- x[target]</span>
+<span class="line" id="L125"><a class="ln" href="#L125">125</a>      higher &lt;- copy(observed)[, rel_loss := rel_loss + delta]</span>
+<span class="line" id="L126"><a class="ln" href="#L126">126</a>      result &lt;- data.table(alternative, definition, outcome, training_users = nrow(x), target_users = length(target),</span>
+<span class="line" id="L127"><a class="ln" href="#L127">127</a>                 model = c(&quot;Smooth&quot;, &quot;Linear with interactions&quot;),</span>
+<span class="line" id="L128"><a class="ln" href="#L128">128</a>                 estimate = vapply(list(smooth, linear), function(fit)</span>
+<span class="line" id="L129"><a class="ln" href="#L129">129</a>                   mean(predict(fit, higher) - predict(fit, observed)), numeric(1)))</span>
+<span class="line" id="L130"><a class="ln" href="#L130">130</a>      message(alternative, &quot; / &quot;, definition, &quot; / &quot;, outcome)</span>
+<span class="line" id="L131"><a class="ln" href="#L131">131</a>      result</span>
+<span class="line" id="L132"><a class="ln" href="#L132">132</a>    }, mc.cores = 3L))</span>
+<span class="line" id="L133"><a class="ln" href="#L133">133</a>  }))</span>
+<span class="line" id="L134"><a class="ln" href="#L134">134</a>}</span>
+<span class="line" id="L135"><a class="ln" href="#L135">135</a>fwrite(rbindlist(lapply(c(&quot;announcement&quot;, &quot;legacy&quot;), sensitivity)),</span>
+<span class="line" id="L136"><a class="ln" href="#L136">136</a>       file.path(out, &quot;continuous_dose_timing_sensitivity.csv&quot;))</span>
+<span class="line" id="L137"><a class="ln" href="#L137">137</a></span>
+<span class="line" id="L138"><a class="ln" href="#L138">138</a># Same pre/post outcome definition as the continuous aggregate, with and without PSM weights.</span>
+<span class="line" id="L139"><a class="ln" href="#L139">139</a>weights &lt;- fread(&quot;text_analysis/outputs/reviewed/policy_revision/grid_weights.csv&quot;,</span>
+<span class="line" id="L140"><a class="ln" href="#L140">140</a>                 colClasses = c(design = &quot;character&quot;))[design == &quot;0.30&quot;, .(user_id, weight)]</span>
+<span class="line" id="L141"><a class="ln" href="#L141">141</a>changes &lt;- rbindlist(lapply(list(&quot;All continuous users&quot; = copy(training)[, weight := 1],</span>
+<span class="line" id="L142"><a class="ln" href="#L142">142</a>                                &quot;PSM 0.30 on continuous users&quot; = merge(training, weights, by = &quot;user_id&quot;)),</span>
+<span class="line" id="L143"><a class="ln" href="#L143">143</a>                           function(x) {</span>
+<span class="line" id="L144"><a class="ln" href="#L144">144</a>  x[, lapply(.SD, weighted.mean, w = weight), by = .(positive = rel_loss &gt; 0),</span>
+<span class="line" id="L145"><a class="ln" href="#L145">145</a>    .SDcols = c(&quot;answers&quot;, &quot;accepted_answers&quot;, &quot;comments&quot;)]</span>
+<span class="line" id="L146"><a class="ln" href="#L146">146</a>}), idcol = &quot;sample&quot;)</span>
+<span class="line" id="L147"><a class="ln" href="#L147">147</a>fwrite(changes, file.path(out, &quot;continuous_dose_binary_bridge.csv&quot;))</span>
+<span class="line" id="L148"><a class="ln" href="#L148">148</a></span>
+<span class="line" id="L149"><a class="ln" href="#L149">149</a># Change the calculation on the same restricted users before expanding to all PSM users.</span>
+<span class="line" id="L150"><a class="ln" href="#L150">150</a>psm_panel &lt;- merge(panel, weights, by = &quot;user_id&quot;)</span>
+<span class="line" id="L151"><a class="ln" href="#L151">151</a>weekly_contrast &lt;- function(x, last_week) {</span>
+<span class="line" id="L152"><a class="ln" href="#L152">152</a>  gap &lt;- dcast(x[, .(y = weighted.mean(a_log, weight)), by = .(treated, t_week)],</span>
+<span class="line" id="L153"><a class="ln" href="#L153">153</a>               t_week ~ treated, value.var = &quot;y&quot;)[, gap := `1` - `0`]</span>
+<span class="line" id="L154"><a class="ln" href="#L154">154</a>  reference &lt;- if (last_week) gap[t_week == -1L, gap] else gap[t_week &lt; 0L, mean(gap)]</span>
+<span class="line" id="L155"><a class="ln" href="#L155">155</a>  gap[t_week &gt; 0L, mean(gap)] - reference</span>
+<span class="line" id="L156"><a class="ln" href="#L156">156</a>}</span>
+<span class="line" id="L157"><a class="ln" href="#L157">157</a>overlap &lt;- psm_panel[user_id %in% training$user_id]</span>
+<span class="line" id="L158"><a class="ln" href="#L158">158</a>bridge &lt;- data.table(</span>
+<span class="line" id="L159"><a class="ln" href="#L159">159</a>  comparison = c(&quot;Continuous outcome sample, no matching&quot;,</span>
+<span class="line" id="L160"><a class="ln" href="#L160">160</a>                 &quot;Same outcome, restriction to PSM users&quot;,</span>
+<span class="line" id="L161"><a class="ln" href="#L161">161</a>                 &quot;Same restricted users, equal weight per week&quot;,</span>
+<span class="line" id="L162"><a class="ln" href="#L162">162</a>                 &quot;Same restricted users, reference week -1&quot;,</span>
+<span class="line" id="L163"><a class="ln" href="#L163">163</a>                 &quot;Full PSM 0.30, reference week -1&quot;),</span>
+<span class="line" id="L164"><a class="ln" href="#L164">164</a>  estimate = c(changes[sample == &quot;All continuous users&quot;, answers[positive] - answers[!positive]],</span>
+<span class="line" id="L165"><a class="ln" href="#L165">165</a>               changes[sample == &quot;PSM 0.30 on continuous users&quot;, answers[positive] - answers[!positive]],</span>
+<span class="line" id="L166"><a class="ln" href="#L166">166</a>               weekly_contrast(overlap, FALSE), weekly_contrast(overlap, TRUE), weekly_contrast(psm_panel, TRUE)))</span>
+<span class="line" id="L167"><a class="ln" href="#L167">167</a>reference &lt;- fread(file.path(out, &quot;matching_attgt_average.csv&quot;))[design == &quot;PSM 0.30&quot; &amp; outcome == &quot;a_log&quot;, estimate]</span>
+<span class="line" id="L168"><a class="ln" href="#L168">168</a>stopifnot(abs(tail(bridge$estimate, 1) - reference) &lt; 1e-8)</span>
+<span class="line" id="L169"><a class="ln" href="#L169">169</a>fwrite(bridge, file.path(out, &quot;continuous_dose_answers_bridge.csv&quot;))</span></pre></html>

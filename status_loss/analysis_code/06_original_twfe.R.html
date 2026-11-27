@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/06_original_twfe.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/06_original_twfe.R</header><p>Captured source; SHA-256: <code>cb858288ba79586ea1dead87a419cd1b4a26438fbdbe603261804eab5084fbc5</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Restore the unbalanced-panel, two-way fixed-effects DiD from code/analysis/03_modeling.R.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>library(data.table)</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>library(fixest)</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>setDTthreads(1)</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>panel &lt;- as.data.table(readRDS(&quot;text_analysis/data/activity_panel.rds&quot;))</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>stopifnot(setequal(panel$t_week, c(-26L:-1L, 1L:26L)),</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>          !anyDuplicated(panel[, .(user_id, t_week)]),</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>          all(panel$post == as.integer(panel$t_week &gt; 0)))</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>output &lt;- &quot;text_analysis/outputs/reviewed/policy_revision&quot;</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>dir.create(output, recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a></span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a># The user effects absorb fixed differences, including treatment membership.</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a># The week effects absorb common time shocks, including the post indicator.</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a># Use the same right-hand side for all three outcomes.</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>outcomes &lt;- c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;)</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>fit_activity &lt;- function(outcome, weekly, data = panel, design = &quot;Unmatched&quot;) {</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>  term &lt;- if (weekly) &quot;i(t_week, treated, ref = -1)&quot; else &quot;treated:post&quot;</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>  formula &lt;- as.formula(paste0(outcome, &quot; ~ &quot;, term, &quot; | user_id + t_week&quot;))</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>  # Cluster by user, as in the original Arellano HC1 inference.</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>  fit &lt;- feols(formula, data, vcov = ~user_id, fixef.rm = &quot;none&quot;,</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>               ssc = ssc(K.fixef = &quot;none&quot;, G.adj = FALSE, t.df = &quot;conventional&quot;),</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>               nthreads = 2, notes = FALSE)</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>  beta &lt;- coef(fit)</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>  interval &lt;- confint(fit)</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>  terms &lt;- if (weekly) startsWith(names(beta), &quot;t_week::&quot;) else names(beta) == &quot;treated:post&quot;</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>  result &lt;- data.table(design = design, outcome = outcome,</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>                       specification = &quot;Two-way fixed effects&quot;, estimate = unname(beta[terms]),</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>                       std_error = unname(se(fit)[terms]), users = uniqueN(data$user_id),</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>                       rows = nobs(fit), ci_low = interval[terms, 1L], ci_high = interval[terms, 2L])</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>  stopifnot(nrow(result) == if (weekly) 51L else 1L, all(is.finite(result$estimate)))</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>  if (weekly) result[, t_week := as.integer(sub(&quot;^t_week::(-?[0-9]+):treated$&quot;, &quot;\\1&quot;, names(beta)[terms]))]</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>  result</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>}</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>fwrite(rbindlist(lapply(outcomes, fit_activity, weekly = FALSE)),</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>       file.path(output, &quot;original_twfe_average.csv&quot;))</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>fwrite(rbindlist(lapply(outcomes, fit_activity, weekly = TRUE)),</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>       file.path(output, &quot;original_twfe_weekly.csv&quot;))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a># Refit the same event-study formula on the main one-to-one matching sample.</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a># All retained users have weight one in this design.</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>grid &lt;- fread(file.path(output, &quot;grid_weights.csv&quot;), colClasses = c(design = &quot;character&quot;))</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>main_pairs &lt;- grid[design == &quot;0.30&quot;]</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>stopifnot(nrow(main_pairs) &gt; 0L, !anyDuplicated(main_pairs$user_id),</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>          all(main_pairs$weight == 1), sum(main_pairs$treated == 1) == sum(main_pairs$treated == 0))</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>matched_panel &lt;- panel[user_id %in% main_pairs$user_id]</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>stopifnot(matched_panel[, all(uniqueN(treated) == 2L), by = t_week][, all(V1)])</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>fwrite(rbindlist(lapply(outcomes, fit_activity, weekly = TRUE,</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>                       data = matched_panel, design = &quot;0.30&quot;)),</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>       file.path(output, &quot;psm_twfe_weekly.csv&quot;))</span></pre></html>

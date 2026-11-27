@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/07_continuous_shift_decomposition.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/07_continuous_shift_decomposition.R</header><p>Captured source; SHA-256: <code>cbdcb7cebfa461eaa94764bae3142193c1efbffadb0bd3737f5ecc54449b9eb2</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Cross the original and four-variable model fits with the original and rebuilt support targets.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a># Point estimates isolate changes in model adjustment and in the population being averaged.</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a>setup &lt;- new.env()</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>for (expression in parse(&quot;text_analysis/code/07_continuous_shared_history.R&quot;)) {</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>  if (is.call(expression) &amp;&amp; identical(expression[[1L]], quote(set.seed))) break</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>  eval(expression, setup)</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a>}</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>data &lt;- setup$prep$data$activity</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>shifts &lt;- setup$shifts</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>original &lt;- lapply(shifts, function(delta) {</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>  data[[paste0(&quot;supported_&quot;, delta)]] &amp; data$rel_loss &gt; 0</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>})</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>rebuilt &lt;- lapply(seq_along(shifts), function(j) {</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>  setup$support[match(data$user_id, setup$frame$user_id), j]</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>})</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>targets &lt;- list(original = original, rebuilt = rebuilt)</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>adjustment &lt;- list(original = setup$prep$covariates, shared = setup$covariates)</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a>smooth &lt;- &quot;Nonlinear additive GAM&quot;</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>linear &lt;- &quot;Linear dose with interactions&quot;</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>fits &lt;- function(outcome) {</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>  rbindlist(lapply(names(adjustment), function(spec) {</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>    predictors &lt;- adjustment[[spec]]</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a>    if (spec == &quot;original&quot;) predictors &lt;- c(predictors, paste0(&quot;base_&quot;, outcome))</span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>    smooth_formula &lt;- reformulate(</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>      c(&quot;s(rel_loss, k = 10)&quot;, paste0(&quot;s(&quot;, predictors, &quot;, k = 6)&quot;)), outcome</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>    )</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>    linear_formula &lt;- as.formula(paste(outcome, &quot;~ rel_loss * (&quot;, paste(predictors, collapse = &quot; + &quot;), &quot;)&quot;))</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>    models &lt;- setNames(list(gam(smooth_formula, data = data, method = &quot;REML&quot;),</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>                            lm(linear_formula, data = data)), c(smooth, linear))</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>    rbindlist(lapply(names(models), function(model) {</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a>      fit &lt;- models[[model]]</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>      rbindlist(lapply(names(targets), function(population) {</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>        rbindlist(lapply(seq_along(shifts), function(j) {</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>          low &lt;- data[targets[[population]][[j]]]</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>          high &lt;- copy(low)[, rel_loss := rel_loss + shifts[j]]</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>          data.table(outcome, model, adjustment = spec, support = population, shift = shifts[j],</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>                     users = nrow(low), mean_observed_loss = mean(low$rel_loss),</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>                     estimate = mean(predict(fit, high) - predict(fit, low)))</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>        }))</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>      }))</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>    }))</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>  }))</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>}</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a></span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>result &lt;- rbindlist(parallel::mclapply(setup$prep$outcomes$activity, fits, mc.cores = 3L))</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>stopifnot(nrow(result) == 72L, !anyDuplicated(result[, .(outcome, model, adjustment, support, shift)]))</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>path &lt;- &quot;text_analysis/presentation/data&quot;</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>for (spec in c(&quot;original&quot;, &quot;shared&quot;)) {</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>  reference &lt;- fread(file.path(path, if (spec == &quot;original&quot;) &quot;full26_shift_average.csv&quot; else &quot;shared_history_shift_average.csv&quot;))</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>  reference &lt;- reference[shift %in% shifts]</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>  population &lt;- if (spec == &quot;original&quot;) &quot;original&quot; else &quot;rebuilt&quot;</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>  check &lt;- result[adjustment == spec &amp; support == population][reference, on = .(outcome, model, shift)]</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>  stopifnot(nrow(check) == 18L, all(check$users == check$target_users),</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a>            max(abs(check$estimate - check$i.estimate)) &lt; 1e-7)</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>}</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>composition &lt;- rbindlist(lapply(seq_along(shifts), function(j) {</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>  old &lt;- original[[j]]</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>  new &lt;- rebuilt[[j]]</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>  data.table(shift = shifts[j], old_target = sum(old), new_target = sum(new),</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>             added = sum(new &amp; !old), removed = sum(old &amp; !new),</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>             old_mean_loss = mean(data$rel_loss[old]), new_mean_loss = mean(data$rel_loss[new]))</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>}))</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>print(composition)</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>print(dcast(result[shift == .15], outcome + model ~ adjustment + support, value.var = &quot;estimate&quot;))</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>fwrite(result, file.path(path, &quot;shared_history_shift_decomposition.csv&quot;))</span></pre></html>

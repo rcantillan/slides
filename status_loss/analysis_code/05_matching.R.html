@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/05_matching.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/05_matching.R</header><p>Captured source; SHA-256: <code>4ea5a1cf7f1fe7293cbedffc1ec45bf200a4ab292abf63057f44442de30c0f5a</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># 05_matching.R</span>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/05_matching.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/05_matching.R</header><p>Captured source; SHA-256: <code>8228aea6114eed44bcc887a22e066d753ce83492b4e28b707ffee9ad3bf9ab41</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># 05_matching.R</span>
 <span class="line" id="L2"><a class="ln" href="#L2">2</a># Build the comparison groups before estimating outcome models.</span>
 <span class="line" id="L3"><a class="ln" href="#L3">3</a># Every PSM and CEM design is written separately below.</span>
 <span class="line" id="L4"><a class="ln" href="#L4">4</a># This teaching version fits the models as written; it does not silently load cached fits.</span>
 <span class="line" id="L5"><a class="ln" href="#L5">5</a># See text_analysis/CEM.md for the empirical boundaries, ties, weights and saved diagnostics.</span>
-<span class="line" id="L6"><a class="ln" href="#L6">6</a></span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>if (Sys.getenv(&quot;STATUS_LOSS_CALIPERS_020_050_ONLY&quot;) != &quot;1&quot;) {</span>
 <span class="line" id="L7"><a class="ln" href="#L7">7</a># Read and manipulate data tables, and fit the PSM designs.</span>
 <span class="line" id="L8"><a class="ln" href="#L8">8</a>library(data.table)</span>
 <span class="line" id="L9"><a class="ln" href="#L9">9</a>library(MatchIt)</span>
@@ -1336,4 +1336,58 @@
 <span class="line" id="L1336"><a class="ln" href="#L1336">1336</a>  cem_probabilities = list(main = DECILE_PROBS, sensitivity = QUINTILE_PROBS),</span>
 <span class="line" id="L1337"><a class="ln" href="#L1337">1337</a>  cem_intervals = cem_intervals, cem_max_treated_per_control = 10,</span>
 <span class="line" id="L1338"><a class="ln" href="#L1338">1338</a>  MatchIt = as.character(packageVersion(&quot;MatchIt&quot;))), file.path(OUT_DIR, &quot;inputs.rds&quot;))</span>
-<span class="line" id="L1339"><a class="ln" href="#L1339">1339</a>writeLines(&quot;Thirteen explicit designs; five PSM widths; empirical CEM deciles/quintiles, weighted means, retention, balance and activity coverage.&quot;, file.path(OUT_DIR, &quot;VALIDATED&quot;))</span></pre></html>
+<span class="line" id="L1339"><a class="ln" href="#L1339">1339</a>writeLines(&quot;Thirteen explicit designs; five PSM widths; empirical CEM deciles/quintiles, weighted means, retention, balance and activity coverage.&quot;, file.path(OUT_DIR, &quot;VALIDATED&quot;))</span>
+<span class="line" id="L1340"><a class="ln" href="#L1340">1340</a>}</span>
+<span class="line" id="L1341"><a class="ln" href="#L1341">1341</a></span>
+<span class="line" id="L1342"><a class="ln" href="#L1342">1342</a># Expanded one-to-one probability matching without control reuse.</span>
+<span class="line" id="L1343"><a class="ln" href="#L1343">1343</a># Run with STATUS_LOSS_CALIPERS_020_050_ONLY=1.</span>
+<span class="line" id="L1344"><a class="ln" href="#L1344">1344</a>if (Sys.getenv(&quot;STATUS_LOSS_CALIPERS_020_050_ONLY&quot;) == &quot;1&quot;) {</span>
+<span class="line" id="L1345"><a class="ln" href="#L1345">1345</a>  library(data.table)</span>
+<span class="line" id="L1346"><a class="ln" href="#L1346">1346</a>  library(MatchIt)</span>
+<span class="line" id="L1347"><a class="ln" href="#L1347">1347</a>  setDTthreads(1)</span>
+<span class="line" id="L1348"><a class="ln" href="#L1348">1348</a>  frame &lt;- fread(&quot;text_analysis/data/matching_frame.csv&quot;)</span>
+<span class="line" id="L1349"><a class="ln" href="#L1349">1349</a>  grid &lt;- if (Sys.getenv(&quot;STATUS_LOSS_PSM_MAIN_PAIRS_ONLY&quot;) == &quot;1&quot;) 0.30 else seq(0.20, 0.50, by = 0.05)</span>
+<span class="line" id="L1350"><a class="ln" href="#L1350">1350</a>  panel &lt;- readRDS(&quot;text_analysis/data/activity_panel.rds&quot;)</span>
+<span class="line" id="L1351"><a class="ln" href="#L1351">1351</a>  # Concentration of contributions in the same 26 pre-announcement weeks as the DiD.</span>
+<span class="line" id="L1352"><a class="ln" href="#L1352">1352</a>  history &lt;- panel[between(t_week, -26L, -1L) &amp; weekly_activity_volume &gt; 0, .(</span>
+<span class="line" id="L1353"><a class="ln" href="#L1353">1353</a>    prior_hhi = sum((weekly_activity_volume / sum(weekly_activity_volume))^2)</span>
+<span class="line" id="L1354"><a class="ln" href="#L1354">1354</a>  ), by = user_id]</span>
+<span class="line" id="L1355"><a class="ln" href="#L1355">1355</a>  frame[history, on = &quot;user_id&quot;, prior_hhi := i.prior_hhi]</span>
+<span class="line" id="L1356"><a class="ln" href="#L1356">1356</a>  frame[is.na(prior_hhi), prior_hhi := 0]</span>
+<span class="line" id="L1357"><a class="ln" href="#L1357">1357</a>  stopifnot(all(between(frame$prior_hhi, 0, 1)))</span>
+<span class="line" id="L1358"><a class="ln" href="#L1358">1358</a>  output &lt;- &quot;text_analysis/outputs/reviewed/policy_revision&quot;</span>
+<span class="line" id="L1359"><a class="ln" href="#L1359">1359</a>  dir.create(output, recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L1360"><a class="ln" href="#L1360">1360</a></span>
+<span class="line" id="L1361"><a class="ln" href="#L1361">1361</a>  fits &lt;- parallel::mclapply(grid, function(width) {</span>
+<span class="line" id="L1362"><a class="ln" href="#L1362">1362</a>    label &lt;- sprintf(&quot;%.2f&quot;, width)</span>
+<span class="line" id="L1363"><a class="ln" href="#L1363">1363</a>    set.seed(20261019L)</span>
+<span class="line" id="L1364"><a class="ln" href="#L1364">1364</a>    fit &lt;- matchit(</span>
+<span class="line" id="L1365"><a class="ln" href="#L1365">1365</a>      treated ~ pre_comments + tenure + reputation_pre + n_answers_pre + prior_hhi,</span>
+<span class="line" id="L1366"><a class="ln" href="#L1366">1366</a>      data = frame, method = &quot;nearest&quot;, distance = &quot;glm&quot;, link = &quot;linear.logit&quot;,</span>
+<span class="line" id="L1367"><a class="ln" href="#L1367">1367</a>      estimand = &quot;ATT&quot;, ratio = 1, replace = FALSE, m.order = &quot;closest&quot;,</span>
+<span class="line" id="L1368"><a class="ln" href="#L1368">1368</a>      caliper = c(width, reputation_pre = width, n_answers_pre = width),</span>
+<span class="line" id="L1369"><a class="ln" href="#L1369">1369</a>      std.caliper = TRUE,</span>
+<span class="line" id="L1370"><a class="ln" href="#L1370">1370</a>      mahvars = ~pre_comments + tenure + reputation_pre + n_answers_pre + prior_hhi</span>
+<span class="line" id="L1371"><a class="ln" href="#L1371">1371</a>    )</span>
+<span class="line" id="L1372"><a class="ln" href="#L1372">1372</a>    selected &lt;- as.data.table(match.data(fit))[, .(user_id, treated, weight = weights, pair = subclass)]</span>
+<span class="line" id="L1373"><a class="ln" href="#L1373">1373</a>    stopifnot(nrow(selected) &gt; 0L, !anyDuplicated(selected$user_id),</span>
+<span class="line" id="L1374"><a class="ln" href="#L1374">1374</a>              all(selected$weight == 1), sum(selected$treated == 1) == sum(selected$treated == 0))</span>
+<span class="line" id="L1375"><a class="ln" href="#L1375">1375</a>    message(&quot;Matched at caliper &quot;, label, &quot;: &quot;, nrow(selected) / 2, &quot; pairs&quot;)</span>
+<span class="line" id="L1376"><a class="ln" href="#L1376">1376</a>    selected[, design := label]</span>
+<span class="line" id="L1377"><a class="ln" href="#L1377">1377</a>  }, mc.cores = min(4L, length(grid)), mc.preschedule = FALSE)</span>
+<span class="line" id="L1378"><a class="ln" href="#L1378">1378</a>  stopifnot(all(vapply(fits, is.data.table, logical(1))))</span>
+<span class="line" id="L1379"><a class="ln" href="#L1379">1379</a>  grid_weights &lt;- rbindlist(fits)</span>
+<span class="line" id="L1380"><a class="ln" href="#L1380">1380</a>  pair_rows &lt;- grid_weights[design == &quot;0.30&quot;]</span>
+<span class="line" id="L1381"><a class="ln" href="#L1381">1381</a>  pairs &lt;- merge(pair_rows[treated == 1L, .(pair, treated_id = user_id)],</span>
+<span class="line" id="L1382"><a class="ln" href="#L1382">1382</a>                 pair_rows[treated == 0L, .(pair, control_id = user_id)], by = &quot;pair&quot;)</span>
+<span class="line" id="L1383"><a class="ln" href="#L1383">1383</a>  stopifnot(nrow(pairs) * 2L == nrow(pair_rows), !anyDuplicated(pairs$treated_id),</span>
+<span class="line" id="L1384"><a class="ln" href="#L1384">1384</a>            !anyDuplicated(pairs$control_id))</span>
+<span class="line" id="L1385"><a class="ln" href="#L1385">1385</a>  grid_file &lt;- file.path(output, &quot;grid_weights.csv&quot;)</span>
+<span class="line" id="L1386"><a class="ln" href="#L1386">1386</a>  if (length(grid) == 1L) {</span>
+<span class="line" id="L1387"><a class="ln" href="#L1387">1387</a>    published &lt;- fread(grid_file, colClasses = c(design = &quot;character&quot;))[design == &quot;0.30&quot;]</span>
+<span class="line" id="L1388"><a class="ln" href="#L1388">1388</a>    stopifnot(fsetequal(published[, .(user_id, treated, weight)], pair_rows[, .(user_id, treated, weight)]))</span>
+<span class="line" id="L1389"><a class="ln" href="#L1389">1389</a>  } else {</span>
+<span class="line" id="L1390"><a class="ln" href="#L1390">1390</a>    fwrite(grid_weights[, !&quot;pair&quot;], grid_file)</span>
+<span class="line" id="L1391"><a class="ln" href="#L1391">1391</a>  }</span>
+<span class="line" id="L1392"><a class="ln" href="#L1392">1392</a>  fwrite(pairs[, .(treated_id, control_id)], file.path(output, &quot;psm_030_pairs.csv&quot;))</span>
+<span class="line" id="L1393"><a class="ln" href="#L1393">1393</a>}</span></pre></html>

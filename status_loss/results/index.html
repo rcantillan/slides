@@ -1,94 +1,81 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Activity plots: consolidated results</title>
-<style>body{max-width:1180px;margin:35px auto;padding:20px;font:18px/1.5 Arial;color:#123e49;background:#faf8f2}img{width:100%;height:auto}section{margin:50px 0}a{color:#b9543e}</style>
-<h1>Activity plots: consolidated results</h1><p>Activity window: 26 weeks before and after. Original 162 saved comparisons plus 72 new PSM 0.10/0.15 fits; see run provenance. Twelve current range-based primary comparisons are also shown; earlier range-based results are in the supplement.</p>
-<h2>New comparison plots</h2><ul>
-<li><a href="#psm-selection-profile">Probability matching: treated-user retention</a></li>
-<li><a href="#balance">Probability matching: balance on the four prior measured characteristics</a></li>
-<li><a href="#caliper-diagnostic-plots">Matching distance: retained users and remaining differences</a></li>
-<li><a href="#psm-promedio">Before and after matching: no weekly activity controls</a></li>
-<li><a href="#cem-new-balance">Did the history groups make prior behaviour more comparable?</a></li>
-<li><a href="#cem-current-average">Current history groups and probability matching: average effects</a></li>
-<li><a href="#continuous-support-grid">Larger shifts have smaller supported targets</a></li>
-<li><a href="#continuous-shift-grid">Additional-loss comparisons with nearby observed losses: all increments and both models</a></li>
-<li><a href="#continuous-cck-average-plot">Continuous difference in changes: average effect relative to zero loss</a></li>
-<li><a href="#continuous-cck-changes-plot">Group changes explain the continuous-difference in changes average</a></li>
-<li><a href="#continuous-compare-results">Different contrasts can have different signs</a></li>
-<li><a href="#activity-sensitivity-2">Probability matching sensitivity: weekly total contributions</a></li>
-<li><a href="#activity-sensitivity-3">Probability matching sensitivity: days with other contributions</a></li>
-<li><a href="#supplement-reuse-diagnostics">Supplement: control reuse and maximum matching distance diagnostics</a></li>
-<li><a href="#caliper-effects-overview">Maximum matching distance effects across both Probability matching strategies</a></li>
-<li><a href="#caliper-effects-adjustment-2">Matching distances with weekly volume controls</a></li>
-<li><a href="#caliper-effects-adjustment-3">Matching distances with other-activity day controls</a></li>
-<li><a href="#cem-version-retention">Wider history groups keep more treated users</a></li>
-<li><a href="#cem-current-weekly-comments">Current weekly comments: compare the three matching rules</a></li>
-<li><a href="#cem-current-weekly-answers">Current weekly answers: compare matching rules</a></li>
-<li><a href="#cem-current-weekly-accepted">Current weekly accepted answers: compare matching rules</a></li>
-<li><a href="#cem-current-comment-changes">Why comment estimates differ: changes in each group</a></li>
-</ul>
-<section id="psm-selection-profile"><h2>Probability matching: treated-user retention</h2><img loading="lazy" alt="Five Probability matching designs without control reuse; denominator = 49,588 eligible treated users." src="figures/consolidated_psm_retention.png"><p>Five Probability matching designs without control reuse; denominator = 49,588 eligible treated users.</p><p>No control is reused in these designs. Reuse results and their control counts adjusted for unequal weights are in the supplement.</p></section>
-<section id="balance"><h2>Probability matching: balance on the four prior measured characteristics</h2><img loading="lazy" alt="Probability matching designs and the before-matching population; standardized difference between groups on the original variables." src="figures/consolidated_psm_balance.png"><p>Probability matching designs and the before-matching population; standardized difference between groups on the original variables.</p><p>Inspect all four measured characteristics; the 0.10 line is a diagnostic reference, not an identification test.</p></section>
-<section id="caliper-diagnostic-plots"><h2>Matching distance: retained users and remaining differences</h2><img loading="lazy" alt="Five maximum distances, without control reuse. Each distance is expressed relative to the variability of the score or prior characteristic." src="figures/consolidated_caliper_diagnostics.png"><p>Five maximum distances, without control reuse. Each distance is expressed relative to the variability of the score or prior characteristic.</p><p>Wider limits retain more treated users. Check the remaining differences in all four prior characteristics alongside those counts.</p></section>
-<section id="psm-promedio"><h2>Before and after matching: no weekly activity controls</h2><img loading="lazy" alt="Every row uses no weekly activity controls. “Before matching” uses the full eligible comparison sample; the other rows use retained matched users. Colours change only the before-policy reference." src="figures/consolidated_psm_effects_1.png"><p>Every row uses no weekly activity controls. “Before matching” uses the full eligible comparison sample; the other rows use retained matched users. Colours change only the before-policy reference.</p><p>Compare the full sample with the five matching distances. The blue and orange points do not represent different activity controls.</p></section>
-<section id="cem-new-balance"><h2>Did the history groups make prior behaviour more comparable?</h2><img loading="lazy" alt="Each dot is a remaining difference in a prior group average, divided by the same before-matching spread. Zero means equal group averages; smaller values mean closer averages." src="figures/consolidated_cem_current_balance.png"><p>Each dot is a remaining difference in a prior group average, divided by the same before-matching spread. Zero means equal group averages; smaller values mean closer averages.</p><p>Compare the ungrouped users with the two current range rules. This checks measured prior history; it does not establish the causal assumptions.</p></section>
-<section id="cem-current-average"><h2>Current history groups and probability matching: average effects</h2><img loading="lazy" alt="All rows use current matching weights and no weekly activity controls. The probability-matching benchmark uses distance 0.20 without control reuse. Colours identify the two before-policy references." src="figures/consolidated_current_cem_average.png"><p>All rows use current matching weights and no weekly activity controls. The probability-matching benchmark uses distance 0.20 without control reuse. Colours identify the two before-policy references.</p><p>Different rows retain different users and weights. Compare the results under both time references; agreement or disagreement alone does not establish causality.</p></section>
-<section id="continuous-support-grid"><h2>Larger shifts have smaller supported targets</h2><img loading="lazy" alt="Each increment has its own supported positive-loss target; percentages use the 34,450 users used to fit the model." src="figures/consolidated_shift_support.png"><p>Each increment has its own supported positive-loss target; percentages use the 34,450 users used to fit the model.</p><p>Differences across increments reflect both the size of the loss increase and the target population.</p></section>
-<section id="continuous-shift-grid"><h2>Additional-loss comparisons with nearby observed losses: all increments and both models</h2><img loading="lazy" alt="Extra loss of 5–25 percentage points; model with smooth curves and linear models; 200 user repeated uncertainty calculations resamples; 95% confidence intervals for each estimate." src="figures/consolidated_shift_grid.png"><p>Extra loss of 5–25 percentage points; model with smooth curves and linear models; 200 user repeated uncertainty calculations resamples; 95% confidence intervals for each estimate.</p><p>These finite increases compare predictions for the same prior history within each increment’s supported target.</p></section>
-<section id="continuous-cck-average-plot"><h2>Continuous difference in changes: average effect relative to zero loss</h2><img loading="lazy" alt="Saved official continuous-difference in changes average export; 34,450 users; log(1 + count); 95% confidence intervals for each estimate." src="figures/consolidated_cck_average.png"><p>Saved official continuous-difference in changes average export; 34,450 users; log(1 + count); 95% confidence intervals for each estimate.</p><p>This compares positive loss with zero loss. It answers a different question from an extra 15-percentage points loss.</p></section>
-<section id="continuous-cck-changes-plot"><h2>Group changes explain the continuous-difference in changes average</h2><img loading="lazy" alt="User averages over 26 pre and 26 post weeks; positive-loss and zero-loss users; descriptive group means." src="figures/consolidated_cck_group_changes.png"><p>User averages over 26 pre and 26 post weeks; positive-loss and zero-loss users; descriptive group means.</p><p>Answers fall in both groups; the positive average contrast reflects a smaller fall among users with loss.</p></section>
-<section id="continuous-compare-results"><h2>Different contrasts can have different signs</h2><img loading="lazy" alt="Left: supported +15-percentage points model with smooth curves shift. Right: average positive-loss versus zero-loss contrast. For each estimate 95% intervals." src="figures/consolidated_continuous_contrasts.png"><p>Left: supported +15-percentage points model with smooth curves shift. Right: average positive-loss versus zero-loss contrast. For each estimate 95% intervals.</p><p>Shared outcome units do not make the effects interchangeable. The targets, comparisons and adjustment choices differ.</p></section>
-<section id="activity-sensitivity-2"><h2>Probability matching sensitivity: weekly total contributions</h2><img loading="lazy" alt="Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate." src="figures/consolidated_psm_effects_2.png"><p>Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate.</p><p>These models condition on contemporary activity, which can itself respond to treatment.</p></section>
-<section id="activity-sensitivity-3"><h2>Probability matching sensitivity: days with other contributions</h2><img loading="lazy" alt="Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate." src="figures/consolidated_psm_effects_3.png"><p>Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate.</p><p>These models condition on contemporary activity, which can itself respond to treatment.</p></section>
-<section id="supplement-reuse-diagnostics"><h2>Supplement: control reuse and maximum matching distance diagnostics</h2><img loading="lazy" alt="All five matching distances, with and without replacement; matching populations before activity restriction." src="figures/consolidated_caliper_diagnostics_all.png"><p>All five matching distances, with and without replacement; matching populations before activity restriction.</p><p>Reuse may retain more treated users while concentrating control weights. Inspect control count adjusted for unequal weights separately from distinct people.</p></section>
-<section id="caliper-effects-overview"><h2>Maximum matching distance effects across both Probability matching strategies</h2><img loading="lazy" alt="No contemporary activity control; both time references; 95% confidence intervals for each estimate; 1,000 user multiplier draws." src="figures/consolidated_caliper_effects_1.png"><p>No contemporary activity control; both time references; 95% confidence intervals for each estimate; 1,000 user multiplier draws.</p><p>Compare matching distances within each reference. Changing the maximum matching distance also changes retained users and weights.</p></section>
-<section id="caliper-effects-adjustment-2"><h2>Matching distances with weekly volume controls</h2><img loading="lazy" alt="Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate." src="figures/consolidated_caliper_effects_2.png"><p>Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate.</p><p>Contemporary activity can respond to treatment. Interpret these as conditional comparisons.</p></section>
-<section id="caliper-effects-adjustment-3"><h2>Matching distances with other-activity day controls</h2><img loading="lazy" alt="Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate." src="figures/consolidated_caliper_effects_3.png"><p>Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate.</p><p>Contemporary activity can respond to treatment. Interpret these as conditional comparisons.</p></section>
-<section id="cem-version-retention"><h2>Wider history groups keep more treated users</h2><img loading="lazy" alt="Each of the four prior characteristics is split into up to five or ten ranges. We compare treated and control users who share the same combination of four ranges." src="figures/consolidated_cem_versions.png"><p>Each of the four prior characteristics is split into up to five or ten ranges. We compare treated and control users who share the same combination of four ranges.</p><p>Wider ranges retain 30,296 treated users; narrower ranges retain 25,406. These are sample sizes; the policy comparisons are shown separately.</p></section>
-<section id="cem-current-weekly-comments"><h2>Current weekly comments: compare the three matching rules</h2><img loading="lazy" alt="Current five-range and ten-range rules, with probability matching at distance 0.20. No weekly activity controls. After-policy points use the final before-policy week as reference." src="figures/consolidated_current_cem_weekly_c_log.png"><p>Current five-range and ten-range rules, with probability matching at distance 0.20. No weekly activity controls. After-policy points use the final before-policy week as reference.</p><p>The groups, weights and starting week determine the comparison. Bars are 95% bands covering the whole weekly curve.</p></section>
-<section id="cem-current-weekly-answers"><h2>Current weekly answers: compare matching rules</h2><img loading="lazy" alt="Current weights; no weekly activity controls; final before-policy week as reference." src="figures/consolidated_current_cem_weekly_a_log.png"><p>Current weights; no weekly activity controls; final before-policy week as reference.</p><p>Compare the same outcome and estimator across the three retained populations.</p></section>
-<section id="cem-current-weekly-accepted"><h2>Current weekly accepted answers: compare matching rules</h2><img loading="lazy" alt="Current weights; no weekly activity controls; final before-policy week as reference." src="figures/consolidated_current_cem_weekly_aa_log.png"><p>Current weights; no weekly activity controls; final before-policy week as reference.</p><p>Compare the same outcome and estimator across the three retained populations.</p></section>
-<section id="cem-current-comment-changes"><h2>Why comment estimates differ: changes in each group</h2><img loading="lazy" alt="Each dot is the after-minus-before change in one group. Subtract the control change from the treated change to obtain the effect. Values use logarithm of (1 + weekly comments)." src="figures/consolidated_current_cem_comment_changes.png"><p>Each dot is the after-minus-before change in one group. Subtract the control change from the treated change to obtain the effect. Values use logarithm of (1 + weekly comments).</p><p>The arithmetic comparison changes with the retained users, their weights and the before-policy reference.</p></section>
-<h2>Additional plots retained from the base presentation</h2>
-<section><h3>activity three specs did</h3><img loading="lazy" alt="Saved activity figure" src="figures/activity_three_specs_did.png"></section>
-<section><h3>activity three specs weekly a log</h3><img loading="lazy" alt="Saved activity figure" src="figures/activity_three_specs_weekly_a_log.png"></section>
-<section><h3>activity three specs weekly aa log</h3><img loading="lazy" alt="Saved activity figure" src="figures/activity_three_specs_weekly_aa_log.png"></section>
-<section><h3>activity three specs weekly c log</h3><img loading="lazy" alt="Saved activity figure" src="figures/activity_three_specs_weekly_c_log.png"></section>
-<section><h3>full26 avg cem 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_cem_1.png"></section>
-<section><h3>full26 avg cem 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_cem_2.png"></section>
-<section><h3>full26 avg cem 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_cem_3.png"></section>
-<section><h3>full26 avg psm no reuse 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_no_reuse_1.png"></section>
-<section><h3>full26 avg psm no reuse 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_no_reuse_2.png"></section>
-<section><h3>full26 avg psm no reuse 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_no_reuse_3.png"></section>
-<section><h3>full26 avg psm reuse 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_reuse_1.png"></section>
-<section><h3>full26 avg psm reuse 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_reuse_2.png"></section>
-<section><h3>full26 avg psm reuse 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_avg_psm_reuse_3.png"></section>
-<section><h3>full26 cck level</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_cck_level.png"></section>
-<section><h3>full26 cck slope</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_cck_slope.png"></section>
-<section><h3>full26 descriptive cem a</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_descriptive_cem_a.png"></section>
-<section><h3>full26 descriptive cem aa</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_descriptive_cem_aa.png"></section>
-<section><h3>full26 descriptive cem c</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_descriptive_cem_c.png"></section>
-<section><h3>full26 shift gam 10</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_gam_10.png"></section>
-<section><h3>full26 shift gam 15</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_gam_15.png"></section>
-<section><h3>full26 shift gam 20</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_gam_20.png"></section>
-<section><h3>full26 shift gam 25</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_gam_25.png"></section>
-<section><h3>full26 shift gam 5</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_gam_5.png"></section>
-<section><h3>full26 shift models 15</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_models_15.png"></section>
-<section><h3>full26 shift weekly accepted answers</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_weekly_accepted_answers.png"></section>
-<section><h3>full26 shift weekly answers</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_weekly_answers.png"></section>
-<section><h3>full26 shift weekly comments</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_shift_weekly_comments.png"></section>
-<section><h3>full26 weekly cem a log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_a_log_1.png"></section>
-<section><h3>full26 weekly cem a log 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_a_log_2.png"></section>
-<section><h3>full26 weekly cem a log 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_a_log_3.png"></section>
-<section><h3>full26 weekly cem aa log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_aa_log_1.png"></section>
-<section><h3>full26 weekly cem aa log 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_aa_log_2.png"></section>
-<section><h3>full26 weekly cem aa log 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_aa_log_3.png"></section>
-<section><h3>full26 weekly cem c log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_c_log_1.png"></section>
-<section><h3>full26 weekly cem c log 2</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_c_log_2.png"></section>
-<section><h3>full26 weekly cem c log 3</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_cem_c_log_3.png"></section>
-<section><h3>full26 weekly psm no reuse a log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_no_reuse_a_log_1.png"></section>
-<section><h3>full26 weekly psm no reuse aa log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_no_reuse_aa_log_1.png"></section>
-<section><h3>full26 weekly psm no reuse c log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_no_reuse_c_log_1.png"></section>
-<section><h3>full26 weekly psm reuse a log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_reuse_a_log_1.png"></section>
-<section><h3>full26 weekly psm reuse aa log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_reuse_aa_log_1.png"></section>
-<section><h3>full26 weekly psm reuse c log 1</h3><img loading="lazy" alt="Saved activity figure" src="figures/full26_weekly_psm_reuse_c_log_1.png"></section>
-<section><h3>original descriptives</h3><img loading="lazy" alt="Saved activity figure" src="figures/original_descriptives.png"></section>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Status loss figures</title><style>body{max-width:1180px;margin:35px auto;padding:20px;font:18px/1.5 Arial;color:#123e49;background:#faf8f2}img{max-width:100%;height:auto}a{color:#b9543e}section{margin:40px 0}</style><h1>Figures in the current presentation</h1><p><a href="../slides.html#/portada">Presentation</a></p><ol><li><a href="#plot-1">Figure 1. Questions before and after the reform</a></li>
+<li><a href="#plot-2">Figure 2. Activity before and after the reform</a></li>
+<li><a href="#plot-3">Before matching: differences in changes with two-way fixed effects</a></li>
+<li><a href="#plot-4">Before matching: weekly changes in answers</a></li>
+<li><a href="#plot-5">Before matching: weekly changes in accepted answers</a></li>
+<li><a href="#plot-6">Before matching: weekly changes in comments</a></li>
+<li><a href="#plot-7">Probability matching: treated-user retention</a></li>
+<li><a href="#plot-8">Probability matching: balance before and after matching</a></li>
+<li><a href="#plot-9">Probability matching across calipers</a></li>
+<li><a href="#plot-10">Weekly answers before and after matching</a></li>
+<li><a href="#plot-11">Weekly accepted answers before and after matching</a></li>
+<li><a href="#plot-12">Weekly comments before and after matching</a></li>
+<li><a href="#plot-13">Prior distributions and matching cutoffs</a></li>
+<li><a href="#plot-14">Did the history groups make prior behaviour more comparable?</a></li>
+<li><a href="#plot-15">Pre-period-selected bands and caliper 0.30</a></li>
+<li><a href="#plot-16">Weekly answers across matching rules</a></li>
+<li><a href="#plot-17">Weekly accepted answers across matching rules</a></li>
+<li><a href="#plot-18">Weekly comments across matching rules</a></li>
+<li><a href="#plot-19">Where observed reputation losses concentrate</a></li>
+<li><a href="#plot-20">Observed changes in answers by loss band</a></li>
+<li><a href="#plot-21">What changes with 15 extra points of loss?</a></li>
+<li><a href="#plot-22">Who can be compared at each higher loss?</a></li>
+<li><a href="#plot-23">Main estimate at +15 points of loss</a></li>
+<li><a href="#plot-24">Both models at +20 points of loss</a></li>
+<li><a href="#plot-25">Both models at +25 points of loss</a></li>
+<li><a href="#plot-26">Two models with the same four prior variables</a></li>
+<li><a href="#plot-27">Weekly additional-loss estimates for answers</a></li>
+<li><a href="#plot-28">Weekly additional-loss estimates for accepted answers</a></li>
+<li><a href="#plot-29">Weekly additional-loss estimates for comments</a></li>
+<li><a href="#plot-30">Average change relative to users with zero loss</a></li>
+<li><a href="#plot-31">What drives the gap between the two groups?</a></li>
+<li><a href="#plot-32">How activity changed at each loss level</a></li>
+<li><a href="#plot-33">Additional loss and observed loss versus zero</a></li>
+<li><a href="#plot-34">Supplement: control reuse and maximum matching distance diagnostics</a></li>
+<li><a href="#plot-35">Wider history groups keep more treated users</a></li>
+<li><a href="#plot-36">Observed counts with Matching by history ranges: answers</a></li>
+<li><a href="#plot-37">Observed counts with Matching by history ranges: accepted answers</a></li>
+<li><a href="#plot-38">Observed counts with Matching by history ranges: comments</a></li>
+<li><a href="#plot-39">How model form changes the contrasts</a></li>
+<li><a href="#plot-40">How quickly the estimated loss curve changes</a></li>
+</ol><section id="plot-1"><h2>Figure 1. Questions before and after the reform</h2><p><img loading="lazy" src="figures/policy_revision_questions_descriptive.png" alt="Figure 1. Questions before and after the reform"></p></section>
+<section id="plot-2"><h2>Figure 2. Activity before and after the reform</h2><p><img loading="lazy" src="figures/original_descriptives.png" alt="Figure 2. Activity before and after the reform"></p></section>
+<section id="plot-3"><h2>Before matching: differences in changes with two-way fixed effects</h2><p><img loading="lazy" src="figures/policy_revision_unmatched_average.png" alt="Before matching: differences in changes with two-way fixed effects"></p></section>
+<section id="plot-4"><h2>Before matching: weekly changes in answers</h2><p><img loading="lazy" src="figures/policy_revision_unmatched_a_log.png" alt="Before matching: weekly changes in answers"></p></section>
+<section id="plot-5"><h2>Before matching: weekly changes in accepted answers</h2><p><img loading="lazy" src="figures/policy_revision_unmatched_aa_log.png" alt="Before matching: weekly changes in accepted answers"></p></section>
+<section id="plot-6"><h2>Before matching: weekly changes in comments</h2><p><img loading="lazy" src="figures/policy_revision_unmatched_c_log.png" alt="Before matching: weekly changes in comments"></p></section>
+<section id="plot-7"><h2>Probability matching: treated-user retention</h2><p><img loading="lazy" src="figures/policy_revision_psm_retention.png" alt="Probability matching: treated-user retention"></p></section>
+<section id="plot-8"><h2>Probability matching: balance before and after matching</h2><p><img loading="lazy" src="figures/policy_revision_psm_balance.png" alt="Probability matching: balance before and after matching"></p></section>
+<section id="plot-9"><h2>Probability matching across calipers</h2><p><img loading="lazy" src="figures/policy_revision_psm_average.png" alt="Probability matching across calipers"></p></section>
+<section id="plot-10"><h2>Weekly answers before and after matching</h2><p><img loading="lazy" src="figures/policy_revision_psm_a_log.png" alt="Weekly answers before and after matching"></p></section>
+<section id="plot-11"><h2>Weekly accepted answers before and after matching</h2><p><img loading="lazy" src="figures/policy_revision_psm_aa_log.png" alt="Weekly accepted answers before and after matching"></p></section>
+<section id="plot-12"><h2>Weekly comments before and after matching</h2><p><img loading="lazy" src="figures/policy_revision_psm_c_log.png" alt="Weekly comments before and after matching"></p></section>
+<section id="plot-13"><h2>Prior distributions and matching cutoffs</h2><p><img loading="lazy" src="figures/cem_prior_distributions.png" alt="Prior distributions and matching cutoffs"></p></section>
+<section id="plot-14"><h2>Did the history groups make prior behaviour more comparable?</h2><p><img loading="lazy" src="figures/cem_balance_with_herfindahl.png" alt="Did the history groups make prior behaviour more comparable?"></p></section>
+<section id="plot-15"><h2>Pre-period-selected bands and caliper 0.30</h2><p><img loading="lazy" src="figures/policy_revision_cem_average.png" alt="Pre-period-selected bands and caliper 0.30"></p></section>
+<section id="plot-16"><h2>Weekly answers across matching rules</h2><p><img loading="lazy" src="figures/policy_revision_cem_a_log.png" alt="Weekly answers across matching rules"></p></section>
+<section id="plot-17"><h2>Weekly accepted answers across matching rules</h2><p><img loading="lazy" src="figures/policy_revision_cem_aa_log.png" alt="Weekly accepted answers across matching rules"></p></section>
+<section id="plot-18"><h2>Weekly comments across matching rules</h2><p><img loading="lazy" src="figures/policy_revision_cem_c_log.png" alt="Weekly comments across matching rules"></p></section>
+<section id="plot-19"><h2>Where observed reputation losses concentrate</h2><p><img loading="lazy" src="figures/continuous_dose_distribution.png" alt="Where observed reputation losses concentrate"></p></section>
+<section id="plot-20"><h2>Observed changes in answers by loss band</h2><p><img loading="lazy" src="figures/continuous_dose_observed_answers.png" alt="Observed changes in answers by loss band"></p></section>
+<section id="plot-21"><h2>What changes with 15 extra points of loss?</h2><p><img loading="lazy" src="figures/lundberg_model_intuition_15.png" alt="What changes with 15 extra points of loss?"></p></section>
+<section id="plot-22"><h2>Who can be compared at each higher loss?</h2><p><img loading="lazy" src="figures/lundberg_support_grid.png" alt="Who can be compared at each higher loss?"></p></section>
+<section id="plot-23"><h2>Main estimate at +15 points of loss</h2><p><img loading="lazy" src="figures/lundberg_both_models_15.png" alt="Main estimate at +15 points of loss"></p></section>
+<section id="plot-24"><h2>Both models at +20 points of loss</h2><p><img loading="lazy" src="figures/lundberg_both_models_20.png" alt="Both models at +20 points of loss"></p></section>
+<section id="plot-25"><h2>Both models at +25 points of loss</h2><p><img loading="lazy" src="figures/lundberg_both_models_25.png" alt="Both models at +25 points of loss"></p></section>
+<section id="plot-26"><h2>Two models with the same four prior variables</h2><p><img loading="lazy" src="figures/lundberg_average_grid.png" alt="Two models with the same four prior variables"></p></section>
+<section id="plot-27"><h2>Weekly additional-loss estimates for answers</h2><p><img loading="lazy" src="figures/lundberg_weekly_answers.png" alt="Weekly additional-loss estimates for answers"></p></section>
+<section id="plot-28"><h2>Weekly additional-loss estimates for accepted answers</h2><p><img loading="lazy" src="figures/lundberg_weekly_accepted_answers.png" alt="Weekly additional-loss estimates for accepted answers"></p></section>
+<section id="plot-29"><h2>Weekly additional-loss estimates for comments</h2><p><img loading="lazy" src="figures/lundberg_weekly_comments.png" alt="Weekly additional-loss estimates for comments"></p></section>
+<section id="plot-30"><h2>Average change relative to users with zero loss</h2><p><img loading="lazy" src="figures/consolidated_cck_average.png" alt="Average change relative to users with zero loss"></p></section>
+<section id="plot-31"><h2>What drives the gap between the two groups?</h2><p><img loading="lazy" src="figures/consolidated_cck_group_changes.png" alt="What drives the gap between the two groups?"></p></section>
+<section id="plot-32"><h2>How activity changed at each loss level</h2><p><img loading="lazy" src="figures/full26_cck_level.png" alt="How activity changed at each loss level"></p></section>
+<section id="plot-33"><h2>Additional loss and observed loss versus zero</h2><p><img loading="lazy" src="figures/lundberg_compare_callaway.png" alt="Additional loss and observed loss versus zero"></p></section>
+<section id="plot-34"><h2>Supplement: control reuse and maximum matching distance diagnostics</h2><p><img loading="lazy" src="figures/consolidated_caliper_diagnostics_all.png" alt="Supplement: control reuse and maximum matching distance diagnostics"></p></section>
+<section id="plot-35"><h2>Wider history groups keep more treated users</h2><p><img loading="lazy" src="figures/consolidated_cem_versions.png" alt="Wider history groups keep more treated users"></p></section>
+<section id="plot-36"><h2>Observed counts with Matching by history ranges: answers</h2><p><img loading="lazy" src="figures/full26_descriptive_cem_a.png" alt="Observed counts with Matching by history ranges: answers"></p></section>
+<section id="plot-37"><h2>Observed counts with Matching by history ranges: accepted answers</h2><p><img loading="lazy" src="figures/full26_descriptive_cem_aa.png" alt="Observed counts with Matching by history ranges: accepted answers"></p></section>
+<section id="plot-38"><h2>Observed counts with Matching by history ranges: comments</h2><p><img loading="lazy" src="figures/full26_descriptive_cem_c.png" alt="Observed counts with Matching by history ranges: comments"></p></section>
+<section id="plot-39"><h2>How model form changes the contrasts</h2><p><img loading="lazy" src="figures/lundberg_model_grid.png" alt="How model form changes the contrasts"></p></section>
+<section id="plot-40"><h2>How quickly the estimated loss curve changes</h2><p><img loading="lazy" src="figures/full26_cck_slope.png" alt="How quickly the estimated loss curve changes"></p></section>
 </html>
