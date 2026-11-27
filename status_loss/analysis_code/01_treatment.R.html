@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/01_treatment.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/01_treatment.R</header><p>Captured source; SHA-256: <code>4cd64d3c78742b3ade38a78f95efa0872271a35839ad85ed8e36f03aef533074</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># 01_treatment.R</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>#</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a># Reads users_2009.csv and reproduces the treatment definition used in</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a># code/analysis/01_prepare-data.R. It keeps users who joined before the</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a># policy announcement, assigns -5 per qualifying question upvote, returns</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a># # +5 when that upvote was reversed before implementation, and defines a</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a># user as treated when the resulting status penalty is negative.</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a>#</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a># Also flags a spillover placebo group: users who had at least one</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a># qualifying question upvote (so they were &quot;at risk&quot; and, like everyone,</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a># exposed to the policy announcement) but whose net penalty came out to</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a># zero because the upvote was reversed before implementation. These</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a># &quot;at-risk, spared&quot; users sit inside the control group (treated == 0) but,</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a># unlike genuinely never-at-risk control users, they had something to lose</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a># and plausibly followed the controversy. If they react like treated users,</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a># that points to spillover/anticipation rather than the personal reputation</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a># loss itself; if they react like the rest of control, that rules it out.</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>#</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a># Outputs:</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>#   user_treatment_r.csv: one row per eligible user.</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a>#   post_type_map.rds: question/answer type for each post, reused later.</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a></span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>library(data.table)</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>setDTthreads(threads = 8)</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a>ROOT      &lt;- &quot;/home/rober/Documents/RA/status_loss&quot;</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>USERS_CSV &lt;- file.path(ROOT, &quot;users_2009.csv&quot;)</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>OUT_DIR   &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a></span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>EVENT_TIME      &lt;- 1268942400   # 2010-03-19, policy announced</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>EVENT_IMPLEMENT &lt;- 1269115200   # 2010-03-21, policy implemented</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a># Reading users_2009.csv (5.5GB)</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>u &lt;- fread(USERS_CSV,</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>           select = c(&quot;user_id&quot;, &quot;post_id&quot;, &quot;post_type&quot;, &quot;creation_date&quot;,</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>                      &quot;reputation_change&quot;, &quot;reputation_history_type&quot;,</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>                      &quot;first_date_user&quot;))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a># Build the post lookup used to identify whether each reputation event belongs</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a># to a question or an answer. This is the same merge used in 01_prepare-data.R.</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>p &lt;- u[post_type == &quot;question&quot; | post_type == &quot;answer&quot;][, c(&quot;post_id&quot;, &quot;post_type&quot;)]</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a>colnames(p) &lt;- c(&quot;post_id&quot;, &quot;post_type_status&quot;)</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>p &lt;- unique(p)  # there are some duplicates with last activity date after 2021</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a></span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a># Save this large lookup once so later scripts do not rescan users_2009.csv.</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>saveRDS(p, file.path(OUT_DIR, &quot;post_type_map.rds&quot;), compress = FALSE)</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a></span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a># The lookup assigns question/answer type by post_id regardless of row order,</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a># avoiding fill-down errors and allowing reuse in later analyses.</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>u &lt;- merge(u, p, by = &quot;post_id&quot;, all = TRUE)</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a></span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a># Get the first non-missing registration date per user (assumed consistent).</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>test   &lt;- u[!is.na(first_date_user), first_date_user[1], by = user_id]</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a></span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a># Select users already registered before the policy announcement.</span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a>u_keep &lt;- test[V1 &lt; EVENT_TIME]$user_id</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a></span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a># Keep all event records belonging to these eligible users.</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>u      &lt;- u[user_id %in% u_keep]</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a></span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a># Sort each user&#x27;s events chronologically.</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>u &lt;- u[order(user_id, creation_date)]</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a></span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a># Label comment records in the post-type classification column.</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>u[post_type == &quot;comment&quot;, post_type_status := &quot;comment&quot;]</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a></span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a># Mark events at or after implementation as 1, and earlier events as 0.</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>u[, policy_implement := ifelse(creation_date &gt;= EVENT_IMPLEMENT, 1, 0)]</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a></span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a># Apply both halves of the rule from 01_prepare-data.R lines 48-50:</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>#   post_upvoted   + question + reputation_change==10  -&gt; -5 (the penalty)</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>#   post_unupvoted + question + reputation_change==-10 -&gt; +5 (reverses it,</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>#     if the upvote that would&#x27;ve triggered the penalty got un-done before</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>#     the policy took effect)</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a></span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>u[, upvote_marker := 0]</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>u[reputation_history_type == &quot;post_upvoted&quot;   &amp; post_type_status == &quot;question&quot; &amp; reputation_change == 10,  upvote_marker := -5]</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>u[reputation_history_type == &quot;post_unupvoted&quot; &amp; post_type_status == &quot;question&quot; &amp; reputation_change == -10, upvote_marker := +5]</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a></span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>user_penalty &lt;- u[policy_implement == 0, .(</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>  status_penalty = sum(upvote_marker),</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>  # Count of qualifying penalty events (-5 markers), before netting against</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>  # any reversals (+5 markers). A user can have n_qualifying_events &gt; 0 and</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>  # still end up with status_penalty == 0 if every one of those events was</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>  # reversed before implementation.</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>  n_qualifying_events = sum(upvote_marker == -5)</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>), by = user_id]</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a>u &lt;- merge(u, user_penalty, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a></span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>u[, treated := ifelse(status_penalty &lt; 0, 1, 0)]</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a>u[, at_risk := ifelse(n_qualifying_events &gt; 0, 1, 0)]</span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a>u[, spared_control := ifelse(at_risk == 1 &amp; treated == 0, 1, 0)]</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a></span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a># Additional pre-policy matching covariates (06_matching.R): reputation</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a># level and question/answer posting mix. Both are computed strictly before</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a># EVENT_TIME (the announcement, same cutoff as period == &quot;pre&quot; everywhere</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a># else in the pipeline) so they are genuinely pre-treatment -- reputation</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a># measured after the announcement would partly *be* the treatment (losing</span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a># the upvote is a reputation event itself), so it cannot be used as a</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a># matching covariate without conditioning away part of the effect this</span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a># design is trying to estimate.</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a></span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a>user_reputation_pre &lt;- u[creation_date &lt; EVENT_TIME, .(</span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a>  reputation_pre = sum(reputation_change, na.rm = TRUE)</span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a>), by = user_id]</span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a></span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a>user_qa_mix &lt;- u[</span>
+<span class="line" id="L109"><a class="ln" href="#L109">109</a>  creation_date &lt; EVENT_TIME &amp; post_type %in% c(&quot;question&quot;, &quot;answer&quot;),</span>
+<span class="line" id="L110"><a class="ln" href="#L110">110</a>  .(</span>
+<span class="line" id="L111"><a class="ln" href="#L111">111</a>    n_questions_pre = sum(post_type == &quot;question&quot;),</span>
+<span class="line" id="L112"><a class="ln" href="#L112">112</a>    n_answers_pre   = sum(post_type == &quot;answer&quot;)</span>
+<span class="line" id="L113"><a class="ln" href="#L113">113</a>  ),</span>
+<span class="line" id="L114"><a class="ln" href="#L114">114</a>  by = user_id</span>
+<span class="line" id="L115"><a class="ln" href="#L115">115</a>]</span>
+<span class="line" id="L116"><a class="ln" href="#L116">116</a></span>
+<span class="line" id="L117"><a class="ln" href="#L117">117</a># Share of questions among all questions and answers posted by each user before the announcement.</span>
+<span class="line" id="L118"><a class="ln" href="#L118">118</a>user_qa_mix[, pct_questions_pre := n_questions_pre / (n_questions_pre + n_answers_pre)]</span>
+<span class="line" id="L119"><a class="ln" href="#L119">119</a></span>
+<span class="line" id="L120"><a class="ln" href="#L120">120</a># Add to u </span>
+<span class="line" id="L121"><a class="ln" href="#L121">121</a>u &lt;- merge(u, user_reputation_pre, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L122"><a class="ln" href="#L122">122</a>u &lt;- merge(u, user_qa_mix, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L123"><a class="ln" href="#L123">123</a>u[is.na(reputation_pre), reputation_pre := 0]</span>
+<span class="line" id="L124"><a class="ln" href="#L124">124</a>u[is.na(n_questions_pre), n_questions_pre := 0L]</span>
+<span class="line" id="L125"><a class="ln" href="#L125">125</a>u[is.na(n_answers_pre), n_answers_pre := 0L]</span>
+<span class="line" id="L126"><a class="ln" href="#L126">126</a></span>
+<span class="line" id="L127"><a class="ln" href="#L127">127</a># Compute cohort and tenure exactly as in 01_prepare-data.R lines 80-88.</span>
+<span class="line" id="L128"><a class="ln" href="#L128">128</a># These variables are used later for matching.</span>
+<span class="line" id="L129"><a class="ln" href="#L129">129</a>u_cohort &lt;- u[, min(first_date_user, na.rm = TRUE), by = user_id]</span>
+<span class="line" id="L130"><a class="ln" href="#L130">130</a>u_cohort[, cohort := format(as.POSIXct(V1, origin = &quot;1970-01-01&quot;), &quot;%Y-%m&quot;)]</span>
+<span class="line" id="L131"><a class="ln" href="#L131">131</a></span>
+<span class="line" id="L132"><a class="ln" href="#L132">132</a># add to u </span>
+<span class="line" id="L133"><a class="ln" href="#L133">133</a>u &lt;- merge(u, u_cohort[, c(&quot;user_id&quot;, &quot;cohort&quot;)], by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L134"><a class="ln" href="#L134">134</a>u[, tenure := (EVENT_TIME - first_date_user) / (60*60*24*7)]</span>
+<span class="line" id="L135"><a class="ln" href="#L135">135</a>u[, tenure := mean(tenure, na.rm = TRUE), by = user_id]</span>
+<span class="line" id="L136"><a class="ln" href="#L136">136</a></span>
+<span class="line" id="L137"><a class="ln" href="#L137">137</a>user_df &lt;- u[, .(</span>
+<span class="line" id="L138"><a class="ln" href="#L138">138</a>  status_penalty      = status_penalty[1],</span>
+<span class="line" id="L139"><a class="ln" href="#L139">139</a>  n_qualifying_events = n_qualifying_events[1],</span>
+<span class="line" id="L140"><a class="ln" href="#L140">140</a>  at_risk             = at_risk[1],</span>
+<span class="line" id="L141"><a class="ln" href="#L141">141</a>  spared_control      = spared_control[1],</span>
+<span class="line" id="L142"><a class="ln" href="#L142">142</a>  first_date_user     = first_date_user[1],</span>
+<span class="line" id="L143"><a class="ln" href="#L143">143</a>  treated             = treated[1],</span>
+<span class="line" id="L144"><a class="ln" href="#L144">144</a>  cohort              = cohort[1],</span>
+<span class="line" id="L145"><a class="ln" href="#L145">145</a>  tenure              = tenure[1],</span>
+<span class="line" id="L146"><a class="ln" href="#L146">146</a>  reputation_pre      = reputation_pre[1],</span>
+<span class="line" id="L147"><a class="ln" href="#L147">147</a>  n_questions_pre     = n_questions_pre[1],</span>
+<span class="line" id="L148"><a class="ln" href="#L148">148</a>  n_answers_pre       = n_answers_pre[1],</span>
+<span class="line" id="L149"><a class="ln" href="#L149">149</a>  pct_questions_pre   = pct_questions_pre[1]</span>
+<span class="line" id="L150"><a class="ln" href="#L150">150</a>), by = user_id]</span>
+<span class="line" id="L151"><a class="ln" href="#L151">151</a></span>
+<span class="line" id="L152"><a class="ln" href="#L152">152</a>out_path &lt;- file.path(OUT_DIR, &quot;user_treatment_r.csv&quot;)</span>
+<span class="line" id="L153"><a class="ln" href="#L153">153</a>fwrite(user_df, out_path)</span></pre></html>

@@ -1,0 +1,30 @@
+{
+  "type": "Generated schematic illustration",
+  "context": "Hypothetical Karnataka village; not a BSS observation or simulation output",
+  "interpretation": "Six households, three forced initiators, information eligibility, two-source adoption threshold",
+  "successful_information_contacts": [
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "successful_adoption_contacts": [
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "not_shown": "Complete underlying A and B networks; continued propagation if any; repeated-run probabilities"
+}

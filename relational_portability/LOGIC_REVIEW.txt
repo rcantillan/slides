@@ -9,7 +9,7 @@ La presentación pregunta si una ventaja relacional se conserva entre tareas suc
 La tarea puede corresponder a una organización o a un hogar. En BSS, la organización selecciona y el resultado para el hogar es la designación. La adopción es una decisión del hogar. Que el prestamista no observara las redes no hace aleatoria su selección ni impide que los roles se correlacionen con centralidad.
 
 3. Cómo se conectan las piezas
-BSS compara designación y adopción propia. El experimento independiente registra alcance informativo de conjuntos aleatorios en otras aldeas. La simulación sigue información y adopción de actores construidos. Designación e información no se equiparan. La simulación ilustra la lógica general, no reconstruye la secuencia de BSS. La comparación queda visible en el slide s22.
+BSS compara designación y adopción propia para los mismos hogares, dentro de aldeas y con controles comunes. La simulación sigue información y adopción de actores construidos. Designación e información no se equiparan. La simulación ilustra la lógica general, no reconstruye la secuencia de BSS. Esta distinción queda visible en el slide s22.
 
 4. Formalización
 El score pondera posiciones fijas, comparables, con pesos no negativos y contribuciones aditivas. Dominancia entre dominios impide una inversión estricta. Perfiles contrapuestos permiten invertir si el cambio cruza el umbral del par. No es una predicción universal para cascadas no lineales.
@@ -36,3 +36,6 @@ Se retiró el desvío principal sobre pérdidas de política. La diapositiva de 
 
 10. Archivos alineados
 slides.qmd, slides.html, talk_script.md y PREGUNTAS_REDES.txt se actualizaron conjuntamente. Se conserva la figura vectorial preferida por el usuario con la secuencia de tareas agregada. No se ejecutaron nuevas simulaciones en esta revisión.
+
+Actualización 2026-10-07: retiro del benchmark RCT
+La comparación entre estudios no establece una inversión por tarea: mezclaba asociaciones within de resultados propios con asociaciones between de iniciadores y resultados colectivos. La auditoría a nivel de aldea arroja contrastes BSS negativos e imprecisos y no fundamenta una oposición con el RCT. Se retira el slide y se alinea el guion. Los archivos de la auditoría y los datos permanecen conservados. El paper requiere reordenar el argumento alrededor de BSS y la ilustración computacional; su fuente LaTeX no se modifica en esta tarea. La atribución causal a capacidades de las relaciones sigue sin identificarse; los contrastes por generadores y la división Advice/Decision deben permanecer visibles.

@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/03_build_activity_panel.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/03_build_activity_panel.R</header><p>Captured source; SHA-256: <code>b38b1c7b1cb0e2cb88d3e7d88780cb1185b9e1d5b9349f43f6e48028bf098467</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># 03_build_activity_panel.R</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a>#</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a># Build the weekly activity data once for later descriptives and models.</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a># Reuse the eligible users, treatment and post lookup saved by 01_treatment.R.</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a># Use users_2009.csv for activity; comment JSON coverage does not limit this panel.</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a># Keep observed active weeks, following the original analysis after its activity filter.</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a># Do not add rows for inactive weeks or impose a minimum tenure requirement.</span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a></span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a># Load tools for reading, joining and aggregating data tables.</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>library(data.table)</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a></span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a># Limit data.table to eight threads, as in 01_treatment.R.</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>setDTthreads(threads = 8)</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a></span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a># Set the project folder and the folder for the saved datasets.</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>ROOT &lt;- &quot;/home/rober/Documents/RA/status_loss&quot;</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>DATA_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a></span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a># Set the original activity file to read.</span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a>ACTIVITY_FILE &lt;- file.path(ROOT, &quot;users_2009.csv&quot;)</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a></span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a># Set the announcement and implementation times in seconds since January 1, 1970 (UTC).</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>EVENT_TIME &lt;- 1268942400</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>EVENT_IMPLEMENT &lt;- 1269115200</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a># Set the number of seconds in a day and a week.</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>DAY_S &lt;- 60 * 60 * 24</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>WEEK_S &lt;- DAY_S * 7</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a></span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a># Set the maximum number of weeks to include before and after the announcement.</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>MAX_PRE_WEEKS &lt;- 26L</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>MAX_POST_WEEKS &lt;- 26L</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a></span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a># List the required activity weeks, excluding week zero.</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>ANALYSIS_WEEKS &lt;- c(seq.int(-MAX_PRE_WEEKS, -1L), seq.int(1L, MAX_POST_WEEKS))</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a></span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a># Read the user-level data saved by 01_treatment.R.</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>users &lt;- fread(file.path(DATA_DIR, &quot;user_treatment_r.csv&quot;))</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a></span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a># Check that each eligible user appears once and has a treatment and penalty.</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>stopifnot(!anyDuplicated(users$user_id), !anyNA(users$treated), !anyNA(users$status_penalty))</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a></span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a># Read only the raw columns needed for activity and reputation history.</span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a>u &lt;- fread(ACTIVITY_FILE, select = c(</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>  &quot;thread&quot;, &quot;user_id&quot;, &quot;creation_date&quot;, &quot;post_id&quot;, &quot;post_type&quot;, &quot;is_accepted&quot;,</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>  &quot;reputation_change&quot;, &quot;reputation_history_type&quot;</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>))</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a></span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a># Keep publication and comment links for later context work before filtering users.</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a># This lookup includes other authors needed to identify thread ownership.</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>context_records &lt;- unique(u[post_type %in% c(&quot;question&quot;, &quot;answer&quot;, &quot;comment&quot;),</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>                             .(thread, user_id, creation_date, post_id, post_type, is_accepted)])</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a></span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a># Read the saved question/answer lookup instead of constructing it again.</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>post_map &lt;- readRDS(file.path(DATA_DIR, &quot;post_type_map.rds&quot;))</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a># Add the publication type to each event using post_id, as in the original script.</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>u &lt;- merge(u, post_map, by = &quot;post_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a></span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a># Keep records belonging to the eligible users and add their saved characteristics.</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>u &lt;- merge(u, users, by = &quot;user_id&quot;)</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a></span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a># Release the lookup now that its information has been added.</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>rm(post_map)</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a></span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a># Sort each user&#x27;s full event history by time before calculating reputation.</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>u &lt;- u[order(user_id, creation_date)]</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a></span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a># Mark events at or after implementation as 1, and earlier events as 0.</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>u[, policy_implement := ifelse(creation_date &gt;= EVENT_IMPLEMENT, 1, 0)]</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a></span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a># Mark the reputation adjustment for question votes; reuse the saved user penalty.</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>u[, upvote_marker := 0]</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>u[reputation_history_type == &quot;post_upvoted&quot; &amp; post_type_status == &quot;question&quot; &amp;</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>    reputation_change == 10, upvote_marker := -5]</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>u[reputation_history_type == &quot;post_unupvoted&quot; &amp; post_type_status == &quot;question&quot; &amp;</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>    reputation_change == -10, upvote_marker := 5]</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a></span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a># Apply the new question-vote values only to events at or after implementation.</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>u[, rep_change_new := ifelse(policy_implement == 0, reputation_change,</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>                            reputation_change + upvote_marker)]</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a></span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a># Sum each user&#x27;s adjusted reputation changes over their full recorded history.</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>u[, status_cum := cumsum(rep_change_new), by = user_id]</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a></span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a># Add the saved retroactive penalty to reputation at or after implementation.</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a># Keep the original calculation; it does not impose a minimum reputation of 1.</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a>u[policy_implement == 1, status_cum := status_cum + status_penalty]</span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a></span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a># Start the original proportional-loss measure at zero for every user.</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>u[, penalty_prop := 0]</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a></span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a># Divide the absolute penalty by the last recorded reputation before implementation.</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a># If the last recorded reputation is not positive, use zero, as in the original.</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>u[policy_implement == 0, penalty_prop := ifelse(</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>  status_cum[.N] &gt; 0, abs(status_penalty[.N] / status_cum[.N]), 0</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>), by = user_id]</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a></span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a># Copy this user-level measure to all of the user&#x27;s event records.</span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a>u[, penalty_prop := max(penalty_prop, na.rm = TRUE), by = user_id]</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a></span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a># Keep one value of the original proportional loss per user.</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a>user_dose &lt;- u[, .(penalty_prop = penalty_prop[1]), by = user_id]</span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a></span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a># Add the original proportional loss to the saved user characteristics.</span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a>activity_users &lt;- merge(users, user_dose, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a></span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a># Record absolute reputation loss as a non-negative number of points.</span>
+<span class="line" id="L109"><a class="ln" href="#L109">109</a>activity_users[, loss_points := pmax(-status_penalty, 0)]</span>
+<span class="line" id="L110"><a class="ln" href="#L110">110</a></span>
+<span class="line" id="L111"><a class="ln" href="#L111">111</a># Keep the later continuous-model definition separately: loss / max(pre-reputation + 1, 1).</span>
+<span class="line" id="L112"><a class="ln" href="#L112">112</a># This uses reputation before the announcement, not before implementation.</span>
+<span class="line" id="L113"><a class="ln" href="#L113">113</a>activity_users[, rel_loss := loss_points / pmax(reputation_pre + 1, 1)]</span>
+<span class="line" id="L114"><a class="ln" href="#L114">114</a></span>
+<span class="line" id="L115"><a class="ln" href="#L115">115</a># Measure each event&#x27;s time from the announcement in weeks.</span>
+<span class="line" id="L116"><a class="ln" href="#L116">116</a>u[, t_week := (creation_date - EVENT_TIME) / WEEK_S]</span>
+<span class="line" id="L117"><a class="ln" href="#L117">117</a></span>
+<span class="line" id="L118"><a class="ln" href="#L118">118</a># Assign whole week numbers: 2 days before gives -1; 2 days after gives 1.</span>
+<span class="line" id="L119"><a class="ln" href="#L119">119</a># This matches the original floor-before/ceiling-after rule.</span>
+<span class="line" id="L120"><a class="ln" href="#L120">120</a>u[, t_week := ifelse(t_week &gt;= 0, ceiling(t_week), floor(t_week))]</span>
+<span class="line" id="L121"><a class="ln" href="#L121">121</a></span>
+<span class="line" id="L122"><a class="ln" href="#L122">122</a># Keep the selected weeks only after the full reputation history has been calculated.</span>
+<span class="line" id="L123"><a class="ln" href="#L123">123</a>u &lt;- u[t_week %in% ANALYSIS_WEEKS]</span>
+<span class="line" id="L124"><a class="ln" href="#L124">124</a></span>
+<span class="line" id="L125"><a class="ln" href="#L125">125</a># Mark events at or after the announcement as post-policy observations.</span>
+<span class="line" id="L126"><a class="ln" href="#L126">126</a>u[, post := ifelse(creation_date &gt;= EVENT_TIME, 1, 0)]</span>
+<span class="line" id="L127"><a class="ln" href="#L127">127</a></span>
+<span class="line" id="L128"><a class="ln" href="#L128">128</a># Count contributions and retain the last reputation value in each observed user-week.</span>
+<span class="line" id="L129"><a class="ln" href="#L129">129</a># aa sums is_accepted across records, matching the original script.</span>
+<span class="line" id="L130"><a class="ln" href="#L130">130</a># It can be negative; preserve that count and adjust only its log below.</span>
+<span class="line" id="L131"><a class="ln" href="#L131">131</a>panel &lt;- u[, .(</span>
+<span class="line" id="L132"><a class="ln" href="#L132">132</a>  q = sum(post_type == &quot;question&quot;, na.rm = TRUE),</span>
+<span class="line" id="L133"><a class="ln" href="#L133">133</a>  a = sum(post_type == &quot;answer&quot;, na.rm = TRUE),</span>
+<span class="line" id="L134"><a class="ln" href="#L134">134</a>  aa = sum(is_accepted, na.rm = TRUE),</span>
+<span class="line" id="L135"><a class="ln" href="#L135">135</a>  c = sum(post_type == &quot;comment&quot;),</span>
+<span class="line" id="L136"><a class="ln" href="#L136">136</a>  s = status_cum[.N],</span>
+<span class="line" id="L137"><a class="ln" href="#L137">137</a>  post = post[.N]</span>
+<span class="line" id="L138"><a class="ln" href="#L138">138</a>), by = .(user_id, t_week)]</span>
+<span class="line" id="L139"><a class="ln" href="#L139">139</a></span>
+<span class="line" id="L140"><a class="ln" href="#L140">140</a># Keep only weeks with a question, answer or comment, as in the original descriptives.</span>
+<span class="line" id="L141"><a class="ln" href="#L141">141</a># Weeks containing only reputation events do not enter the activity analysis.</span>
+<span class="line" id="L142"><a class="ln" href="#L142">142</a>panel &lt;- panel[q + a + c &gt; 0]</span>
+<span class="line" id="L143"><a class="ln" href="#L143">143</a></span>
+<span class="line" id="L144"><a class="ln" href="#L144">144</a># Add the user-level treatment, covariates and continuous-loss measures once.</span>
+<span class="line" id="L145"><a class="ln" href="#L145">145</a>panel &lt;- merge(panel, activity_users, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span class="line" id="L146"><a class="ln" href="#L146">146</a></span>
+<span class="line" id="L147"><a class="ln" href="#L147">147</a># Transform weekly contribution counts using the original log(1 + count) definition.</span>
+<span class="line" id="L148"><a class="ln" href="#L148">148</a>panel[, q_log := log(q + 1)]</span>
+<span class="line" id="L149"><a class="ln" href="#L149">149</a>panel[, a_log := log(a + 1)]</span>
+<span class="line" id="L150"><a class="ln" href="#L150">150</a>panel[, aa_log := log(pmax(aa, 0) + 1)]</span>
+<span class="line" id="L151"><a class="ln" href="#L151">151</a>panel[, c_log := log(c + 1)]</span>
+<span class="line" id="L152"><a class="ln" href="#L152">152</a></span>
+<span class="line" id="L153"><a class="ln" href="#L153">153</a># Count total weekly contributions; accepted answers are already included in answers.</span>
+<span class="line" id="L154"><a class="ln" href="#L154">154</a># This variable may respond to treatment; using it as a control changes interpretation.</span>
+<span class="line" id="L155"><a class="ln" href="#L155">155</a>panel[, weekly_activity_volume := as.numeric(q + a + c)]</span>
+<span class="line" id="L156"><a class="ln" href="#L156">156</a></span>
+<span class="line" id="L157"><a class="ln" href="#L157">157</a># Keep contribution records to count active days within each week.</span>
+<span class="line" id="L158"><a class="ln" href="#L158">158</a>activity_days &lt;- u[post_type %in% c(&quot;question&quot;, &quot;answer&quot;, &quot;comment&quot;),</span>
+<span class="line" id="L159"><a class="ln" href="#L159">159</a>                   .(user_id, t_week, creation_date, post_type)]</span>
+<span class="line" id="L160"><a class="ln" href="#L160">160</a></span>
+<span class="line" id="L161"><a class="ln" href="#L161">161</a># Measure days from the announcement, using the same rounding rule as for weeks.</span>
+<span class="line" id="L162"><a class="ln" href="#L162">162</a>activity_days[, activity_day := (creation_date - EVENT_TIME) / DAY_S]</span>
+<span class="line" id="L163"><a class="ln" href="#L163">163</a>activity_days[, activity_day := ifelse(activity_day &gt;= 0, ceiling(activity_day), floor(activity_day))]</span>
+<span class="line" id="L164"><a class="ln" href="#L164">164</a></span>
+<span class="line" id="L165"><a class="ln" href="#L165">165</a># Keep one record per user, week, day and contribution type before counting days.</span>
+<span class="line" id="L166"><a class="ln" href="#L166">166</a>activity_days &lt;- unique(activity_days[, .(user_id, t_week, activity_day, post_type)])</span>
+<span class="line" id="L167"><a class="ln" href="#L167">167</a></span>
+<span class="line" id="L168"><a class="ln" href="#L168">168</a># Count days with any contribution and days with the contribution types used as controls.</span>
+<span class="line" id="L169"><a class="ln" href="#L169">169</a>weekly_days &lt;- activity_days[, .(</span>
+<span class="line" id="L170"><a class="ln" href="#L170">170</a>  days_all = uniqueN(activity_day),</span>
+<span class="line" id="L171"><a class="ln" href="#L171">171</a>  days_questions_answers = uniqueN(activity_day[post_type %in% c(&quot;question&quot;, &quot;answer&quot;)]),</span>
+<span class="line" id="L172"><a class="ln" href="#L172">172</a>  days_questions_comments = uniqueN(activity_day[post_type %in% c(&quot;question&quot;, &quot;comment&quot;)])</span>
+<span class="line" id="L173"><a class="ln" href="#L173">173</a>), by = .(user_id, t_week)]</span>
+<span class="line" id="L174"><a class="ln" href="#L174">174</a></span>
+<span class="line" id="L175"><a class="ln" href="#L175">175</a># Add the active-day counts to the existing active user-weeks.</span>
+<span class="line" id="L176"><a class="ln" href="#L176">176</a>panel &lt;- merge(panel, weekly_days, by = c(&quot;user_id&quot;, &quot;t_week&quot;), all.x = TRUE)</span>
+<span class="line" id="L177"><a class="ln" href="#L177">177</a></span>
+<span class="line" id="L178"><a class="ln" href="#L178">178</a># Sort the final panel by user and week for inspection and later analyses.</span>
+<span class="line" id="L179"><a class="ln" href="#L179">179</a>panel &lt;- panel[order(user_id, t_week)]</span>
+<span class="line" id="L180"><a class="ln" href="#L180">180</a></span>
+<span class="line" id="L181"><a class="ln" href="#L181">181</a># Check that each user-week appears once and has valid activity-day counts.</span>
+<span class="line" id="L182"><a class="ln" href="#L182">182</a>stopifnot(!anyDuplicated(panel[, .(user_id, t_week)]), !anyNA(panel$treated),</span>
+<span class="line" id="L183"><a class="ln" href="#L183">183</a>          !anyNA(panel$days_all), all(panel$days_all &gt;= 1 &amp; panel$days_all &lt;= 7),</span>
+<span class="line" id="L184"><a class="ln" href="#L184">184</a>          all(panel$days_questions_answers &gt;= 0 &amp; panel$days_questions_answers &lt;= panel$days_all),</span>
+<span class="line" id="L185"><a class="ln" href="#L185">185</a>          all(panel$days_questions_comments &gt;= 0 &amp; panel$days_questions_comments &lt;= panel$days_all))</span>
+<span class="line" id="L186"><a class="ln" href="#L186">186</a></span>
+<span class="line" id="L187"><a class="ln" href="#L187">187</a># Check that the activity data cover every requested week across all eligible users.</span>
+<span class="line" id="L188"><a class="ln" href="#L188">188</a>missing_weeks &lt;- setdiff(ANALYSIS_WEEKS, unique(panel$t_week))</span>
+<span class="line" id="L189"><a class="ln" href="#L189">189</a>if (length(missing_weeks) &gt; 0L) {</span>
+<span class="line" id="L190"><a class="ln" href="#L190">190</a>  stop(&quot;Activity data do not cover all requested weeks. Missing weeks: &quot;,</span>
+<span class="line" id="L191"><a class="ln" href="#L191">191</a>       paste(missing_weeks, collapse = &quot;, &quot;))</span>
+<span class="line" id="L192"><a class="ln" href="#L192">192</a>}</span>
+<span class="line" id="L193"><a class="ln" href="#L193">193</a></span>
+<span class="line" id="L194"><a class="ln" href="#L194">194</a># Summarize observed active user-weeks and contributions by treatment group and week.</span>
+<span class="line" id="L195"><a class="ln" href="#L195">195</a>activity_coverage &lt;- panel[, .(</span>
+<span class="line" id="L196"><a class="ln" href="#L196">196</a>  n_active_users = .N,</span>
+<span class="line" id="L197"><a class="ln" href="#L197">197</a>  questions = sum(q),</span>
+<span class="line" id="L198"><a class="ln" href="#L198">198</a>  answers = sum(a),</span>
+<span class="line" id="L199"><a class="ln" href="#L199">199</a>  comments = sum(c)</span>
+<span class="line" id="L200"><a class="ln" href="#L200">200</a>), by = .(treated, t_week)][order(treated, t_week)]</span>
+<span class="line" id="L201"><a class="ln" href="#L201">201</a></span>
+<span class="line" id="L202"><a class="ln" href="#L202">202</a># Record the selected limits alongside the observed activity coverage.</span>
+<span class="line" id="L203"><a class="ln" href="#L203">203</a>activity_coverage[, max_pre_weeks := MAX_PRE_WEEKS]</span>
+<span class="line" id="L204"><a class="ln" href="#L204">204</a>activity_coverage[, max_post_weeks := MAX_POST_WEEKS]</span>
+<span class="line" id="L205"><a class="ln" href="#L205">205</a></span>
+<span class="line" id="L206"><a class="ln" href="#L206">206</a># Save the weekly panel, user-level data and coverage for later scripts to load.</span>
+<span class="line" id="L207"><a class="ln" href="#L207">207</a>saveRDS(panel, file.path(DATA_DIR, &quot;activity_panel.rds&quot;))</span>
+<span class="line" id="L208"><a class="ln" href="#L208">208</a>fwrite(activity_users, file.path(DATA_DIR, &quot;activity_users.csv&quot;))</span>
+<span class="line" id="L209"><a class="ln" href="#L209">209</a>fwrite(activity_coverage, file.path(DATA_DIR, &quot;activity_window_coverage.csv&quot;))</span>
+<span class="line" id="L210"><a class="ln" href="#L210">210</a></span>
+<span class="line" id="L211"><a class="ln" href="#L211">211</a># Save thread links once so the context scripts do not read the raw history again.</span>
+<span class="line" id="L212"><a class="ln" href="#L212">212</a>saveRDS(context_records, file.path(DATA_DIR, &quot;post_context_lookup.rds&quot;))</span>
+<span class="line" id="L213"><a class="ln" href="#L213">213</a></span>
+<span class="line" id="L214"><a class="ln" href="#L214">214</a># Release the raw event history and temporary day tables after saving the results.</span>
+<span class="line" id="L215"><a class="ln" href="#L215">215</a>rm(u, activity_days, weekly_days, user_dose, context_records)</span></pre></html>

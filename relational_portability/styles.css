@@ -204,3 +204,34 @@
 /* One synthesis figure; explanatory text is inside the image. */
 .reveal .process-summary-slide .process-summary-figure{width:1040px;height:auto;max-height:510px;object-fit:contain;margin:0 auto;}
 .reveal .process-summary-slide .src{margin-top:8px;font-size:15px;}
+
+/* Compact illustrative village sequence; keep diagram text readable. */
+.reveal .village-example h2{font-size:38px;}
+.reveal .village-example .village-process-figure{width:1100px;height:auto;max-height:390px;object-fit:contain;display:block;margin:12px auto 18px;}
+.reveal .village-example .slide-body>p{font-size:25px;line-height:1.35;margin:14px auto;}
+.reveal .village-example .src{font-size:16px;line-height:1.4;margin-top:18px;}
+
+/* A consistent box identifies the contribution, rather than every takeaway. */
+.reveal .takeaway.contribution-box{box-sizing:border-box;background:#f3f2f9;border:1px solid #c6c2de;border-left:4px solid var(--brand);border-radius:4px;padding:18px 24px;text-align:left;}
+.reveal .takeaway.contribution-box::before{display:none;}
+.reveal .takeaway.contribution-box p{margin:0;line-height:1.35;}
+
+.reveal .task-weight,.reveal .task-weight strong{color:firebrick;}
+
+.reveal .task-score-equation{font-size:34px;margin:20px auto;text-align:center;}
+.reveal .task-score-equation mstyle[mathcolor="firebrick"]{color:firebrick;}
+
+/* Compact robustness table; scoped to this slide. */
+.reveal #s18 table {font-size:22px; max-width:1030px; margin:16px auto;}
+.reveal #s18 table th {font-size:16px; padding:8px 14px 10px;}
+.reveal #s18 table td {padding:12px 14px; line-height:1.25;}
+.reveal #s18 table th:first-child, .reveal #s18 table td:first-child {width:38%;}
+.reveal #s18 .src {margin-top:16px;}
+
+/* Shared network for diffusion-centrality intuition and worked example. */
+.reveal .dc-network-figure {width:900px; max-height:220px; margin:8px auto 12px;}
+.reveal .dc-network-small {width:660px; max-height:140px; margin:6px auto 10px;}
+.reveal #centrality-intuition table {font-size:23px; margin:12px auto;}
+.reveal #centrality-intuition table td {padding:10px 14px;}
+.reveal #centrality-intuition .takeaway {font-size:25px; margin-top:16px;}
+.reveal #centrality-intuition .src {margin-top:14px; font-size:15px;}

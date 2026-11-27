@@ -1,0 +1,430 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>text_analysis/code/14_presentation_outputs.R</title><style>body{max-width:1180px;margin:30px auto;padding:20px;font:17px/1.5 Arial;background:#faf8f2;color:#123e49}a{color:#b9543e}header{position:sticky;top:0;background:#faf8f2;padding:10px;border-bottom:1px solid #aaa}pre{overflow:auto;padding:18px;background:#f0eee7;font:14px/1.55 monospace}.line{display:block;white-space:pre}.line:target{background:#ffdf91}.ln{display:inline-block;width:5em;color:#67767a;text-decoration:none}section{margin:45px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%;font-size:14px}small{color:#67767a}.line{scroll-margin-top:110px}header{overflow-wrap:anywhere}</style><header><a href="index.html">Analysis references</a> · <a href="../slides.html">Slides</a><br>text_analysis/code/14_presentation_outputs.R</header><p>Captured source; SHA-256: <code>fe8781b76cd4dbd9940e9ce806725ccbb524b08269400b8bda33c05942dec3d8</code>. Line numbers refer to this captured file.</p><pre><span class="line" id="L1"><a class="ln" href="#L1">1</a># Export the activity tables and figures used by the current presentation.</span>
+<span class="line" id="L2"><a class="ln" href="#L2">2</a># Read saved consolidated outputs; do not estimate models or read raw records.</span>
+<span class="line" id="L3"><a class="ln" href="#L3">3</a># Keep incomplete components visible and publish only a complete, consistent set.</span>
+<span class="line" id="L4"><a class="ln" href="#L4">4</a>library(data.table)</span>
+<span class="line" id="L5"><a class="ln" href="#L5">5</a>library(ggplot2)</span>
+<span class="line" id="L6"><a class="ln" href="#L6">6</a>library(jsonlite)</span>
+<span class="line" id="L7"><a class="ln" href="#L7">7</a></span>
+<span class="line" id="L8"><a class="ln" href="#L8">8</a># Set folders and whether a complete export should replace presentation assets.</span>
+<span class="line" id="L9"><a class="ln" href="#L9">9</a>ROOT &lt;- &quot;/home/rober/Documents/RA/status_loss&quot;</span>
+<span class="line" id="L10"><a class="ln" href="#L10">10</a>DATA_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span class="line" id="L11"><a class="ln" href="#L11">11</a>REVIEW_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;outputs&quot;, &quot;reviewed&quot;)</span>
+<span class="line" id="L12"><a class="ln" href="#L12">12</a>OUT_DIR &lt;- file.path(REVIEW_DIR, &quot;presentation&quot;)</span>
+<span class="line" id="L13"><a class="ln" href="#L13">13</a>FIGURE_DIR &lt;- file.path(OUT_DIR, &quot;figures&quot;)</span>
+<span class="line" id="L14"><a class="ln" href="#L14">14</a>TABLE_DIR &lt;- file.path(OUT_DIR, &quot;data&quot;)</span>
+<span class="line" id="L15"><a class="ln" href="#L15">15</a>PRESENTATION_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;presentation&quot;)</span>
+<span class="line" id="L16"><a class="ln" href="#L16">16</a>PUBLISH_TO_PRESENTATION &lt;- TRUE</span>
+<span class="line" id="L17"><a class="ln" href="#L17">17</a>dir.create(FIGURE_DIR, recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L18"><a class="ln" href="#L18">18</a>dir.create(TABLE_DIR, recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L19"><a class="ln" href="#L19">19</a></span>
+<span class="line" id="L20"><a class="ln" href="#L20">20</a># This presentation uses 26 pre and 26 post activity weeks.</span>
+<span class="line" id="L21"><a class="ln" href="#L21">21</a># Other windows remain valid analysis choices but must not be labeled as this deck&#x27;s window.</span>
+<span class="line" id="L22"><a class="ln" href="#L22">22</a>required_weeks &lt;- c(-26L:-1L, 1L:26L)</span>
+<span class="line" id="L23"><a class="ln" href="#L23">23</a>panel &lt;- readRDS(file.path(DATA_DIR, &quot;activity_panel.rds&quot;))</span>
+<span class="line" id="L24"><a class="ln" href="#L24">24</a>stopifnot(setequal(unique(panel$t_week), required_weeks))</span>
+<span class="line" id="L25"><a class="ln" href="#L25">25</a></span>
+<span class="line" id="L26"><a class="ln" href="#L26">26</a># Define the design order, outcome labels and comparison specifications shown in the slides.</span>
+<span class="line" id="L27"><a class="ln" href="#L27">27</a>primary &lt;- c(&quot;No matching&quot;, &quot;PSM raw 1:1&quot;, &quot;PSM raw with replacement&quot;, &quot;CEM main&quot;, &quot;CEM empirical volume&quot;)</span>
+<span class="line" id="L28"><a class="ln" href="#L28">28</a>design_groups &lt;- list(primary = primary,</span>
+<span class="line" id="L29"><a class="ln" href="#L29">29</a>  psm_no_reuse = c(&quot;PSM 0.10 1:1&quot;, &quot;PSM 0.15 1:1&quot;, &quot;PSM raw 1:1&quot;, &quot;PSM 0.25 1:1&quot;, &quot;PSM 0.30 1:1&quot;),</span>
+<span class="line" id="L30"><a class="ln" href="#L30">30</a>  psm_reuse = c(&quot;PSM 0.10 with replacement&quot;, &quot;PSM 0.15 with replacement&quot;, &quot;PSM raw with replacement&quot;, &quot;PSM 0.25 with replacement&quot;, &quot;PSM 0.30 with replacement&quot;),</span>
+<span class="line" id="L31"><a class="ln" href="#L31">31</a>  cem = c(&quot;No matching&quot;, &quot;CEM main&quot;, &quot;CEM empirical volume&quot;))</span>
+<span class="line" id="L32"><a class="ln" href="#L32">32</a>design_labels &lt;- c(&quot;PSM 0.10 1:1&quot;=&quot;PSM 0.10: no reuse&quot;, &quot;PSM 0.15 1:1&quot;=&quot;PSM 0.15: no reuse&quot;,</span>
+<span class="line" id="L33"><a class="ln" href="#L33">33</a> &quot;PSM 0.10 with replacement&quot;=&quot;PSM 0.10: reuse&quot;, &quot;PSM 0.15 with replacement&quot;=&quot;PSM 0.15: reuse&quot;, &quot;No matching&quot; = &quot;No matching&quot;, &quot;PSM raw 1:1&quot; = &quot;PSM 0.20: no reuse&quot;,</span>
+<span class="line" id="L34"><a class="ln" href="#L34">34</a>  &quot;PSM raw with replacement&quot; = &quot;PSM 0.20: reuse&quot;, &quot;PSM 0.25 1:1&quot; = &quot;PSM 0.25: no reuse&quot;,</span>
+<span class="line" id="L35"><a class="ln" href="#L35">35</a>  &quot;PSM 0.30 1:1&quot; = &quot;PSM 0.30: no reuse&quot;, &quot;PSM 0.25 with replacement&quot; = &quot;PSM 0.25: reuse&quot;,</span>
+<span class="line" id="L36"><a class="ln" href="#L36">36</a>  &quot;PSM 0.30 with replacement&quot; = &quot;PSM 0.30: reuse&quot;, &quot;CEM main&quot; = &quot;CEM: deciles&quot;,</span>
+<span class="line" id="L37"><a class="ln" href="#L37">37</a>  &quot;CEM empirical volume&quot; = &quot;CEM: quintiles&quot;)</span>
+<span class="line" id="L38"><a class="ln" href="#L38">38</a>outcome_labels &lt;- c(a_log = &quot;Answers&quot;, aa_log = &quot;Accepted answers&quot;, c_log = &quot;Comments&quot;)</span>
+<span class="line" id="L39"><a class="ln" href="#L39">39</a>dose_names &lt;- c(a_log = &quot;answers&quot;, aa_log = &quot;accepted_answers&quot;, c_log = &quot;comments&quot;)</span>
+<span class="line" id="L40"><a class="ln" href="#L40">40</a>dose_labels &lt;- c(answers = &quot;Answers&quot;, accepted_answers = &quot;Accepted answers&quot;, comments = &quot;Comments&quot;)</span>
+<span class="line" id="L41"><a class="ln" href="#L41">41</a>specifications &lt;- c(&quot;No activity control&quot;, &quot;Weekly total contributions&quot;, &quot;Days with other contributions&quot;)</span>
+<span class="line" id="L42"><a class="ln" href="#L42">42</a>references &lt;- c(&quot;Last pre week&quot;, &quot;All pre weeks: equal-week weighting&quot;)</span>
+<span class="line" id="L43"><a class="ln" href="#L43">43</a></span>
+<span class="line" id="L44"><a class="ln" href="#L44">44</a># Use the presentation&#x27;s colors and typography for every exported figure.</span>
+<span class="line" id="L45"><a class="ln" href="#L45">45</a>ink &lt;- &quot;#123E49&quot;</span>
+<span class="line" id="L46"><a class="ln" href="#L46">46</a>terracotta &lt;- &quot;#B9543E&quot;</span>
+<span class="line" id="L47"><a class="ln" href="#L47">47</a>cream &lt;- &quot;#FAF8F2&quot;</span>
+<span class="line" id="L48"><a class="ln" href="#L48">48</a>muted &lt;- &quot;#67767A&quot;</span>
+<span class="line" id="L49"><a class="ln" href="#L49">49</a>theme_set(theme_minimal(base_family = &quot;Noto Sans&quot;, base_size = 15) +</span>
+<span class="line" id="L50"><a class="ln" href="#L50">50</a>  theme(text = element_text(color = ink), axis.text = element_text(color = ink, size = 11),</span>
+<span class="line" id="L51"><a class="ln" href="#L51">51</a>        panel.grid.minor = element_blank(), legend.position = &quot;bottom&quot;, legend.title = element_blank(),</span>
+<span class="line" id="L52"><a class="ln" href="#L52">52</a>        strip.text = element_text(face = &quot;bold&quot;, size = 13),</span>
+<span class="line" id="L53"><a class="ln" href="#L53">53</a>        plot.background = element_rect(fill = cream, color = NA),</span>
+<span class="line" id="L54"><a class="ln" href="#L54">54</a>        panel.background = element_rect(fill = cream, color = NA),</span>
+<span class="line" id="L55"><a class="ln" href="#L55">55</a>        plot.margin = margin(12, 20, 12, 12)))</span>
+<span class="line" id="L56"><a class="ln" href="#L56">56</a></span>
+<span class="line" id="L57"><a class="ln" href="#L57">57</a># Track completed components and check that their input files have not changed.</span>
+<span class="line" id="L58"><a class="ln" href="#L58">58</a>component_dirs &lt;- c(matching = &quot;matching&quot;, activity = &quot;activity_models&quot;,</span>
+<span class="line" id="L59"><a class="ln" href="#L59">59</a>                    shifts = &quot;continuous_activity&quot;, cck = &quot;continuous_did&quot;)</span>
+<span class="line" id="L60"><a class="ln" href="#L60">60</a>required_files &lt;- list(</span>
+<span class="line" id="L61"><a class="ln" href="#L61">61</a>  matching = c(&quot;sample_flow.csv&quot;, &quot;balance.csv&quot;, &quot;covariate_means.csv&quot;, &quot;caliper_summary.csv&quot;,</span>
+<span class="line" id="L62"><a class="ln" href="#L62">62</a>               &quot;observed_weekly_counts.csv&quot;, &quot;observed_period_counts.csv&quot;, &quot;cem_strata.csv&quot;,</span>
+<span class="line" id="L63"><a class="ln" href="#L63">63</a>               &quot;cem_quantiles.csv&quot;, &quot;cem_intervals.csv&quot;),</span>
+<span class="line" id="L64"><a class="ln" href="#L64">64</a>  activity = c(&quot;average_estimates.csv&quot;, &quot;weekly_estimates.csv&quot;, &quot;unadjusted_validation.csv&quot;),</span>
+<span class="line" id="L65"><a class="ln" href="#L65">65</a>  shifts = c(&quot;average_estimates.csv&quot;, &quot;weekly_estimates.csv&quot;, &quot;sample_plan.csv&quot;, &quot;weekly_sample_plan.csv&quot;, &quot;validation.csv&quot;),</span>
+<span class="line" id="L66"><a class="ln" href="#L66">66</a>  cck = c(&quot;curves.csv&quot;, &quot;average_estimates.csv&quot;, &quot;group_means.csv&quot;, &quot;validation.csv&quot;))</span>
+<span class="line" id="L67"><a class="ln" href="#L67">67</a>component_status &lt;- data.table(component = names(component_dirs), ready = FALSE, reason = &quot;Run the corresponding consolidated script&quot;)</span>
+<span class="line" id="L68"><a class="ln" href="#L68">68</a>source_metadata &lt;- list()</span>
+<span class="line" id="L69"><a class="ln" href="#L69">69</a>for (component in names(component_dirs)) {</span>
+<span class="line" id="L70"><a class="ln" href="#L70">70</a>  current_component &lt;- component</span>
+<span class="line" id="L71"><a class="ln" href="#L71">71</a>  directory &lt;- file.path(REVIEW_DIR, component_dirs[[component]])</span>
+<span class="line" id="L72"><a class="ln" href="#L72">72</a>  needed &lt;- file.path(directory, c(&quot;VALIDATED&quot;, &quot;inputs.rds&quot;, required_files[[component]]))</span>
+<span class="line" id="L73"><a class="ln" href="#L73">73</a>  if (!all(file.exists(needed))) next</span>
+<span class="line" id="L74"><a class="ln" href="#L74">74</a>  metadata &lt;- readRDS(file.path(directory, &quot;inputs.rds&quot;))</span>
+<span class="line" id="L75"><a class="ln" href="#L75">75</a>  permitted_source &lt;- identical(metadata$source_kind, &quot;consolidated&quot;) ||</span>
+<span class="line" id="L76"><a class="ln" href="#L76">76</a>    (!PUBLISH_TO_PRESENTATION &amp;&amp; identical(metadata$source_kind, &quot;export_validation&quot;))</span>
+<span class="line" id="L77"><a class="ln" href="#L77">77</a>  # Require the current empirical CEM specification before applying the decile/quintile labels.</span>
+<span class="line" id="L78"><a class="ln" href="#L78">78</a>  # Old fixed-band outputs must be rebuilt by 05 rather than relabeled as new results.</span>
+<span class="line" id="L79"><a class="ln" href="#L79">79</a>  if (component == &quot;matching&quot; &amp;&amp;</span>
+<span class="line" id="L80"><a class="ln" href="#L80">80</a>      !identical(metadata$cem_specification, &quot;pooled_prepolicy_quantiles_v1&quot;)) next</span>
+<span class="line" id="L81"><a class="ln" href="#L81">81</a>  inputs_exist &lt;- length(metadata$input_md5) &gt; 0L &amp;&amp; all(file.exists(names(metadata$input_md5)))</span>
+<span class="line" id="L82"><a class="ln" href="#L82">82</a>  same_inputs &lt;- inputs_exist &amp;&amp; identical(metadata$input_md5, tools::md5sum(names(metadata$input_md5)))</span>
+<span class="line" id="L83"><a class="ln" href="#L83">83</a>  component_status[component == current_component, `:=`(</span>
+<span class="line" id="L84"><a class="ln" href="#L84">84</a>    ready = permitted_source &amp;&amp; same_inputs,</span>
+<span class="line" id="L85"><a class="ln" href="#L85">85</a>    reason = if (permitted_source &amp;&amp; same_inputs) &quot;Completed outputs; input identity checked&quot; else &quot;Source or inputs changed; review before exporting&quot;)]</span>
+<span class="line" id="L86"><a class="ln" href="#L86">86</a>  source_metadata[[component]] &lt;- metadata</span>
+<span class="line" id="L87"><a class="ln" href="#L87">87</a>}</span>
+<span class="line" id="L88"><a class="ln" href="#L88">88</a></span>
+<span class="line" id="L89"><a class="ln" href="#L89">89</a># Create figures in memory, then save all of them with one explicit loop.</span>
+<span class="line" id="L90"><a class="ln" href="#L90">90</a>plots &lt;- list()</span>
+<span class="line" id="L91"><a class="ln" href="#L91">91</a>generated_tables &lt;- character()</span>
+<span class="line" id="L92"><a class="ln" href="#L92">92</a></span>
+<span class="line" id="L93"><a class="ln" href="#L93">93</a># Reproduce the original three descriptive outcomes from the current saved panel.</span>
+<span class="line" id="L94"><a class="ln" href="#L94">94</a>descriptive_rows &lt;- list()</span>
+<span class="line" id="L95"><a class="ln" href="#L95">95</a>for (outcome in names(outcome_labels)) {</span>
+<span class="line" id="L96"><a class="ln" href="#L96">96</a>  descriptive_rows[[length(descriptive_rows) + 1L]] &lt;- panel[, .(</span>
+<span class="line" id="L97"><a class="ln" href="#L97">97</a>    outcome = outcome, mean = mean(get(outcome))), by = .(treated, t_week)]</span>
+<span class="line" id="L98"><a class="ln" href="#L98">98</a>}</span>
+<span class="line" id="L99"><a class="ln" href="#L99">99</a>raw_weekly &lt;- rbindlist(descriptive_rows)</span>
+<span class="line" id="L100"><a class="ln" href="#L100">100</a>raw_weekly[, outcome_label := factor(outcome_labels[outcome], levels = outcome_labels)]</span>
+<span class="line" id="L101"><a class="ln" href="#L101">101</a>raw_weekly[, population := factor(treated, levels = c(0, 1), labels = c(&quot;Control&quot;, &quot;Treated&quot;))]</span>
+<span class="line" id="L102"><a class="ln" href="#L102">102</a>raw_weekly[, period := ifelse(t_week &lt; 0, &quot;pre&quot;, &quot;post&quot;)]</span>
+<span class="line" id="L103"><a class="ln" href="#L103">103</a>plots[[&quot;original_descriptives&quot;]] &lt;- ggplot(raw_weekly, aes(t_week, mean, color = population,</span>
+<span class="line" id="L104"><a class="ln" href="#L104">104</a>  linetype = population, group = interaction(population, period))) +</span>
+<span class="line" id="L105"><a class="ln" href="#L105">105</a>  geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = muted) + geom_line(linewidth = .8) +</span>
+<span class="line" id="L106"><a class="ln" href="#L106">106</a>  facet_wrap(~outcome_label, scales = &quot;free_y&quot;, ncol = 3) +</span>
+<span class="line" id="L107"><a class="ln" href="#L107">107</a>  scale_color_manual(values = c(ink, terracotta)) + scale_linetype_manual(values = c(&quot;dashed&quot;, &quot;solid&quot;)) +</span>
+<span class="line" id="L108"><a class="ln" href="#L108">108</a>  scale_x_continuous(breaks = c(-26, -13, 0, 13, 26)) +</span>
+<span class="line" id="L109"><a class="ln" href="#L109">109</a>  labs(x = &quot;Weeks from announcement&quot;, y = &quot;Mean log(1 + count) in active user-weeks&quot;)</span>
+<span class="line" id="L110"><a class="ln" href="#L110">110</a></span>
+<span class="line" id="L111"><a class="ln" href="#L111">111</a>if (component_status[component == &quot;matching&quot;, ready]) {</span>
+<span class="line" id="L112"><a class="ln" href="#L112">112</a>  # Export the exact matching table schemas consumed by the slide generator.</span>
+<span class="line" id="L113"><a class="ln" href="#L113">113</a>  directory &lt;- file.path(REVIEW_DIR, &quot;matching&quot;)</span>
+<span class="line" id="L114"><a class="ln" href="#L114">114</a>  flow &lt;- fread(file.path(directory, &quot;sample_flow.csv&quot;))</span>
+<span class="line" id="L115"><a class="ln" href="#L115">115</a>  balance &lt;- fread(file.path(directory, &quot;balance.csv&quot;))</span>
+<span class="line" id="L116"><a class="ln" href="#L116">116</a>  stopifnot(uniqueN(flow$design) == 13L, nrow(flow) == 26L, uniqueN(balance$variable) == 4L)</span>
+<span class="line" id="L117"><a class="ln" href="#L117">117</a>  table_names &lt;- c(sample_flow = &quot;matching_samples&quot;, balance = &quot;matching_balance&quot;,</span>
+<span class="line" id="L118"><a class="ln" href="#L118">118</a>    covariate_means = &quot;covariate_means&quot;, caliper_summary = &quot;caliper_summary&quot;,</span>
+<span class="line" id="L119"><a class="ln" href="#L119">119</a>    observed_weekly_counts = &quot;observed_weekly_counts&quot;, observed_period_counts = &quot;observed_period_counts&quot;,</span>
+<span class="line" id="L120"><a class="ln" href="#L120">120</a>    cem_strata = &quot;cem_strata&quot;, cem_quantiles = &quot;cem_quantiles&quot;, cem_intervals = &quot;cem_intervals&quot;)</span>
+<span class="line" id="L121"><a class="ln" href="#L121">121</a>  for (name in names(table_names)) {</span>
+<span class="line" id="L122"><a class="ln" href="#L122">122</a>    table &lt;- fread(file.path(directory, paste0(name, &quot;.csv&quot;)))</span>
+<span class="line" id="L123"><a class="ln" href="#L123">123</a>    filename &lt;- paste0(&quot;full26_&quot;, table_names[[name]], &quot;.csv&quot;)</span>
+<span class="line" id="L124"><a class="ln" href="#L124">124</a>    fwrite(table, file.path(TABLE_DIR, filename))</span>
+<span class="line" id="L125"><a class="ln" href="#L125">125</a>    generated_tables &lt;- c(generated_tables, filename)</span>
+<span class="line" id="L126"><a class="ln" href="#L126">126</a>  }</span>
+<span class="line" id="L127"><a class="ln" href="#L127">127</a></span>
+<span class="line" id="L128"><a class="ln" href="#L128">128</a>  # Show retained eligible users, separately for treated and controls.</span>
+<span class="line" id="L129"><a class="ln" href="#L129">129</a>  z &lt;- copy(flow[design %in% primary])</span>
+<span class="line" id="L130"><a class="ln" href="#L130">130</a>  z[, population := factor(design_labels[design], levels = design_labels[primary])]</span>
+<span class="line" id="L131"><a class="ln" href="#L131">131</a>  z[, group := factor(treated, levels = c(0, 1), labels = c(&quot;Control&quot;, &quot;Treated&quot;))]</span>
+<span class="line" id="L132"><a class="ln" href="#L132">132</a>  plots[[&quot;full26_primary_retention&quot;]] &lt;- ggplot(z, aes(population, retained_pct, fill = group)) +</span>
+<span class="line" id="L133"><a class="ln" href="#L133">133</a>    geom_col(position = &quot;dodge&quot;) +</span>
+<span class="line" id="L134"><a class="ln" href="#L134">134</a>    geom_text(aes(label = sprintf(&quot;%.1f%%&quot;, retained_pct)), position = position_dodge(.9), vjust = -.35, size = 3.2) +</span>
+<span class="line" id="L135"><a class="ln" href="#L135">135</a>    scale_fill_manual(values = c(ink, terracotta)) + scale_y_continuous(limits = c(0, 110)) +</span>
+<span class="line" id="L136"><a class="ln" href="#L136">136</a>    labs(x = NULL, y = &quot;Eligible users retained (%)&quot;) + theme(axis.text.x = element_text(size = 9))</span>
+<span class="line" id="L137"><a class="ln" href="#L137">137</a></span>
+<span class="line" id="L138"><a class="ln" href="#L138">138</a>  # Show standardized mean gaps using the same full-frame SD for every design.</span>
+<span class="line" id="L139"><a class="ln" href="#L139">139</a>  covariate_labels &lt;- c(pre_comments = &quot;Prior comments&quot;, n_answers_pre = &quot;Prior answers&quot;,</span>
+<span class="line" id="L140"><a class="ln" href="#L140">140</a>                        reputation_pre = &quot;Prior reputation&quot;, tenure = &quot;Tenure&quot;)</span>
+<span class="line" id="L141"><a class="ln" href="#L141">141</a>  z &lt;- copy(balance[design %in% primary])</span>
+<span class="line" id="L142"><a class="ln" href="#L142">142</a>  z[, population := factor(design_labels[design], levels = design_labels[primary])]</span>
+<span class="line" id="L143"><a class="ln" href="#L143">143</a>  z[, variable_label := factor(covariate_labels[variable], levels = rev(covariate_labels))]</span>
+<span class="line" id="L144"><a class="ln" href="#L144">144</a>  plots[[&quot;full26_primary_balance&quot;]] &lt;- ggplot(z, aes(abs(smd), variable_label, color = population, shape = population)) +</span>
+<span class="line" id="L145"><a class="ln" href="#L145">145</a>    geom_vline(xintercept = .1, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L146"><a class="ln" href="#L146">146</a>    geom_point(size = 2.8, position = position_dodge(.5)) +</span>
+<span class="line" id="L147"><a class="ln" href="#L147">147</a>    scale_color_manual(values = c(muted, ink, terracotta, &quot;#6475A2&quot;, &quot;#93783B&quot;)) +</span>
+<span class="line" id="L148"><a class="ln" href="#L148">148</a>    labs(x = &quot;Absolute standardized difference in prior means&quot;, y = NULL) +</span>
+<span class="line" id="L149"><a class="ln" href="#L149">149</a>    guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))</span>
+<span class="line" id="L150"><a class="ln" href="#L150">150</a></span>
+<span class="line" id="L151"><a class="ln" href="#L151">151</a>  # Plot the weighted original activity counts for the two CEM designs and the full population.</span>
+<span class="line" id="L152"><a class="ln" href="#L152">152</a>  counts &lt;- fread(file.path(directory, &quot;observed_weekly_counts.csv&quot;))</span>
+<span class="line" id="L153"><a class="ln" href="#L153">153</a>  for (outcome in c(&quot;a&quot;, &quot;aa&quot;, &quot;c&quot;)) {</span>
+<span class="line" id="L154"><a class="ln" href="#L154">154</a>    current_outcome &lt;- outcome</span>
+<span class="line" id="L155"><a class="ln" href="#L155">155</a>    z &lt;- copy(counts[outcome == current_outcome &amp; design %in% design_groups$cem])</span>
+<span class="line" id="L156"><a class="ln" href="#L156">156</a>    z[, population := factor(design_labels[design], levels = design_labels[design_groups$cem])]</span>
+<span class="line" id="L157"><a class="ln" href="#L157">157</a>    z[, group := factor(treated, levels = c(0, 1), labels = c(&quot;Control&quot;, &quot;Treated&quot;))]</span>
+<span class="line" id="L158"><a class="ln" href="#L158">158</a>    z[, period := ifelse(t_week &lt; 0, &quot;pre&quot;, &quot;post&quot;)]</span>
+<span class="line" id="L159"><a class="ln" href="#L159">159</a>    plots[[paste0(&quot;full26_descriptive_cem_&quot;, outcome)]] &lt;- ggplot(z,</span>
+<span class="line" id="L160"><a class="ln" href="#L160">160</a>      aes(t_week, mean, color = group, linetype = group, group = interaction(group, period))) +</span>
+<span class="line" id="L161"><a class="ln" href="#L161">161</a>      geom_vline(xintercept = 0, linetype = &quot;dotted&quot;, color = muted) + geom_line(linewidth = .8) +</span>
+<span class="line" id="L162"><a class="ln" href="#L162">162</a>      facet_wrap(~population, ncol = 3) + scale_color_manual(values = c(ink, terracotta)) +</span>
+<span class="line" id="L163"><a class="ln" href="#L163">163</a>      scale_linetype_manual(values = c(&quot;dashed&quot;, &quot;solid&quot;)) +</span>
+<span class="line" id="L164"><a class="ln" href="#L164">164</a>      scale_x_continuous(breaks = c(-26, -13, 0, 13, 26)) + labs(x = &quot;Weeks from announcement&quot;, y = &quot;Observed mean weekly count&quot;)</span>
+<span class="line" id="L165"><a class="ln" href="#L165">165</a>  }</span>
+<span class="line" id="L166"><a class="ln" href="#L166">166</a>}</span>
+<span class="line" id="L167"><a class="ln" href="#L167">167</a></span>
+<span class="line" id="L168"><a class="ln" href="#L168">168</a>if (component_status[component == &quot;activity&quot;, ready]) {</span>
+<span class="line" id="L169"><a class="ln" href="#L169">169</a>  # Select the presentation&#x27;s three specifications; keep prior-control sensitivities in the model folder.</span>
+<span class="line" id="L170"><a class="ln" href="#L170">170</a>  directory &lt;- file.path(REVIEW_DIR, &quot;activity_models&quot;)</span>
+<span class="line" id="L171"><a class="ln" href="#L171">171</a>  averages &lt;- fread(file.path(directory, &quot;average_estimates.csv&quot;))[specification %in% specifications]</span>
+<span class="line" id="L172"><a class="ln" href="#L172">172</a>  weekly &lt;- fread(file.path(directory, &quot;weekly_estimates.csv&quot;))[specification %in% specifications]</span>
+<span class="line" id="L173"><a class="ln" href="#L173">173</a>  weekly_counts &lt;- weekly[, .N, by = .(design, outcome, specification)]</span>
+<span class="line" id="L174"><a class="ln" href="#L174">174</a>  stopifnot(nrow(averages) == 234L, uniqueN(averages$design) == 13L,</span>
+<span class="line" id="L175"><a class="ln" href="#L175">175</a>            !anyDuplicated(averages[, .(design, outcome, specification, reference)]),</span>
+<span class="line" id="L176"><a class="ln" href="#L176">176</a>            nrow(weekly_counts) == 117L, all(weekly_counts$N == 51L),</span>
+<span class="line" id="L177"><a class="ln" href="#L177">177</a>            source_metadata$activity$draws == 1000L)</span>
+<span class="line" id="L178"><a class="ln" href="#L178">178</a>  fwrite(averages, file.path(TABLE_DIR, &quot;full26_matching_average.csv&quot;))</span>
+<span class="line" id="L179"><a class="ln" href="#L179">179</a>  fwrite(weekly, file.path(TABLE_DIR, &quot;full26_matching_weekly.csv&quot;))</span>
+<span class="line" id="L180"><a class="ln" href="#L180">180</a>  generated_tables &lt;- c(generated_tables, &quot;full26_matching_average.csv&quot;, &quot;full26_matching_weekly.csv&quot;)</span>
+<span class="line" id="L181"><a class="ln" href="#L181">181</a></span>
+<span class="line" id="L182"><a class="ln" href="#L182">182</a>  # Plot average comparisons for all matching families, specifications and time references.</span>
+<span class="line" id="L183"><a class="ln" href="#L183">183</a>  for (group_name in names(design_groups)) {</span>
+<span class="line" id="L184"><a class="ln" href="#L184">184</a>    selected &lt;- design_groups[[group_name]]</span>
+<span class="line" id="L185"><a class="ln" href="#L185">185</a>    for (j in seq_along(specifications)) {</span>
+<span class="line" id="L186"><a class="ln" href="#L186">186</a>      z &lt;- copy(averages[design %in% selected &amp; specification == specifications[j]])</span>
+<span class="line" id="L187"><a class="ln" href="#L187">187</a>      z[, population := factor(design_labels[design], levels = rev(design_labels[selected]))]</span>
+<span class="line" id="L188"><a class="ln" href="#L188">188</a>      z[, outcome_label := factor(outcome_labels[outcome], levels = outcome_labels)]</span>
+<span class="line" id="L189"><a class="ln" href="#L189">189</a>      z[, reference_label := factor(reference, levels = references, labels = c(&quot;Last pre week&quot;, &quot;All 26 pre weeks&quot;))]</span>
+<span class="line" id="L190"><a class="ln" href="#L190">190</a>      plots[[paste0(&quot;full26_avg_&quot;, group_name, &quot;_&quot;, j)]] &lt;- ggplot(z,</span>
+<span class="line" id="L191"><a class="ln" href="#L191">191</a>        aes(estimate, population, color = reference_label, shape = reference_label)) +</span>
+<span class="line" id="L192"><a class="ln" href="#L192">192</a>        geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L193"><a class="ln" href="#L193">193</a>        geom_errorbar(aes(xmin = ci_low, xmax = ci_high), orientation = &quot;y&quot;, width = .2, position = position_dodge(.5)) +</span>
+<span class="line" id="L194"><a class="ln" href="#L194">194</a>        geom_point(size = 2.5, position = position_dodge(.5)) + facet_wrap(~outcome_label, ncol = 3, scales = &quot;free_x&quot;) +</span>
+<span class="line" id="L195"><a class="ln" href="#L195">195</a>        scale_color_manual(values = c(ink, terracotta)) + scale_shape_manual(values = c(16, 17)) +</span>
+<span class="line" id="L196"><a class="ln" href="#L196">196</a>        labs(x = &quot;DiD contrast: log(1 + weekly count)&quot;, y = NULL)</span>
+<span class="line" id="L197"><a class="ln" href="#L197">197</a></span>
+<span class="line" id="L198"><a class="ln" href="#L198">198</a>      # Keep PSM and CEM weekly panels separate to preserve readable labels and uncertainty bands.</span>
+<span class="line" id="L199"><a class="ln" href="#L199">199</a>      if (group_name == &quot;primary&quot;) next</span>
+<span class="line" id="L200"><a class="ln" href="#L200">200</a>      for (outcome in names(outcome_labels)) {</span>
+<span class="line" id="L201"><a class="ln" href="#L201">201</a>        current_outcome &lt;- outcome</span>
+<span class="line" id="L202"><a class="ln" href="#L202">202</a>        z &lt;- copy(weekly[design %in% selected &amp; specification == specifications[j] &amp; outcome == current_outcome])</span>
+<span class="line" id="L203"><a class="ln" href="#L203">203</a>        z[, week := event_time + 1L]</span>
+<span class="line" id="L204"><a class="ln" href="#L204">204</a>        z[, population := factor(design_labels[design], levels = design_labels[selected])]</span>
+<span class="line" id="L205"><a class="ln" href="#L205">205</a>        z[, phase := factor(ifelse(week &lt; 0, &quot;Pre-policy contrasts&quot;, &quot;Post-policy contrasts&quot;),</span>
+<span class="line" id="L206"><a class="ln" href="#L206">206</a>                             levels = c(&quot;Pre-policy contrasts&quot;, &quot;Post-policy contrasts&quot;))]</span>
+<span class="line" id="L207"><a class="ln" href="#L207">207</a>        plots[[paste0(&quot;full26_weekly_&quot;, group_name, &quot;_&quot;, outcome, &quot;_&quot;, j)]] &lt;- ggplot(z, aes(week, estimate, color = phase)) +</span>
+<span class="line" id="L208"><a class="ln" href="#L208">208</a>          geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L209"><a class="ln" href="#L209">209</a>          geom_vline(xintercept = 0, linetype = &quot;dotted&quot;, color = muted) +</span>
+<span class="line" id="L210"><a class="ln" href="#L210">210</a>          geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0, alpha = .55) + geom_point(size = 1.3) +</span>
+<span class="line" id="L211"><a class="ln" href="#L211">211</a>          facet_wrap(~population, ncol = 3) + scale_color_manual(values = c(ink, terracotta)) +</span>
+<span class="line" id="L212"><a class="ln" href="#L212">212</a>          scale_x_continuous(breaks = c(-26, -13, 0, 13, 26), limits = c(-26, 26)) +</span>
+<span class="line" id="L213"><a class="ln" href="#L213">213</a>          labs(x = &quot;Weeks from announcement&quot;, y = &quot;Weekly DiD contrast\nlog(1 + count)&quot;)</span>
+<span class="line" id="L214"><a class="ln" href="#L214">214</a>      }</span>
+<span class="line" id="L215"><a class="ln" href="#L215">215</a>    }</span>
+<span class="line" id="L216"><a class="ln" href="#L216">216</a>  }</span>
+<span class="line" id="L217"><a class="ln" href="#L217">217</a></span>
+<span class="line" id="L218"><a class="ln" href="#L218">218</a>  # Export the three primary weekly PSM comparisons under their existing slide filenames.</span>
+<span class="line" id="L219"><a class="ln" href="#L219">219</a>  for (outcome in names(outcome_labels)) {</span>
+<span class="line" id="L220"><a class="ln" href="#L220">220</a>    original_name &lt;- paste0(&quot;full26_weekly_primary_&quot;, outcome)</span>
+<span class="line" id="L221"><a class="ln" href="#L221">221</a>    current_outcome &lt;- outcome</span>
+<span class="line" id="L222"><a class="ln" href="#L222">222</a>    z &lt;- copy(weekly[design %in% primary[1:3] &amp; specification == specifications[1] &amp; outcome == current_outcome])</span>
+<span class="line" id="L223"><a class="ln" href="#L223">223</a>    z[, week := event_time + 1L]</span>
+<span class="line" id="L224"><a class="ln" href="#L224">224</a>    z[, population := factor(design_labels[design], levels = design_labels[primary[1:3]])]</span>
+<span class="line" id="L225"><a class="ln" href="#L225">225</a>    z[, phase := factor(ifelse(week &lt; 0, &quot;Pre-policy contrasts&quot;, &quot;Post-policy contrasts&quot;),</span>
+<span class="line" id="L226"><a class="ln" href="#L226">226</a>                         levels = c(&quot;Pre-policy contrasts&quot;, &quot;Post-policy contrasts&quot;))]</span>
+<span class="line" id="L227"><a class="ln" href="#L227">227</a>    plots[[original_name]] &lt;- ggplot(z, aes(week, estimate, color = phase)) +</span>
+<span class="line" id="L228"><a class="ln" href="#L228">228</a>      geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L229"><a class="ln" href="#L229">229</a>      geom_vline(xintercept = 0, linetype = &quot;dotted&quot;, color = muted) +</span>
+<span class="line" id="L230"><a class="ln" href="#L230">230</a>      geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0, alpha = .6) + geom_point(size = 1.3) +</span>
+<span class="line" id="L231"><a class="ln" href="#L231">231</a>      facet_wrap(~population, ncol = 3) + scale_color_manual(values = c(ink, terracotta)) +</span>
+<span class="line" id="L232"><a class="ln" href="#L232">232</a>      scale_x_continuous(breaks = c(-26, -13, 0, 13, 26), limits = c(-26, 26)) +</span>
+<span class="line" id="L233"><a class="ln" href="#L233">233</a>      labs(x = &quot;Weeks from announcement&quot;, y = &quot;Weekly DiD contrast\nlog(1 + count)&quot;)</span>
+<span class="line" id="L234"><a class="ln" href="#L234">234</a>  }</span>
+<span class="line" id="L235"><a class="ln" href="#L235">235</a></span>
+<span class="line" id="L236"><a class="ln" href="#L236">236</a>  # Reproduce the unmatched three-specification overview without reading earlier model folders.</span>
+<span class="line" id="L237"><a class="ln" href="#L237">237</a>  unmatched &lt;- copy(averages[design == &quot;No matching&quot; &amp; reference == references[1]])</span>
+<span class="line" id="L238"><a class="ln" href="#L238">238</a>  unmatched[, specification := factor(specification, levels = specifications)]</span>
+<span class="line" id="L239"><a class="ln" href="#L239">239</a>  unmatched[, label := factor(outcome_labels[outcome], levels = rev(outcome_labels))]</span>
+<span class="line" id="L240"><a class="ln" href="#L240">240</a>  specification_colors &lt;- setNames(c(ink, terracotta, &quot;#94712E&quot;), specifications)</span>
+<span class="line" id="L241"><a class="ln" href="#L241">241</a>  plots[[&quot;activity_three_specs_did&quot;]] &lt;- ggplot(unmatched, aes(estimate, label, color = specification, shape = specification)) +</span>
+<span class="line" id="L242"><a class="ln" href="#L242">242</a>    geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L243"><a class="ln" href="#L243">243</a>    geom_errorbar(aes(xmin = ci_low, xmax = ci_high), orientation = &quot;y&quot;, width = .2, position = position_dodge(.6)) +</span>
+<span class="line" id="L244"><a class="ln" href="#L244">244</a>    geom_point(size = 3, position = position_dodge(.6)) + scale_color_manual(values = specification_colors) +</span>
+<span class="line" id="L245"><a class="ln" href="#L245">245</a>    scale_shape_manual(values = c(16, 17, 15)) + labs(x = &quot;Average DiD contrast: log(1 + count)&quot;, y = NULL)</span>
+<span class="line" id="L246"><a class="ln" href="#L246">246</a>  fwrite(unmatched, file.path(TABLE_DIR, &quot;activity_three_specs_did.csv&quot;))</span>
+<span class="line" id="L247"><a class="ln" href="#L247">247</a>  generated_tables &lt;- c(generated_tables, &quot;activity_three_specs_did.csv&quot;)</span>
+<span class="line" id="L248"><a class="ln" href="#L248">248</a>  for (outcome in names(outcome_labels)) {</span>
+<span class="line" id="L249"><a class="ln" href="#L249">249</a>    current_outcome &lt;- outcome</span>
+<span class="line" id="L250"><a class="ln" href="#L250">250</a>    z &lt;- copy(weekly[design == &quot;No matching&quot; &amp; outcome == current_outcome])</span>
+<span class="line" id="L251"><a class="ln" href="#L251">251</a>    z[, week := event_time + 1L]</span>
+<span class="line" id="L252"><a class="ln" href="#L252">252</a>    z[, specification := factor(specification, levels = specifications)]</span>
+<span class="line" id="L253"><a class="ln" href="#L253">253</a>    plots[[paste0(&quot;activity_three_specs_weekly_&quot;, outcome)]] &lt;- ggplot(z, aes(week, estimate, color = specification)) +</span>
+<span class="line" id="L254"><a class="ln" href="#L254">254</a>      geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L255"><a class="ln" href="#L255">255</a>      geom_vline(xintercept = 0, linetype = &quot;dotted&quot;, color = muted) +</span>
+<span class="line" id="L256"><a class="ln" href="#L256">256</a>      geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0, alpha = .6) + geom_point(size = 1.5) +</span>
+<span class="line" id="L257"><a class="ln" href="#L257">257</a>      facet_wrap(~specification, ncol = 3) + scale_color_manual(values = specification_colors) +</span>
+<span class="line" id="L258"><a class="ln" href="#L258">258</a>      scale_x_continuous(breaks = c(-26, -13, 0, 13, 26)) +</span>
+<span class="line" id="L259"><a class="ln" href="#L259">259</a>      labs(x = &quot;Weeks from announcement&quot;, y = &quot;Weekly DiD contrast, log(1 + count)&quot;) + theme(legend.position = &quot;none&quot;)</span>
+<span class="line" id="L260"><a class="ln" href="#L260">260</a>  }</span>
+<span class="line" id="L261"><a class="ln" href="#L261">261</a>}</span>
+<span class="line" id="L262"><a class="ln" href="#L262">262</a></span>
+<span class="line" id="L263"><a class="ln" href="#L263">263</a>if (component_status[component == &quot;shifts&quot;, ready]) {</span>
+<span class="line" id="L264"><a class="ln" href="#L264">264</a>  # Export average/weekly shifts and their training/target sizes.</span>
+<span class="line" id="L265"><a class="ln" href="#L265">265</a>  directory &lt;- file.path(REVIEW_DIR, &quot;continuous_activity&quot;)</span>
+<span class="line" id="L266"><a class="ln" href="#L266">266</a>  average_shifts &lt;- fread(file.path(directory, &quot;average_estimates.csv&quot;))</span>
+<span class="line" id="L267"><a class="ln" href="#L267">267</a>  weekly_shifts &lt;- fread(file.path(directory, &quot;weekly_estimates.csv&quot;))</span>
+<span class="line" id="L268"><a class="ln" href="#L268">268</a>  average_shifts[, outcome := unname(dose_names[outcome])]</span>
+<span class="line" id="L269"><a class="ln" href="#L269">269</a>  weekly_shifts[, outcome := unname(dose_names[outcome])]</span>
+<span class="line" id="L270"><a class="ln" href="#L270">270</a>  stopifnot(nrow(average_shifts) == 30L, nrow(weekly_shifts) == 156L, !anyNA(average_shifts$outcome),</span>
+<span class="line" id="L271"><a class="ln" href="#L271">271</a>            setequal(weekly_shifts$t_week, required_weeks), source_metadata$shifts$draws == 200L)</span>
+<span class="line" id="L272"><a class="ln" href="#L272">272</a>  fwrite(average_shifts, file.path(TABLE_DIR, &quot;full26_shift_average.csv&quot;))</span>
+<span class="line" id="L273"><a class="ln" href="#L273">273</a>  fwrite(weekly_shifts, file.path(TABLE_DIR, &quot;full26_shift_weekly.csv&quot;))</span>
+<span class="line" id="L274"><a class="ln" href="#L274">274</a>  fwrite(fread(file.path(directory, &quot;sample_plan.csv&quot;)), file.path(TABLE_DIR, &quot;full26_shift_sample_plan.csv&quot;))</span>
+<span class="line" id="L275"><a class="ln" href="#L275">275</a>  fwrite(fread(file.path(directory, &quot;weekly_sample_plan.csv&quot;)), file.path(TABLE_DIR, &quot;full26_shift_weekly_sample_plan.csv&quot;))</span>
+<span class="line" id="L276"><a class="ln" href="#L276">276</a>  generated_tables &lt;- c(generated_tables, &quot;full26_shift_average.csv&quot;, &quot;full26_shift_weekly.csv&quot;,</span>
+<span class="line" id="L277"><a class="ln" href="#L277">277</a>                         &quot;full26_shift_sample_plan.csv&quot;, &quot;full26_shift_weekly_sample_plan.csv&quot;)</span>
+<span class="line" id="L278"><a class="ln" href="#L278">278</a></span>
+<span class="line" id="L279"><a class="ln" href="#L279">279</a>  # Plot all five supported increments, both as GAM-only figures and as model comparisons.</span>
+<span class="line" id="L280"><a class="ln" href="#L280">280</a>  for (shift in c(.05, .10, .15, .20, .25)) {</span>
+<span class="line" id="L281"><a class="ln" href="#L281">281</a>    for (display in c(&quot;gam&quot;, &quot;models&quot;)) {</span>
+<span class="line" id="L282"><a class="ln" href="#L282">282</a>      current_shift &lt;- shift</span>
+<span class="line" id="L283"><a class="ln" href="#L283">283</a>      z &lt;- copy(average_shifts[shift == current_shift])</span>
+<span class="line" id="L284"><a class="ln" href="#L284">284</a>      if (display == &quot;gam&quot;) z &lt;- z[model == &quot;Nonlinear additive GAM&quot;]</span>
+<span class="line" id="L285"><a class="ln" href="#L285">285</a>      z[, label := factor(dose_labels[outcome], levels = rev(dose_labels))]</span>
+<span class="line" id="L286"><a class="ln" href="#L286">286</a>      plots[[paste0(&quot;full26_shift_&quot;, display, &quot;_&quot;, round(shift * 100))]] &lt;- ggplot(z, aes(estimate, label, color = model, shape = model)) +</span>
+<span class="line" id="L287"><a class="ln" href="#L287">287</a>        geom_vline(xintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L288"><a class="ln" href="#L288">288</a>        geom_errorbar(aes(xmin = ci_low, xmax = ci_high), orientation = &quot;y&quot;, width = .18, position = position_dodge(.5)) +</span>
+<span class="line" id="L289"><a class="ln" href="#L289">289</a>        geom_point(size = 3, position = position_dodge(.5)) +</span>
+<span class="line" id="L290"><a class="ln" href="#L290">290</a>        scale_color_manual(values = c(&quot;Linear dose with interactions&quot; = ink, &quot;Nonlinear additive GAM&quot; = terracotta)) +</span>
+<span class="line" id="L291"><a class="ln" href="#L291">291</a>        labs(x = &quot;Supported shift contrast: log(1 + count)&quot;, y = NULL)</span>
+<span class="line" id="L292"><a class="ln" href="#L292">292</a>    }</span>
+<span class="line" id="L293"><a class="ln" href="#L293">293</a>  }</span>
+<span class="line" id="L294"><a class="ln" href="#L294">294</a>  for (outcome in names(dose_labels)) {</span>
+<span class="line" id="L295"><a class="ln" href="#L295">295</a>    current_outcome &lt;- outcome</span>
+<span class="line" id="L296"><a class="ln" href="#L296">296</a>    z &lt;- copy(weekly_shifts[outcome == current_outcome])[order(t_week)]</span>
+<span class="line" id="L297"><a class="ln" href="#L297">297</a>    z[, phase := factor(ifelse(t_week &lt; 0, &quot;Pre-policy diagnostic&quot;, &quot;Post-policy shift contrast&quot;),</span>
+<span class="line" id="L298"><a class="ln" href="#L298">298</a>                         levels = c(&quot;Pre-policy diagnostic&quot;, &quot;Post-policy shift contrast&quot;))]</span>
+<span class="line" id="L299"><a class="ln" href="#L299">299</a>    plots[[paste0(&quot;full26_shift_weekly_&quot;, outcome)]] &lt;- ggplot(z, aes(t_week, estimate, color = phase, fill = phase, group = phase)) +</span>
+<span class="line" id="L300"><a class="ln" href="#L300">300</a>      geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L301"><a class="ln" href="#L301">301</a>      geom_vline(xintercept = 0, linetype = &quot;dotted&quot;, color = muted) +</span>
+<span class="line" id="L302"><a class="ln" href="#L302">302</a>      geom_ribbon(aes(ymin = ci_low, ymax = ci_high), alpha = .15, color = NA) +</span>
+<span class="line" id="L303"><a class="ln" href="#L303">303</a>      geom_errorbar(aes(ymin = ci_low, ymax = ci_high), width = 0, alpha = .5) + geom_line(linewidth = .65) +</span>
+<span class="line" id="L304"><a class="ln" href="#L304">304</a>      geom_point(size = 1.7) + scale_color_manual(values = c(ink, terracotta)) + scale_fill_manual(values = c(ink, terracotta)) +</span>
+<span class="line" id="L305"><a class="ln" href="#L305">305</a>      scale_x_continuous(breaks = c(-26, -13, 0, 13, 26), limits = c(-26, 26)) + guides(fill = &quot;none&quot;) +</span>
+<span class="line" id="L306"><a class="ln" href="#L306">306</a>      labs(x = &quot;Weeks from announcement&quot;, y = &quot;+15-pp shift contrast\nlog(1 + count)&quot;)</span>
+<span class="line" id="L307"><a class="ln" href="#L307">307</a>  }</span>
+<span class="line" id="L308"><a class="ln" href="#L308">308</a>}</span>
+<span class="line" id="L309"><a class="ln" href="#L309">309</a></span>
+<span class="line" id="L310"><a class="ln" href="#L310">310</a>if (component_status[component == &quot;cck&quot;, ready]) {</span>
+<span class="line" id="L311"><a class="ln" href="#L311">311</a>  # Read the exported CCK levels, slopes, averages and observed group changes.</span>
+<span class="line" id="L312"><a class="ln" href="#L312">312</a>  stopifnot(source_metadata$cck$draws == 999L)</span>
+<span class="line" id="L313"><a class="ln" href="#L313">313</a>  directory &lt;- file.path(REVIEW_DIR, &quot;continuous_did&quot;)</span>
+<span class="line" id="L314"><a class="ln" href="#L314">314</a>  curves &lt;- fread(file.path(directory, &quot;curves.csv&quot;))</span>
+<span class="line" id="L315"><a class="ln" href="#L315">315</a>  cck_average &lt;- fread(file.path(directory, &quot;average_estimates.csv&quot;))</span>
+<span class="line" id="L316"><a class="ln" href="#L316">316</a>  cck_means &lt;- fread(file.path(directory, &quot;group_means.csv&quot;))</span>
+<span class="line" id="L317"><a class="ln" href="#L317">317</a>  curves[, outcome := unname(dose_names[outcome])]</span>
+<span class="line" id="L318"><a class="ln" href="#L318">318</a>  cck_average[, outcome := unname(dose_names[outcome])]</span>
+<span class="line" id="L319"><a class="ln" href="#L319">319</a>  cck_means[, outcome := unname(dose_names[outcome])]</span>
+<span class="line" id="L320"><a class="ln" href="#L320">320</a>  stopifnot(!anyNA(curves$outcome), !anyNA(cck_average$outcome), !anyNA(cck_means$outcome))</span>
+<span class="line" id="L321"><a class="ln" href="#L321">321</a>  setnames(cck_average, &quot;treated_users&quot;, &quot;treated&quot;)</span>
+<span class="line" id="L322"><a class="ln" href="#L322">322</a>  fwrite(curves, file.path(TABLE_DIR, &quot;full26_cck_curves.csv&quot;))</span>
+<span class="line" id="L323"><a class="ln" href="#L323">323</a>  fwrite(cck_average, file.path(TABLE_DIR, &quot;full26_cck_average.csv&quot;))</span>
+<span class="line" id="L324"><a class="ln" href="#L324">324</a>  fwrite(cck_means, file.path(TABLE_DIR, &quot;full26_cck_group_means.csv&quot;))</span>
+<span class="line" id="L325"><a class="ln" href="#L325">325</a>  generated_tables &lt;- c(generated_tables, &quot;full26_cck_curves.csv&quot;, &quot;full26_cck_average.csv&quot;, &quot;full26_cck_group_means.csv&quot;)</span>
+<span class="line" id="L326"><a class="ln" href="#L326">326</a></span>
+<span class="line" id="L327"><a class="ln" href="#L327">327</a>  # Show the central 98% of doses, retaining every dose in the exported curve table.</span>
+<span class="line" id="L328"><a class="ln" href="#L328">328</a>  for (kind in c(&quot;level&quot;, &quot;slope&quot;)) {</span>
+<span class="line" id="L329"><a class="ln" href="#L329">329</a>    z &lt;- copy(curves)</span>
+<span class="line" id="L330"><a class="ln" href="#L330">330</a>    z[, lower_dose := quantile(dose, .01), by = outcome]</span>
+<span class="line" id="L331"><a class="ln" href="#L331">331</a>    z[, upper_dose := quantile(dose, .99), by = outcome]</span>
+<span class="line" id="L332"><a class="ln" href="#L332">332</a>    z &lt;- z[dose &gt;= lower_dose &amp; dose &lt;= upper_dose]</span>
+<span class="line" id="L333"><a class="ln" href="#L333">333</a>    if (kind == &quot;slope&quot;) z[, `:=`(estimate = slope, low = slope_low, high = slope_high)]</span>
+<span class="line" id="L334"><a class="ln" href="#L334">334</a>    z &lt;- unique(z[, .(outcome, dose, estimate, low, high)])[order(outcome, dose)]</span>
+<span class="line" id="L335"><a class="ln" href="#L335">335</a>    z[, label := factor(dose_labels[outcome], levels = dose_labels)]</span>
+<span class="line" id="L336"><a class="ln" href="#L336">336</a>    plots[[paste0(&quot;full26_cck_&quot;, kind)]] &lt;- ggplot(z, aes(dose * 100, estimate)) +</span>
+<span class="line" id="L337"><a class="ln" href="#L337">337</a>      geom_hline(yintercept = 0, linetype = &quot;dashed&quot;, color = muted) +</span>
+<span class="line" id="L338"><a class="ln" href="#L338">338</a>      geom_ribbon(aes(ymin = low, ymax = high), fill = terracotta, alpha = .18) + geom_line(color = terracotta, linewidth = .8) +</span>
+<span class="line" id="L339"><a class="ln" href="#L339">339</a>      facet_wrap(~label, ncol = 3, scales = &quot;free_y&quot;) +</span>
+<span class="line" id="L340"><a class="ln" href="#L340">340</a>      labs(x = &quot;Observed relative reputation loss (%)&quot;, y = if (kind == &quot;level&quot;) &quot;ATT versus zero loss\nlog(1 + count)&quot; else &quot;Curve slope per 1-pp loss\nlog(1 + count)&quot;)</span>
+<span class="line" id="L341"><a class="ln" href="#L341">341</a>  }</span>
+<span class="line" id="L342"><a class="ln" href="#L342">342</a>}</span>
+<span class="line" id="L343"><a class="ln" href="#L343">343</a></span>
+<span class="line" id="L344"><a class="ln" href="#L344">344</a># Save every generated plot with the filenames expected by the current slides.</span>
+<span class="line" id="L345"><a class="ln" href="#L345">345</a>generated_figures &lt;- character()</span>
+<span class="line" id="L346"><a class="ln" href="#L346">346</a>for (name in names(plots)) {</span>
+<span class="line" id="L347"><a class="ln" href="#L347">347</a>  for (extension in c(&quot;png&quot;, &quot;svg&quot;)) {</span>
+<span class="line" id="L348"><a class="ln" href="#L348">348</a>    path &lt;- file.path(FIGURE_DIR, paste0(name, &quot;.&quot;, extension))</span>
+<span class="line" id="L349"><a class="ln" href="#L349">349</a>    ggsave(path, plots[[name]], width = 11.6, height = 4.8, dpi = 180, bg = cream)</span>
+<span class="line" id="L350"><a class="ln" href="#L350">350</a>  }</span>
+<span class="line" id="L351"><a class="ln" href="#L351">351</a>  generated_figures &lt;- c(generated_figures, paste0(name, &quot;.png&quot;))</span>
+<span class="line" id="L352"><a class="ln" href="#L352">352</a>}</span>
+<span class="line" id="L353"><a class="ln" href="#L353">353</a></span>
+<span class="line" id="L354"><a class="ln" href="#L354">354</a># Match every figure reference in the current deck against this run&#x27;s generated outputs.</span>
+<span class="line" id="L355"><a class="ln" href="#L355">355</a># Old files left in the folder do not count as newly generated figures.</span>
+<span class="line" id="L356"><a class="ln" href="#L356">356</a>slide_lines &lt;- readLines(file.path(PRESENTATION_DIR, &quot;slides.qmd&quot;), warn = FALSE)</span>
+<span class="line" id="L357"><a class="ln" href="#L357">357</a>required_figures &lt;- character()</span>
+<span class="line" id="L358"><a class="ln" href="#L358">358</a>for (line in slide_lines) {</span>
+<span class="line" id="L359"><a class="ln" href="#L359">359</a>  reference &lt;- regmatches(line, regexpr(&quot;figures/[A-Za-z0-9_]+\\.png&quot;, line))</span>
+<span class="line" id="L360"><a class="ln" href="#L360">360</a>  if (length(reference) &amp;&amp; nzchar(reference)) required_figures &lt;- c(required_figures, basename(reference))</span>
+<span class="line" id="L361"><a class="ln" href="#L361">361</a>}</span>
+<span class="line" id="L362"><a class="ln" href="#L362">362</a>required_figures &lt;- unique(required_figures)</span>
+<span class="line" id="L363"><a class="ln" href="#L363">363</a>stopifnot(length(required_figures) &gt; 0L)</span>
+<span class="line" id="L364"><a class="ln" href="#L364">364</a>figure_status &lt;- data.table(figure = required_figures, generated = required_figures %in% generated_figures)</span>
+<span class="line" id="L365"><a class="ln" href="#L365">365</a>fwrite(figure_status, file.path(OUT_DIR, &quot;presentation_figure_coverage.csv&quot;))</span>
+<span class="line" id="L366"><a class="ln" href="#L366">366</a>fwrite(component_status, file.path(OUT_DIR, &quot;component_status.csv&quot;))</span>
+<span class="line" id="L367"><a class="ln" href="#L367">367</a></span>
+<span class="line" id="L368"><a class="ln" href="#L368">368</a># Check every numeric CSV table read by the slide generator, using this run&#x27;s exports only.</span>
+<span class="line" id="L369"><a class="ln" href="#L369">369</a>builder_lines &lt;- readLines(file.path(PRESENTATION_DIR, &quot;build_current26_presentation.py&quot;), warn = FALSE)</span>
+<span class="line" id="L370"><a class="ln" href="#L370">370</a>required_tables &lt;- character()</span>
+<span class="line" id="L371"><a class="ln" href="#L371">371</a>for (line in builder_lines) {</span>
+<span class="line" id="L372"><a class="ln" href="#L372">372</a>  matches &lt;- regmatches(line, gregexpr(&quot;full26_[A-Za-z0-9_]+\\.csv&quot;, line))[[1]]</span>
+<span class="line" id="L373"><a class="ln" href="#L373">373</a>  required_tables &lt;- c(required_tables, matches)</span>
+<span class="line" id="L374"><a class="ln" href="#L374">374</a>}</span>
+<span class="line" id="L375"><a class="ln" href="#L375">375</a>required_tables &lt;- unique(required_tables)</span>
+<span class="line" id="L376"><a class="ln" href="#L376">376</a>stopifnot(length(required_tables) &gt; 0L)</span>
+<span class="line" id="L377"><a class="ln" href="#L377">377</a>table_status &lt;- data.table(table = required_tables, generated = required_tables %in% generated_tables)</span>
+<span class="line" id="L378"><a class="ln" href="#L378">378</a>fwrite(table_status, file.path(OUT_DIR, &quot;presentation_table_coverage.csv&quot;))</span>
+<span class="line" id="L379"><a class="ln" href="#L379">379</a></span>
+<span class="line" id="L380"><a class="ln" href="#L380">380</a># Report the actual saved comment window separately from activity coverage.</span>
+<span class="line" id="L381"><a class="ln" href="#L381">381</a>text_window &lt;- fread(file.path(DATA_DIR, &quot;comments_window_coverage.csv&quot;))</span>
+<span class="line" id="L382"><a class="ln" href="#L382">382</a>text_scope &lt;- list(window_policy = &quot;available_within_maximum&quot;, required_weeks = 26L,</span>
+<span class="line" id="L383"><a class="ln" href="#L383">383</a>  observed_pre_weeks = sort(text_window[t_week &lt; 0, t_week]),</span>
+<span class="line" id="L384"><a class="ln" href="#L384">384</a>  observed_post_weeks = sort(text_window[t_week &gt; 0, t_week]),</span>
+<span class="line" id="L385"><a class="ln" href="#L385">385</a>  eligible_comments = sum(text_window$n_comments),</span>
+<span class="line" id="L386"><a class="ln" href="#L386">386</a>  first_utc = format(as.POSIXct(min(text_window$first_comment_time), origin = &quot;1970-01-01&quot;, tz = &quot;UTC&quot;), &quot;%Y-%m-%d %H:%M:%S UTC&quot;),</span>
+<span class="line" id="L387"><a class="ln" href="#L387">387</a>  last_utc = format(as.POSIXct(max(text_window$last_comment_time), origin = &quot;1970-01-01&quot;, tz = &quot;UTC&quot;), &quot;%Y-%m-%d %H:%M:%S UTC&quot;),</span>
+<span class="line" id="L388"><a class="ln" href="#L388">388</a>  full_post_coverage = if (max(text_window$t_week) &lt; 26) FALSE else NULL,</span>
+<span class="line" id="L389"><a class="ln" href="#L389">389</a>  coverage_note = &quot;Observed eligible comments; week presence alone does not prove complete raw-source coverage.&quot;)</span>
+<span class="line" id="L390"><a class="ln" href="#L390">390</a>write_json(text_scope, file.path(TABLE_DIR, &quot;text_coverage_26.json&quot;), pretty = TRUE, auto_unbox = TRUE)</span>
+<span class="line" id="L391"><a class="ln" href="#L391">391</a></span>
+<span class="line" id="L392"><a class="ln" href="#L392">392</a># Save an index that shows available plots and explicitly lists pending components.</span>
+<span class="line" id="L393"><a class="ln" href="#L393">393</a>html &lt;- c(&#x27;&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Consolidated presentation outputs&lt;/title&gt;&#x27;,</span>
+<span class="line" id="L394"><a class="ln" href="#L394">394</a>  &#x27;&lt;style&gt;body{max-width:1150px;margin:35px auto;padding:20px;font:17px/1.5 Arial;color:#123e49;background:#faf8f2}img{width:100%}section{margin:40px 0}&lt;/style&gt;&#x27;,</span>
+<span class="line" id="L395"><a class="ln" href="#L395">395</a>  &#x27;&lt;h1&gt;Consolidated presentation outputs&lt;/h1&gt;&lt;p&gt;Figures below use saved outputs whose input identity was checked.&lt;/p&gt;&lt;ul&gt;&#x27;)</span>
+<span class="line" id="L396"><a class="ln" href="#L396">396</a>for (i in seq_len(nrow(component_status))) {</span>
+<span class="line" id="L397"><a class="ln" href="#L397">397</a>  html &lt;- c(html, paste0(&quot;&lt;li&gt;&quot;, component_status$component[i], &quot;: &quot;, component_status$reason[i], &quot;&lt;/li&gt;&quot;))</span>
+<span class="line" id="L398"><a class="ln" href="#L398">398</a>}</span>
+<span class="line" id="L399"><a class="ln" href="#L399">399</a>html &lt;- c(html, &quot;&lt;/ul&gt;&quot;)</span>
+<span class="line" id="L400"><a class="ln" href="#L400">400</a>for (name in names(plots)) html &lt;- c(html, paste0(&#x27;&lt;section&gt;&lt;h2&gt;&#x27;, name, &#x27;&lt;/h2&gt;&lt;img src=&quot;figures/&#x27;, name, &#x27;.png&quot;&gt;&lt;/section&gt;&#x27;))</span>
+<span class="line" id="L401"><a class="ln" href="#L401">401</a>writeLines(c(html, &quot;&lt;/html&gt;&quot;), file.path(OUT_DIR, &quot;index.html&quot;))</span>
+<span class="line" id="L402"><a class="ln" href="#L402">402</a></span>
+<span class="line" id="L403"><a class="ln" href="#L403">403</a># Copy assets into the presentation only when every component and referenced figure is ready.</span>
+<span class="line" id="L404"><a class="ln" href="#L404">404</a>complete &lt;- all(component_status$ready) &amp;&amp; all(figure_status$generated) &amp;&amp; all(table_status$generated)</span>
+<span class="line" id="L405"><a class="ln" href="#L405">405</a>if (complete) {</span>
+<span class="line" id="L406"><a class="ln" href="#L406">406</a>  # Store each checked input file as a separate record, preserving its name and hash in JSON.</span>
+<span class="line" id="L407"><a class="ln" href="#L407">407</a>  input_records &lt;- list()</span>
+<span class="line" id="L408"><a class="ln" href="#L408">408</a>  for (component in names(source_metadata)) {</span>
+<span class="line" id="L409"><a class="ln" href="#L409">409</a>    identity &lt;- source_metadata[[component]]$input_md5</span>
+<span class="line" id="L410"><a class="ln" href="#L410">410</a>    input_records[[length(input_records) + 1L]] &lt;- data.table(component = component,</span>
+<span class="line" id="L411"><a class="ln" href="#L411">411</a>      file = names(identity), md5 = unname(identity))</span>
+<span class="line" id="L412"><a class="ln" href="#L412">412</a>  }</span>
+<span class="line" id="L413"><a class="ln" href="#L413">413</a>  sources &lt;- list(source_kind = if (PUBLISH_TO_PRESENTATION) &quot;consolidated&quot; else &quot;export_validation&quot;,</span>
+<span class="line" id="L414"><a class="ln" href="#L414">414</a>    matching = file.path(REVIEW_DIR, &quot;activity_models&quot;), shifts = file.path(REVIEW_DIR, &quot;continuous_activity&quot;),</span>
+<span class="line" id="L415"><a class="ln" href="#L415">415</a>    cck = file.path(REVIEW_DIR, &quot;continuous_did&quot;), matching_frame = file.path(REVIEW_DIR, &quot;matching&quot;),</span>
+<span class="line" id="L416"><a class="ln" href="#L416">416</a>    weeks = 26L, baseline_comment_weeks = 26L, matching_comparisons = 162L, weekly_shift_fits = 156L,</span>
+<span class="line" id="L417"><a class="ln" href="#L417">417</a>    input_files = rbindlist(input_records),</span>
+<span class="line" id="L418"><a class="ln" href="#L418">418</a>    bootstrap_draws = list(activity = source_metadata$activity$draws, shifts = source_metadata$shifts$draws, cck = source_metadata$cck$draws))</span>
+<span class="line" id="L419"><a class="ln" href="#L419">419</a>  write_json(sources, file.path(TABLE_DIR, &quot;full26_sources.json&quot;), pretty = TRUE, auto_unbox = TRUE)</span>
+<span class="line" id="L420"><a class="ln" href="#L420">420</a>  writeLines(&quot;All referenced presentation figures and source components are available.&quot;, file.path(OUT_DIR, &quot;VALIDATED&quot;))</span>
+<span class="line" id="L421"><a class="ln" href="#L421">421</a>  if (PUBLISH_TO_PRESENTATION) {</span>
+<span class="line" id="L422"><a class="ln" href="#L422">422</a>    dir.create(file.path(PRESENTATION_DIR, &quot;data&quot;), recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L423"><a class="ln" href="#L423">423</a>    dir.create(file.path(PRESENTATION_DIR, &quot;figures&quot;), recursive = TRUE, showWarnings = FALSE)</span>
+<span class="line" id="L424"><a class="ln" href="#L424">424</a>    stopifnot(all(file.copy(list.files(TABLE_DIR, full.names = TRUE), file.path(PRESENTATION_DIR, &quot;data&quot;), overwrite = TRUE)),</span>
+<span class="line" id="L425"><a class="ln" href="#L425">425</a>              all(file.copy(list.files(FIGURE_DIR, full.names = TRUE), file.path(PRESENTATION_DIR, &quot;figures&quot;), overwrite = TRUE)))</span>
+<span class="line" id="L426"><a class="ln" href="#L426">426</a>  }</span>
+<span class="line" id="L427"><a class="ln" href="#L427">427</a>} else {</span>
+<span class="line" id="L428"><a class="ln" href="#L428">428</a>  # Keep the current presentation intact while missing models are completed.</span>
+<span class="line" id="L429"><a class="ln" href="#L429">429</a>  unlink(file.path(OUT_DIR, &quot;VALIDATED&quot;))</span>
+<span class="line" id="L430"><a class="ln" href="#L430">430</a>}</span></pre></html>

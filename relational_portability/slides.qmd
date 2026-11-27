@@ -32,7 +32,73 @@ editor:
     wrap: 72
 ---
 
-## Who is selected—and who adopts? {#s1 }
+## A microcredit program arrives in a village {#s2 .process-slide}
+
+:::::::::::::::: {.slide-body}
+
+::::::::::::::: {.eyebrow}
+
+Karnataka, India · The setting
+
+:::::::::::::::
+
+::::::::::::::: {.process-thesis}
+
+Introducing a loan program and getting households to use it are different accomplishments.
+
+:::::::::::::::
+
+::::::::::::::: {.triple .process-steps}
+
+:::::::::::::: {.col}
+
+<h3>Entry</h3>
+BSS designates local households to help introduce the program.
+
+::::::::::::::
+
+:::::::::::::: {.col}
+
+<h3>Information</h3>
+Other households learn about the lending opportunity.
+
+::::::::::::::
+
+:::::::::::::: {.col .green}
+
+<h3>Adoption</h3>
+Households decide whether to take a loan.
+
+::::::::::::::
+
+:::::::::::::::
+
+::::::::::::::: {.takeaway}
+
+The relations that help open a village to a program may differ from those that matter for taking a loan.
+
+:::::::::::::::
+
+::::::::::::::: {.src}
+
+Setting: Banerjee et al. 2013 · Sequence adapted from Rule, Sabetta & Bearman 2026.<br>BSS observes designation and adoption; information is an unobserved step in this account.
+
+:::::::::::::::
+
+::::::::::::::::
+
+:::::::::::::::: {.notes}
+
+
+Situemos el problema en Karnataka, en el sur de India. BSS llega a una aldea para ofrecer microcrédito y designa hogares locales que pueden ayudar a introducir el programa. Después, los hogares deben conocer la oportunidad y decidir si toman un préstamo.
+
+Para pensar esa secuencia retomo una idea de Rule, Sabetta y Bearman: lo que abre una posibilidad adquiere consecuencias a través de las acciones que siguen. Introducir el programa, hacer circular información y tomar un préstamo son logros conectados, pero pueden apoyarse en relaciones diferentes.
+
+Nuestros datos observan quién fue designado y quién tomó un préstamo. La recepción de información queda entre ambos, sin observar. Además, un hogar puede adoptar sin haber sido designado: la selección inicial es una decisión de la organización; tomar el préstamo es una decisión del hogar.
+
+::::::::::::::::
+
+## Who is designated—and who takes a loan? {#s1 }
 
 :::::::::::::::: {.slide-body}
 
@@ -47,14 +113,14 @@ The question
 :::::::::::::: {.col}
 
 <h3>Entry</h3>
-An organization selects households as **entry points**.
+BSS designates households to help introduce **microcredit**.
 
 ::::::::::::::
 
 :::::::::::::: {.col .green}
 
 <h3>Adoption</h3>
-Households decide whether to **commit** to a costly practice.
+Households decide whether to **take a loan** and accept repayment obligations.
 
 ::::::::::::::
 
@@ -62,13 +128,13 @@ Households decide whether to **commit** to a costly practice.
 
 ::::::::::::::: {.takeaway}
 
-Does the relational advantage that helps at entry carry into adoption?
+Are the positions associated with designation also associated with taking a loan?
 
 :::::::::::::::
 
 ::::::::::::::: {.src}
 
-Katz & Lazarsfeld 1955 · Banerjee et al. 2013, 2019 · Beaman et al. 2021
+Same BSS households · Organizational designation and own adoption · Banerjee et al. 2013
 
 :::::::::::::::
 
@@ -76,68 +142,10 @@ Katz & Lazarsfeld 1955 · Banerjee et al. 2013, 2019 · Beaman et al. 2021
 
 :::::::::::::::: {.notes}
 
-El trabajo parte de dos resultados distintos: una organización selecciona hogares para entrar a una comunidad y, después, los hogares deciden si adoptan. La pregunta es si las posiciones asociadas con ser seleccionado conservan su relevancia al adoptar. Esto permite estudiar continuidad de ventaja sin asignar de antemano una función a cada relación.
 
-::::::::::::::::
+La comparación empírica sigue a los mismos hogares. Pregunto qué posiciones están asociadas con ser elegido por BSS y cuáles con tomar un préstamo.
 
-## An opening matters through what follows {#s2  .process-slide}
-
-:::::::::::::::: {.slide-body}
-
-::::::::::::::: {.eyebrow}
-
-Diffusion as a sequence of accomplishments
-
-:::::::::::::::
-
-::::::::::::::: {.process-thesis}
-
-An event acquires consequences through its connections to subsequent action.
-
-:::::::::::::::
-
-::::::::::::::: {.triple .process-steps}
-
-:::::::::::::: {.col}
-
-<h3>Entry</h3>
-An opportunity arrives.
-
-::::::::::::::
-
-:::::::::::::: {.col}
-
-<h3>Information</h3>
-People become aware.
-
-::::::::::::::
-
-:::::::::::::: {.col .green}
-
-<h3>Adoption</h3>
-People decide to commit.
-
-::::::::::::::
-
-:::::::::::::::
-
-::::::::::::::: {.takeaway}
-
-What connects one accomplishment to the next need not be the same relation.
-
-:::::::::::::::
-
-::::::::::::::: {.src}
-
-Conceptual adaptation of Rule, Sabetta & Bearman (2026), “Pathways and Chance,” Sociologica, §4.
-
-:::::::::::::::
-
-::::::::::::::::
-
-:::::::::::::::: {.notes}
-
-Una idea de Rule, Sabetta y Bearman ayuda a formular el problema: una apertura adquiere consecuencias a través de lo que sucede después. Llevada a este caso, nos invita a seguir las conexiones entre entrada, información y adopción. El interés está en cómo se sostiene el proceso cuando lo que debe lograrse empieza a cambiar.
+La expectativa es que esas asociaciones puedan cambiar entre etapas. Qué dominio destaca en cada una será un resultado del análisis. Por ahora, basta con reconocer que las relaciones que hacen visible a un hogar para la organización pueden tener un valor distinto cuando ese hogar decide adoptar.
 
 ::::::::::::::::
 
@@ -157,9 +165,12 @@ Conceptual illustration, not a simulation result. Both domains coexist; only tas
 
 :::::::::::::::: {.notes}
 
-Esta figura reúne el proceso que buscamos explicar. Arriba están las dos redes: los actores conservan su identidad y ubicación entre paneles, y mantienen sus vínculos en A y en B durante toda la secuencia. El actor uno está mejor situado en A; el dos, en B. Las diferencias entre dominios existen antes de que cambie la tarea.
 
-Abajo seguimos las tareas. La primera da más relevancia a A y favorece al actor uno; la siguiente se desplaza hacia B y puede favorecer al dos. La figura representa una inversión posible, no un resultado que deba ocurrir siempre. La formalización precisará cuánto debe cambiar la demanda para superar la ventaja inicial. En el modelo de comportamiento veremos cómo esa idea puede operar mediante contactos, acceso a información y refuerzo para adoptar.
+La figura permite ver la idea antes de ponerla en una ecuación. El actor uno ocupa una posición favorable en A; el dos, en B. Ambos conservan sus vínculos.
+
+En la primera tarea cuenta más A y el actor uno queda por delante. En la siguiente puede contar más B y el actor dos pasa a tener ventaja. Para que ocurra, el cambio debe ser suficientemente grande: mover un poco los pesos puede modificar los puntajes sin cambiar el orden.
+
+Ese es el proceso que queremos entender: cómo puede cambiar la ventaja relativa aunque las posiciones permanezcan fijas.
 
 ::::::::::::::::
 
@@ -171,7 +182,8 @@ Abajo seguimos las tareas. La primera da más relevancia a A y favorece al actor
 
 :::::::::::::::: {.notes}
 
-Voy a precisar esta intuición: qué significa que una ventaja sea portable y qué condiciones permiten que deje de serlo.
+
+Empecemos por definir qué estamos siguiendo de una tarea a la siguiente: la ventaja relativa de los actores.
 
 ::::::::::::::::
 
@@ -191,7 +203,7 @@ A **relation** is a domain of ties, such as advice or visiting.
 
 A **task** is an accomplishment needed for the process to advance. Organizations can perform selection; households can receive information or adopt.
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
 We compare successive tasks within a process, with the actors’ positions held fixed.
 
@@ -201,7 +213,10 @@ We compare successive tasks within a process, with the actors’ positions held 
 
 :::::::::::::::: {.notes}
 
-La portabilidad es continuidad de ventaja relativa entre tareas. La tarea puede corresponder a una organización o a un hogar. En la entrada, la organización selecciona: para el hogar, el resultado relevante es ser designado. En adopción, decide el propio hogar. El actor focal no tiene que ejecutar personalmente todas las tareas; seguimos su posición y el resultado que le corresponde en cada una.
+
+Llamo portabilidad a la conservación de esa ventaja relativa. Si un actor está por delante de otro en una tarea, ¿continúa por delante en la siguiente?
+
+En nuestro caso, el hogar es el actor que seguimos. Primero puede ser elegido por la organización; después puede tomar un préstamo. Aunque las decisiones correspondan a actores distintos, podemos comparar qué valor tiene la posición del mismo hogar en cada resultado.
 
 ::::::::::::::::
 
@@ -215,7 +230,7 @@ La portabilidad es continuidad de ventaja relativa entre tareas. La tarea puede 
 
 **Network advantage depends on the task.** Hansen and colleagues show that a network beneficial for one task can hinder another.
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
 We make continuity of relative advantage across successive tasks the object of explanation.
 
@@ -231,9 +246,12 @@ Coleman 1988 · Gould 1991 · Hansen et al. 2001 · Becker et al. 2020 · Chandr
 
 :::::::::::::::: {.notes}
 
-El punto de partida es conocido: distintas tareas pueden necesitar recursos diferentes, y distintas relaciones pueden actuar juntas. Gould muestra cómo las redes organizacionales y de vecindad sostienen conjuntamente la movilización. Becker y sus colegas conectan influencia personal y difusión por rutas comerciales. Chandrasekhar y sus colegas estudian cómo compartir contactos entre capas modifica la difusión. Hansen es el antecedente más cercano: una configuración ventajosa para una tarea puede perjudicar otra.
 
-La pregunta que organizo aquí es qué ocurre con los mismos actores al pasar a la siguiente tarea: cuándo conservan su ventaja relativa y cuándo cambian de lugar. Dentro del modelo aditivo, cambiar la tarea puede invertir el orden si desplaza suficientemente el peso hacia dominios que favorecen a actores diferentes. A1 distingue compartir contactos, ocupar posiciones semejantes y conservar ventaja. También reconoce los antecedentes sobre secuencias y cambio de canal.
+El argumento parte de una conversación existente. Gould muestra cómo redes organizacionales y de vecindad pueden sostener conjuntamente la movilización. Becker y sus colegas conectan influencia personal y rutas comerciales. Chandrasekhar y sus colegas estudian cómo el solapamiento entre capas modifica la difusión.
+
+Hansen es el antecedente más cercano: una red que beneficia una tarea puede dificultar otra. Mi pregunta se concentra en la continuidad de la ventaja: qué ocurre con los mismos actores cuando el proceso pasa a la siguiente tarea, y bajo qué condiciones conservan su lugar o lo intercambian.
+
+El apéndice A1 precisa esa relación con los antecedentes. Allí distingo compartir contactos, ocupar posiciones semejantes y conservar ventaja entre tareas.
 
 ::::::::::::::::
 
@@ -247,15 +265,18 @@ Theory · A minimal formalization
 
 :::::::::::::::
 
-For a task, add **position × relevance** across domains. The positions stay fixed; their relevance can change.
+For a task, add **position ×** [**relevance**]{.task-weight} across domains. The positions stay fixed; their relevance can change.
 
-$$R_{ir}=\sum_l\omega_{lr}x_{il}.$$
+<div class="task-score-equation">
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="R i r equals the sum over l of omega l r times x i l"><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>=</mo><munder><mo>∑</mo><mi>l</mi></munder><mstyle mathcolor="firebrick"><msub><mi>ω</mi><mrow><mi>l</mi><mi>r</mi></mrow></msub></mstyle><msub><mi>x</mi><mrow><mi>i</mi><mi>l</mi></mrow></msub><mo>.</mo></mrow></math>
+</div>
 
-$x_{il}$: actor $i$’s position in domain $l$. $\omega_{lr}$: how much task $r$ values that domain’s capacities.
+$x_{il}$: position in domain $l$; held fixed.<br>
+[$\omega_{lr}$: the domain’s relevance for task $r$; changes with the task.]{.task-weight}
 
 $R_{ir}$ is a **theoretical score**. This minimal model adds fixed, comparable positions with nonnegative weights.
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
 Hold the positions fixed. Change what the task values.
 
@@ -265,9 +286,12 @@ Hold the positions fixed. Change what the task values.
 
 :::::::::::::::: {.notes}
 
-La ecuación recoge esa idea de la manera más simple. x indica dónde está situado el actor en cada dominio; omega indica cuánto cuenta ese dominio para la tarea. Multiplicamos cada posición por su peso y sumamos. Los índices sólo ubican la comparación: i identifica al actor, l al dominio y r a la tarea.
 
-R es el valor de ese perfil para una tarea. Al pasar a otra, conservamos las posiciones y cambiamos los pesos. Es una representación aditiva, con posiciones comparables y pesos no negativos. Más adelante veremos cómo esta intuición se lleva a un proceso de comportamiento; aquí todavía hablamos de un puntaje teórico.
+La ecuación separa dos elementos. Equis indica la posición del actor en cada dominio. Omega, en rojo, indica cuánto cuenta ese dominio para la tarea. Multiplicamos posición por relevancia y sumamos los dominios.
+
+Al pasar a otra tarea mantenemos las posiciones y dejamos cambiar su relevancia. El resultado, R, es un puntaje teórico: resume cuánto favorece ese perfil al actor para esa tarea.
+
+Esta representación supone posiciones comparables, una suma aditiva y pesos no negativos. Los índices sólo identifican al actor, al dominio y a la tarea. Más adelante, la simulación añadirá una regla de comportamiento para obtener probabilidades de información y adopción.
 
 ::::::::::::::::
 
@@ -300,9 +324,12 @@ The pair ties when A’s weight is .4. Crossing that threshold reverses the orde
 
 :::::::::::::::: {.notes}
 
-Ahora los perfiles son asimétricos. El primer actor está mejor situado en A; el segundo, en B. Si A pesa 0,8, el primero tiene 0,68 y el segundo 0,48. Reducir el peso de A a 0,5 cambia los puntajes, pero conserva el orden: 0,50 frente a 0,45.
 
-La inversión aparece al bajar el peso a 0,2: 0,32 frente a 0,42. El umbral está en 0,4, donde empatan. Así vemos por qué tener perfiles contrapuestos no basta y por qué cambiar la tarea tampoco asegura una inversión.
+Sigamos los números. El primer actor está mejor situado en A; el segundo, en B. Cuando A recibe un peso de 0,8, el primero queda por delante: 0,68 frente a 0,48.
+
+Si bajamos ese peso a 0,5, ambos puntajes cambian, pero el primero conserva la ventaja: 0,50 frente a 0,45. Sólo al bajar a 0,2 se invierte el orden: 0,32 frente a 0,42. Con un peso de 0,4 empatan.
+
+El ejemplo muestra por qué el tamaño del cambio importa. Tener perfiles diferentes hace posible una inversión; hace falta desplazar suficientemente la relevancia para que ocurra.
 
 ::::::::::::::::
 
@@ -316,7 +343,7 @@ La inversión aparece al bajar el peso a 0,2: 0,32 frente a 0,42. El umbral est�
 
 **Opposing domain advantages:** a task-weight shift can reverse the pair, if the shift is large enough to reverse their initial gap.
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
 Changing tasks alone is insufficient: the change must matter for the actors’ relative profiles.
 
@@ -332,9 +359,12 @@ Additive benchmark with fixed, comparable positions · Exact pairwise criterion:
 
 :::::::::::::::: {.notes}
 
-La formalización distingue conservación e inversión. Si los pesos no cambian, el orden se mantiene. Si un actor está por delante de otro en todos los dominios relevantes, cambiar pesos no negativos tampoco puede dejarlo estrictamente por detrás.
 
-La inversión se vuelve posible con ventajas contrapuestas, pero requiere un desplazamiento suficiente para superar la brecha inicial. Demandas similares favorecen conservación salvo que las brechas sean pequeñas. Estas condiciones pertenecen al modelo aditivo; A4 presenta el criterio exacto. La simulación examina sus consecuencias bajo otras reglas de comportamiento.
+De esa comparación salen las condiciones. Si los pesos se mantienen, el orden también. Si un actor aventaja a otro en todos los dominios relevantes, ningún cambio de pesos no negativos puede dejarlo estrictamente por detrás.
+
+La inversión requiere ventajas contrapuestas: uno debe estar mejor en un dominio y el otro en otro. Además, el cambio de relevancia debe superar la ventaja inicial. Cuanto menor sea esa brecha, menos cambio puede bastar.
+
+Estas condiciones pertenecen a la representación aditiva. El apéndice A4 muestra el criterio exacto. La simulación explorará qué ocurre cuando añadimos difusión, acceso y apoyos para adoptar.
 
 ::::::::::::::::
 
@@ -364,7 +394,10 @@ A change in domain associations motivates the explanation; a direct test must co
 
 :::::::::::::::: {.notes}
 
-La explicación exige observar algo más que un cambio de resultados. Una prueba directa mediría qué recursos requiere cada tarea y quién puede acceder a ellos, antes de mirar quién termina aventajando a quién. Si cambios suficientemente grandes y bien medidos no producen el reordenamiento esperado, tendríamos que revisar el modelo. Los datos actuales permiten avanzar hacia esa explicación, aunque no observan todos sus componentes.
+
+Para poner a prueba esta explicación tendríamos que medir qué necesita cada tarea y qué recursos están disponibles para cada actor, antes de observar el resultado.
+
+Si encontramos perfiles contrapuestos y un cambio de demanda suficientemente grande, pero el orden permanece estable donde el modelo espera una inversión, habría que revisar la explicación. Los datos que presentaré permiten comparar asociaciones entre etapas; todavía no observan todas esas condiciones directamente.
 
 ::::::::::::::::
 
@@ -394,7 +427,10 @@ The value of aggregation depends on the task and on how actors’ positions corr
 
 :::::::::::::::: {.notes}
 
-La misma lógica tiene una consecuencia para la medición. Al reunir todas las relaciones en una sola red, podemos borrar diferencias que importan para una tarea. Dos hogares con una prominencia general parecida pueden estar bien situados en dominios diferentes. Por eso comparo las medidas específicas con la centralidad de la red agregada.
+
+Hay una consecuencia para la medición. Si reunimos todos los vínculos en una sola red, dos hogares pueden parecer igualmente prominentes aunque sus posiciones sean muy distintas en los dominios relevantes.
+
+La agregación podría ocultar precisamente la diferencia que ayuda a entender una tarea. Por eso, además de comparar dominios, contrasto Visiting con la centralidad de la red que reúne todas las relaciones.
 
 ::::::::::::::::
 
@@ -402,33 +438,34 @@ La misma lógica tiene una consecuencia para la medición. Al reunir todas las r
 
 <div class="section-kicker">02</div>
 
-<div class="section-subtitle">Two datasets, distinct tasks, and comparable household networks.</div>
+<div class="section-subtitle">Two observed outcomes for the same households; a model of successive tasks.</div>
 
 :::::::::::::::: {.notes}
 
-Con estas condiciones en mente, paso a la evidencia. Utilizo dos estudios que permiten observar aspectos distintos de la pregunta.
+
+Paso ahora a los datos: las redes de los hogares y sus resultados en la introducción y la adopción del microcrédito.
 
 ::::::::::::::::
 
-## Different studies observe different stages {#s22 .prose-slide}
+## Observed outcomes and the process we model {#s22 .prose-slide}
 
 :::::::::::::::: {.slide-body}
 
 | Study | Unit and outcomes | Role |
 |:--|:--|:--|
 | **BSS · 49 villages, 10,618 households** | Household designation and own adoption | Within-setting stage comparison |
-| **Information RCT · 68 villages** | Reach generated by randomized sets of 3 or 5 seeds | Information benchmark compared with BSS adoption |
 | **Behavioral simulation** | Individual information and adoption probabilities | Sequential-process illustration |
 
-**Designation is not information receipt.** BSS does not observe information; the simulation illustrates the general process rather than reconstructing the BSS sequence.
+**BSS establishes differences in associations across outcomes.** The simulation examines individual reordering. Designation is not information receipt; the model illustrates a possible process.
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-BSS compara designación y adopción propia para los mismos hogares. El experimento independiente observa alcance informativo generado por conjuntos seleccionados al azar. Comparamos también ese perfil informativo con el perfil de adopción de BSS, manteniendo visibles las diferencias de estudio y unidad. La simulación sigue información recibida y adopción de los mismos actores construidos.
 
-La designación no equivale a informarse. BSS no observa esa etapa intermedia y el experimento corresponde a otras aldeas. El modelo ilustra la lógica de tareas sucesivas mediante una secuencia concreta; no reconstruye la secuencia empírica de BSS. Esta diferencia define cómo se conectan las tres piezas y qué puede aportar cada una.
+La evidencia empírica y la simulación siguen a los mismos actores entre dos resultados, pero observan secuencias distintas. En BSS comparamos ser designado y tomar un préstamo. En el modelo simulamos recibir información y adoptar.
+
+La conexión es conceptual: ambas permiten examinar si la posición conserva su relevancia de una tarea a otra. La simulación hace explícita una secuencia que los datos de BSS no registran por completo. Conviene mantener esa diferencia presente al interpretar los resultados.
 
 ::::::::::::::::
 
@@ -481,9 +518,10 @@ Banerjee, Chandrasekhar, Duflo & Jackson 2013
 
 :::::::::::::::: {.notes}
 
-Las redes se midieron antes de que llegara el programa. BSS seleccionó hogares usando roles localmente influyentes y sin observar estas redes. Esto establece la temporalidad de la medición, pero no vuelve aleatoria la selección: esos roles pueden estar relacionados con las posiciones medidas.
 
-Por eso una asociación de Advice/Decision con designación resulta plausible dados los criterios organizacionales. El interés empírico está en comparar esa asociación con la de adopción propia, no en tratar la selección como un descubrimiento aislado o como recepción de información.
+Las redes se midieron antes de la llegada del programa. BSS designó hogares a partir de roles localmente influyentes, sin utilizar estas mediciones de red.
+
+Eso establece que la medición precede al programa. La selección, sin embargo, puede estar relacionada con la posición: los roles que BSS busca pueden corresponder a hogares consultados o visibles. Por eso, el resultado interesante es cómo cambia la asociación entre designación y adopción.
 
 ::::::::::::::::
 
@@ -519,15 +557,14 @@ Diffusion centrality: Banerjee et al. (2013) · Intuition, example and implement
 
 :::::::::::::::: {.notes}
 
-Construimos una red para cada dominio sobre el mismo conjunto de hogares. Una nominación en cualquiera de las direcciones basta para registrar el vínculo. Después calculamos la centralidad de difusión de Banerjee y sus colaboradores por separado y llevamos cada medida a una escala de cero a uno dentro de aldea y dominio.
 
-Así mantenemos una definición común de posición, pero dejamos que las relaciones sitúen de manera diferente a los mismos hogares.
+Partimos de las nominaciones y construimos una red de hogares para cada dominio. Registramos un vínculo si aparece una nominación en cualquiera de las dos direcciones; así obtenemos redes no dirigidas sobre el mismo conjunto de hogares.
 
-
+En cada una calculamos centralidad de difusión y la llevamos a una escala de cero a uno dentro de la aldea. Aplicamos la misma medida a todas las capas, dejando que cada tipo de relación sitúe de manera diferente a los hogares.
 
 ::::::::::::::::
 
-## Centrality includes what your contacts can reach {#centrality-intuition .prose-slide}
+## Same number of ties. Different transmission opportunities. {#centrality-intuition .prose-slide .centrality-diagram}
 
 :::::::::::::::: {.slide-body}
 
@@ -537,31 +574,32 @@ Measurement · Diffusion centrality
 
 :::::::::::::::
 
-Start a message at one household. Count transmission opportunities to **its contacts**, then through **their contacts**, for a finite number of rounds.
+![Five-household chain, with households 2 and 3 highlighted: each has two direct neighbors, but three versus four two-step walks.](figures/diffusion_centrality_chain.png){.dc-network-figure}
 
-Weight each step by the transmission parameter $q$. A household with well-connected contacts can score higher than another with the same number of ties.
-
-Compute this separately in each domain. **Repeated arrivals count.**
+| Walks starting from each household | Household 2 | Household 3 |
+|:--|:--:|:--:|
+| **One step: direct contacts** | 2 | 2 |
+| **Two steps: through those contacts** | 3 | **4** |
 
 ::::::::::::::: {.takeaway}
 
-Degree counts immediate contacts. Diffusion centrality also counts onward transmission opportunities.
+Same degree. Household 3 has more two-step transmission opportunities.
 
 :::::::::::::::
 
-::::::::::::::: {.src}
-
-Banerjee et al. (2013), Eq. 5 · Appendix A2–A2a: intuition, worked example and implementation.
-
-:::::::::::::::
+<div class="src">Walks include returns and repeated arrivals; they do not count unique people. Weight each t-step walk by qᵗ and sum up to T.<br>Illustrative chain. Banerjee et al. (2013), Eq. 5 · A2: arithmetic · A2a: parameters and scaling.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-La centralidad que usamos empieza con una pregunta sencilla: si un mensaje sale de este hogar, ¿qué oportunidades tiene de circular? Primero contamos los contactos directos. Después, los recorridos que pasan por esos contactos y continúan hacia otros. Por eso dos hogares con el mismo número de vínculos pueden tener centralidades diferentes: importa también dónde están situados sus contactos.
+Miremos los hogares dos y tres. Ambos tienen dos vecinos directos; el grado les da el mismo valor. La centralidad de difusión también cuenta los recorridos que pueden continuar a través de esos vecinos.
 
-Cada paso recibe un peso q y dejamos de contar después de un número finito de rondas. Calculamos lo mismo en cada dominio. La medida suma oportunidades de transmisión, incluidas llegadas repetidas. En A2–A2a hay un ejemplo que permite seguir el cálculo y revisar los parámetros. Esta es nuestra medida de posición; la adopción sigue siendo un resultado que debemos estudiar.
+Desde el dos hay tres recorridos de dos pasos: dos–uno–dos, dos–tres–dos y dos–tres–cuatro. Desde el tres hay cuatro: tres–dos–uno, tres–dos–tres, tres–cuatro–tres y tres–cuatro–cinco. El tres tiene más oportunidades de transmisión en esa segunda ronda.
+
+Los recorridos que vuelven al origen cuentan. Por eso estos números no son personas distintas alcanzadas: cuentan recorridos de transmisión. Ponderamos cada recorrido de t pasos por q elevado a t y sumamos hasta un horizonte T.
+
+Este esquema muestra dos rondas para explicar la medida. El cálculo real utiliza los parámetros de cada capa y normaliza el resultado entre cero y uno dentro de la aldea. Repetimos el cálculo por dominio. A2 muestra el ejemplo numérico y A2a la implementación. La medida proviene de Banerjee y sus colaboradores; describe posición, cuya asociación con adopción estimamos después.
 
 ::::::::::::::::
 
@@ -597,7 +635,10 @@ Paired name generators; undirected layers · Alternative generators and domain c
 
 :::::::::::::::: {.notes}
 
-Aquí describimos la medición: consejo y apoyo para decisiones, préstamos monetarios y visitas. Los generadores de nombres identifican relaciones, no los recursos que efectivamente circulan. Advice/Decision combina dos generadores; no supone una capacidad homogénea. A7 explora sus diferencias internas. Las interpretaciones funcionales se presentan después de observar los resultados.
+
+Estas son las relaciones medidas: consejo y ayuda para decisiones, intercambio de dinero y visitas. Los nombres describen vínculos reportados; sus funciones concretas deben investigarse.
+
+Advice/Decision reúne dos generadores de nombres. Mantengo ese dominio en el análisis principal y, en A7, separo sus componentes para mostrar que no se comportan de manera idéntica. Las demás relaciones disponibles aparecen en las comprobaciones del suplemento.
 
 ::::::::::::::::
 
@@ -643,9 +684,10 @@ Controls: union degree, wealth, and network-survey participation. Linear probabi
 
 :::::::::::::::: {.notes}
 
-En BSS comparo los tres dominios simultáneamente, usando los mismos hogares y controles en ambos resultados. Los efectos fijos de aldea mantienen la comparación dentro de cada comunidad. Estimar las ecuaciones conjuntamente permite evaluar el cambio de asociaciones conservando su covarianza. Los errores estándar se agrupan por aldea.
 
-En A3 quedan las ecuaciones y el contraste conjunto que utilizamos para hacer esta comparación.
+La comparación mantiene los mismos hogares, controles y tres dominios en las dos ecuaciones. Los efectos fijos de aldea permiten comparar hogares dentro de la misma comunidad. Agrupo los errores estándar por aldea.
+
+Estimo las ecuaciones conjuntamente para comparar las asociaciones entre resultados, teniendo en cuenta que proceden de los mismos hogares. A3 presenta las ecuaciones y el contraste que resume el cambio.
 
 ::::::::::::::::
 
@@ -657,7 +699,8 @@ En A3 quedan las ecuaciones y el contraste conjunto que utilizamos para hacer es
 
 :::::::::::::::: {.notes}
 
-Veamos primero si los dominios sitúan de manera diferente a los hogares y después qué ocurre entre entrada y adopción.
+
+Primero veremos cómo se corresponden las posiciones entre dominios. Después, qué asociaciones aparecen en designación y adopción.
 
 ::::::::::::::::
 
@@ -702,7 +745,10 @@ Move at least 25 percentile points
 
 :::::::::::::::: {.notes}
 
-Las posiciones están bastante relacionadas, pero hay diferencias relevantes. En la aldea mediana, sólo la mitad de los hogares del decil superior coincide entre Advice/Decision y Visiting. Cerca de un veintidós por ciento cambia al menos veinticinco puntos percentiles. Existe, por tanto, diferenciación suficiente para que conservar una ventaja sea una pregunta empírica.
+
+Las posiciones están relacionadas, pero no coinciden por completo. En la aldea mediana, sólo la mitad de los hogares del diez por ciento superior en Advice/Decision también está en ese grupo en Visiting. Cerca del 22 por ciento cambia al menos veinticinco puntos percentiles.
+
+Eso muestra una diferenciación posicional relevante: destacar en un dominio no sitúa exactamente a los mismos hogares arriba en otro. Ahora podemos examinar si esas posiciones también tienen asociaciones diferentes según la etapa.
 
 ::::::::::::::::
 
@@ -744,7 +790,10 @@ Results · Same households, two outcomes
 
 :::::::::::::::: {.notes}
 
-Los dos paneles usan especificaciones equivalentes. En entrada destaca Advice/Decision; en adopción destaca Visiting. Los intervalos muestran la incertidumbre de esas asociaciones. Para evaluar si el patrón realmente cambia, debemos comparar los coeficientes directamente, en lugar de apoyarnos sólo en cuáles son significativos.
+
+Los paneles comparan los dos resultados con especificaciones equivalentes. Advice/Decision destaca en designación; Visiting, en adopción.
+
+Los intervalos muestran la incertidumbre de cada asociación. Para establecer si el contraste cambia, necesitamos comparar los coeficientes directamente. Eso es lo que hace la siguiente diapositiva.
 
 ::::::::::::::::
 
@@ -770,8 +819,9 @@ Results · Beyond a difference in significance
 
 :::::::::::::: {.col .green}
 
-<div class="big">Θ = 0.451</div>
-Change in the domain association contrast<br>
+<h3>Our primary empirical estimand · Θ</h3>
+<div class="big">0.451</div>
+Estimated change in the Visiting − Advice/Decision association contrast across stages<br>
 SE $0.103$ · $p<.001$
 
 ::::::::::::::
@@ -786,7 +836,7 @@ Moving from the 25th to the 75th percentile of Visiting position corresponds to 
 
 ::::::::::::::: {.src}
 
-Adoption base rate: 17.3%. Rounded domain gaps may differ slightly from the unrounded joint contrast. · Appendix A3: definition of the contrast.
+Associational contrast; does not identify causal effects or individual rank reversals. Adoption base rate: 17.3%. Rounded domain gaps may differ slightly from the unrounded joint contrast. · Appendix A3: definition of the contrast.
 
 :::::::::::::::
 
@@ -794,11 +844,12 @@ Adoption base rate: 17.3%. Rounded domain gaps may differ slightly from the unro
 
 :::::::::::::::: {.notes}
 
-Eso es lo que hace Theta. Primero calculamos la diferencia entre Visiting y Advice/Decision en cada resultado. Esa diferencia es negativa en entrada y positiva en adopción. Después restamos ambas brechas: el contraste cambia aproximadamente 0,45.
 
-La magnitud sustantiva de Visiting se entiende mejor entre sus percentiles veinticinco y setenta y cinco: esa diferencia de posición corresponde a 4,3 puntos porcentuales más de adopción, frente a una tasa general de 17,3 por ciento.
+Theta es nuestro estimando empírico principal. Mide cuánto cambia, entre designación y adopción, la diferencia de asociaciones entre Visiting y Advice/Decision.
 
-El apéndice A3 muestra cómo se construye Theta a partir de las dos ecuaciones.
+En designación, Visiting menos Advice/Decision es aproximadamente menos 0,246. En adopción es más 0,206. Restar ambas brechas da una estimación de Theta de 0,451, con error estándar de 0,103. A3 detalla cómo se estima ese contraste conjunto.
+
+La magnitud de Visiting también puede expresarse en puntos porcentuales: pasar del percentil veinticinco al setenta y cinco corresponde a 4,3 puntos más de adopción, frente a una tasa general de 17,3 por ciento. Son asociaciones ajustadas. El contraste no identifica efectos causales ni observa directamente hogares que invierten su ventaja individual.
 
 ::::::::::::::::
 
@@ -830,13 +881,14 @@ Seven of eight reversal tests have p < .05; 15 of 16 adoption contrast intervals
 
 :::::::::::::::: {.notes}
 
-El patrón persiste al retirar el conjunto de entrada, omitir aldeas una a una y cambiar la medición o la inferencia. También añadimos las otras relaciones disponibles en especificaciones separadas o bloques: Visiting mantiene una asociación positiva.
 
-A5 organiza las explicaciones alternativas y sus comprobaciones. A11 muestra los coeficientes de las capas adicionales; allí también se observa una asociación positiva del flujo entrante de arroz o queroseno. Estos análisis evalúan la estabilidad del resultado, sin resolver la exposición no observada o la homofilia.
+La asociación positiva de Visiting se mantiene al excluir los hogares designados, retirar una aldea a la vez y utilizar otras mediciones e inferencias. También persiste al incorporar relaciones adicionales.
+
+A5 organiza las explicaciones alternativas y las comprobaciones. A11 muestra las capas añadidas, incluido el flujo entrante de arroz o queroseno. Estos análisis respaldan la estabilidad de la asociación; la exposición no observada y la homofilia siguen abiertas como explicaciones.
 
 ::::::::::::::::
 
-## Visiting exceeds the union association {#s19 }
+## Visiting exceeds the pooled association {#s19 }
 
 :::::::::::::::: {.slide-body}
 
@@ -850,7 +902,7 @@ Results · Same sample and controls; separate one-measure models
 
 :::::::::::::: {.col}
 
-<h3>Union centrality</h3>
+<h3>Pooled centrality</h3>
 <div class="big">−0.025</div>
 Association with adoption<br>SE $0.070$ · $p=.72$
 
@@ -868,13 +920,13 @@ Association with adoption<br>$p=.030$
 
 ::::::::::::::: {.takeaway}
 
-Visiting exceeds the union coefficient by **0.181** (SE $0.058$, $p=.003$).
+Visiting exceeds the pooled coefficient by **0.181** (SE $0.058$, $p=.003$).
 
 :::::::::::::::
 
 ::::::::::::::: {.src}
 
-Two single-measure models estimated jointly. Visiting .156 here; .173 in the joint three-domain model.
+Pooled centrality: diffusion centrality calculated after combining ties into one network.<br>Two single-measure models estimated jointly. Visiting .156 here; .173 in the joint three-domain model.
 
 :::::::::::::::
 
@@ -882,9 +934,12 @@ Two single-measure models estimated jointly. Visiting .156 here; .173 in the joi
 
 :::::::::::::::: {.notes}
 
-Esta comparación utiliza dos modelos de una sola medida, con iguales hogares y controles: Visiting frente a centralidad de la unión. Por eso el coeficiente de Visiting es 0,156 aquí y 0,173 cuando entra junto con los otros dos dominios.
 
-La diferencia entre estos coeficientes es 0,181. Esto documenta que la centralidad agregada no recoge la misma asociación de Visiting en este caso. No demuestra que agregar relaciones siempre empeore la medición ni evalúa capacidad predictiva fuera de muestra.
+Aquí contrastamos dos modelos con una sola medida: centralidad en Visiting y centralidad agregada, o pooled centrality. Para obtener esta última, reunimos los vínculos de las capas en una sola red y calculamos sobre ella la centralidad de difusión. Usamos los mismos hogares y controles en ambos modelos.
+
+Visiting tiene un coeficiente de 0,156; su diferencia frente a la centralidad agregada es 0,181. El 0,173 de la diapositiva anterior procede del modelo que incluye los tres dominios simultáneamente.
+
+En este caso, la medida agregada no recoge la misma asociación que Visiting. La comparación ayuda a entender qué puede perderse al reunir dominios; no establece una superioridad predictiva fuera de muestra.
 
 ::::::::::::::::
 
@@ -934,47 +989,10 @@ Near = within five positions in census enumeration order; 32.9% of Visiting ties
 
 :::::::::::::::: {.notes}
 
-Hay una reserva importante: la asociación de Visiting aparece sobre todo en vínculos entre hogares próximos según la enumeración censal. Eso es compatible con aprendizaje entre vecinos, pero también con diferencias de exposición al programa. La medida de proximidad no permite separar ambas explicaciones. Esta limitación delimita lo que podemos afirmar sobre el mecanismo.
 
-A6 amplía esta lectura con los resultados por composición y una prueba secundaria imprecisa. Ayuda a delimitar la explicación; no resuelve la alternativa espacial.
+La asociación de Visiting se concentra en vínculos entre hogares próximos según la enumeración censal. Esa localización admite más de una interpretación: podría reflejar aprendizaje o apoyo entre vecinos, pero también diferencias de exposición al programa.
 
-::::::::::::::::
-
-## Benchmark · Information and adoption {#s21 .prose-slide}
-
-:::::::::::::::: {.slide-body}
-
-**Information RCT:** 68 villages, randomized sets of 3 or 5 seeds.<br>**BSS adoption:** 10,618 households in 49 other villages.
-
-| Relational domain | Information · RCT | Own adoption · BSS |
-|:--|--:|--:|
-| Advice | .362 (.242) | .039 (.024) |
-| Decision Support | −.214 (.123) | −.059 (.019) |
-| Visiting | −.322 (.196) | .069 (.037) |
-| Material exchange | .401 (.264) | .009 (.024) |
-| **Visiting − Advice** | **−.684 (.325)** | **+.029 (.043)** |
-
-::::::::::::::: {.takeaway}
-
-Information favors Advice over Visiting. The adoption contrast is small and imprecise.
-
-:::::::::::::::
-
-::::::::::::::: {.src}
-
-Joint four-layer models; predictors and outcomes in SD units; SEs in parentheses. RCT contrast: randomization p = .030. Different studies and units; no observed individual sequence across both stages.
-
-:::::::::::::::
-
-::::::::::::::::
-
-:::::::::::::::: {.notes}
-
-Este benchmark compara información y adopción utilizando cuatro capas separadas y coeficientes estandarizados. La información proviene del RCT de 68 aldeas: las identidades de tres o cinco iniciadores se asignan al azar y el alcance se registra mediante llamadas. La adopción proviene de los 10.618 hogares de BSS en 49 aldeas. El RCT no observa aquí adopción de microcrédito.
-
-En información, la diferencia entre Visiting y Advice es −0,684 desviaciones estándar; la prueba por aleatorización da p igual a 0,030. En adopción, esa diferencia es positiva pero pequeña: 0,029, con error estándar de 0,043. No permite afirmar que Visiting supera a Advice con precisión en esta especificación armonizada. Esto no equivale al contraste principal, que utiliza el dominio combinado Advice/Decision.
-
-Su valor como benchmark es mostrar qué perfil relacional acompaña al alcance informativo en un diseño con iniciadores aleatorios y compararlo con el perfil de adopción. Son estudios y unidades diferentes: conjuntos de iniciadores por aldea frente a hogares. La estandarización facilita presentar los perfiles, pero no convierte la comparación en una secuencia individual observada ni en una estimación de un efecto común. El resultado es evidencia complementaria; no una segunda demostración concluyente de inversión.
+La medida disponible no permite separar esas vías. A6 presenta resultados por composición y una prueba secundaria imprecisa. La evidencia localiza el patrón, aunque todavía deja abierta su explicación.
 
 ::::::::::::::::
 
@@ -986,31 +1004,80 @@ Su valor como benchmark es mostrar qué perfil relacional acompaña al alcance i
 
 :::::::::::::::: {.notes}
 
-Hasta aquí tenemos un patrón empírico. El modelo computacional permite preguntar cómo podría surgir un reordenamiento entre tareas en un proceso explícito.
+
+Hasta aquí observamos un cambio de asociaciones. Ahora construiremos un proceso sencillo para entender cómo podría cambiar la ventaja de los mismos hogares entre tareas.
 
 ::::::::::::::::
 
-## What is the model designed to explain? {#model-purpose .prose-slide .model-slide}
+## Does an information advantage carry over to adoption? {#model-purpose .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+We follow **the same households** through two tasks: hearing about a program and adopting it.
 
-Computational model · Purpose
+Information spreads through domain **A**.
+
+For adoption, compare two scenarios: **A remains relevant**, or **relevance shifts toward B**.
+
+::::::::::::::: {.takeaway .contribution-box}
+
+Does changing the relevant domain change who has the better chance of adopting?
 
 :::::::::::::::
 
-**Question:** can changing the relevant domain reorder the same actors in a sequential information–adoption process?
+<div class="src">A computational illustration. The information sequence is simulated, not observed in BSS.</div>
 
-**Comparison:** change adoption weights; keep the networks, initiators and informed population fixed.
+::::::::::::::::
 
-**Mechanism:** task relevance changes contacts; information access and reinforcement generate individual outcomes.
+:::::::::::::::: {.notes}
 
-**Aim:** examine its consequences and limits under explicit assumptions.
 
-::::::::::::::: {.takeaway}
+Imaginemos dos futuros de la misma aldea. En ambos, la información circula por A. En uno, A también ofrece los apoyos para adoptar; en el otro, esos apoyos llegan por B.
 
-Follow individual advantage through the sequence, and separate task change from the baseline stage difference.
+Comparar ambos futuros nos permite preguntar si cambiar las relaciones relevantes cambia quién tiene más posibilidades de adoptar. Conservamos las redes y el punto de partida del proceso.
+
+La formalización anterior daba valor a las posiciones. Aquí damos relevancia a los vínculos y dejamos que los contactos produzcan información y adopción. Esa regla de comportamiento añade algo al argumento: las probabilidades surgen de la cascada. El ejercicio ilustra una posibilidad; no reconstruye la historia observada en BSS.
+
+::::::::::::::::
+
+## One village, two networks, the same households {#synthetic-networks .prose-slide .model-slide}
+
+:::::::::::::::: {.slide-body}
+
+**40 households** belong to two networks: A and B.
+
+Imagine **A as consultation** and **B as visiting**. These labels illustrate the domains; they are not measured mechanisms.
+
+The **three households with the most ties in A** start informed and active. All other households must receive information before they can adopt.
+
+We generate **40 independent village examples** to check whether results depend on a particular network.
+
+<div class="src">Synthetic networks: mean degree 6; four groups; heterogeneous activity; within-group sampling weight ×4.</div>
+
+::::::::::::::::
+
+:::::::::::::::: {.notes}
+
+
+Construimos una aldea de cuarenta hogares conectados en dos redes. Para visualizar los dominios, podemos pensar en consulta para A y visitas para B.
+
+Los tres hogares con más vínculos en A empiezan informados y activos. Los demás deben recibir información y reunir apoyo para adoptar. Al comparar oportunidades individuales excluimos a los tres iniciadores, porque su activación está impuesta.
+
+Repetimos el diseño en cuarenta pares de redes independientes. Cada capa tiene grado medio seis, cuatro grupos y actividad heterogénea; los pares del mismo grupo tienen cuatro veces el peso de muestreo de vínculos. Esa construcción da variedad a las aldeas simuladas. Dentro de cada comparación entre futuros, sus redes permanecen fijas.
+
+::::::::::::::::
+
+## Hearing is not yet adopting {#model-information .model-slide .village-example}
+
+:::::::::::::::: {.slide-body}
+
+![Hypothetical six-household example: information reaches households 4 and 5; with a two-source threshold, only household 4 adopts.](figures/village_information_adoption.png){.village-process-figure}
+
+**Household 4:** hears the news; two active neighbors support adoption.<br>**Household 5:** also hears; one supporting neighbor is insufficient.
+
+::::::::::::::: {.src}
+
+Hypothetical Karnataka village · Violet: informed; green: active adopter; gray: uninformed.<br>Arrows show successful contacts, not all ties. Six households shown; simulations use 40. Initiators are forced active.
 
 :::::::::::::::
 
@@ -1018,225 +1085,163 @@ Follow individual advantage through the sequence, and separate task change from 
 
 :::::::::::::::: {.notes}
 
-Buscamos entender qué le ocurre a la ventaja individual cuando el proceso cambia de tarea. La formalización muestra que invertir el orden es posible; la simulación pregunta si esa posibilidad se mantiene cuando hay caminos de transmisión, acceso a información y necesidad de apoyo para adoptar.
 
-Para estudiarlo, cambiamos la relevancia de los dominios en adopción y conservamos las redes, los iniciadores y la población informada. Comparamos con un escenario donde esa relevancia permanece igual. Así podemos distinguir lo que añade el cambio de tarea de las diferencias que ya existen entre informarse y adoptar. El modelo especifica un mecanismo de comportamiento: los pesos cambian los contactos, la información determina elegibilidad y el apoyo de vecinos permite adoptar. Estudiamos sus consecuencias y sus límites. Identificar si ese mecanismo explica causalmente lo observado en las aldeas exige evidencia adicional sobre recursos, demandas y acciones; la simulación no proporciona esa identificación empírica.
+Sigamos las seis casas del ejemplo. Los hogares uno, dos y tres inician el proceso. La noticia llega al cuatro y al cinco; el seis queda sin informar.
+
+Para adoptar pedimos dos contactos de vecinos distintos que ya están activos. El cuatro recibe contactos del uno y del dos, y adopta. El cinco recibe uno y espera. El seis no puede adoptar porque no se informó.
+
+Cada nuevo adoptante puede contribuir a que otros adopten. Dejamos avanzar el proceso hasta que nadie más cambia. Primero termina la difusión de información y después comienza adopción. Las flechas muestran contactos exitosos en este ejemplo; las redes contienen los vínculos sobre los que esos contactos son posibles.
 
 ::::::::::::::::
 
-## Build two layers before changing the task {#synthetic-networks .prose-slide .model-slide}
+## One information process. Two adoption scenarios. {#model-construction .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+**1 · Inform the village through A.** Let information spread until it stops.
 
-Computational model · Network construction
+**2 · Save who is informed.** Use that same population in both scenarios.
 
-:::::::::::::::
+| | Scenario 1: keep A | Scenario 2: switch to B |
+|:--|:--|:--|
+| **Support for adoption travels through…** | A | B |
+| **An informed household adopts after…** | Two distinct active neighbors contact it | Two distinct active neighbors contact it |
 
-Generate **40 independent pairs**, each with **40 actors**, mean degree **6**, four groups and heterogeneous activity. Within-group pairs have four times the sampling weight.
+**3 · Let adoption spread in each scenario.** New adopters can support others.
 
-Initially align the degree rankings in A and B. Relabel **0%, 50% or 100%** of B’s actors while preserving B’s topology.
-
-Relabeling changes who occupies its positions and which cross-layer neighborhoods overlap. Aligned degrees do not make the layers identical.
+<div class="src">Complete-shift example: same networks, three initiators, informed households, threshold and adoption contact intensity. Only domain relevance changes.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-Construimos cuarenta pares de redes con grupos y actividad heterogénea. Inicialmente alineamos las posiciones por grado. Después reasignamos etiquetas en B, conservando su estructura. De ese modo cambia qué actor ocupa cada posición y cómo se corresponden sus vecindarios entre capas. Las redes se generan antes de variar las demandas de las tareas.
+
+Ahora guardemos quién quedó informado y abramos los dos futuros. En el primero, los apoyos para adoptar viajan por A. En el segundo, por B.
+
+Ambos parten de los mismos hogares informados y los mismos tres iniciadores activos. Ambos exigen dos vecinos distintos de apoyo. En cada futuro, quienes adoptan pueden contribuir a activar otros hogares hasta que la cascada se detiene.
+
+Entre los futuros cambia el dominio que permite los contactos de apoyo. Las posiciones de los hogares y la intensidad de contacto para adopción se mantienen. Compartimos también los sorteos aleatorios para reducir ruido. Así aislamos, dentro del modelo, lo que añade cambiar la relevancia de las relaciones.
 
 ::::::::::::::::
 
-## Fixed ties; changing task relevance {#model-construction .prose-slide .model-slide}
+## Repeat both scenarios to estimate each household’s chances {#model-probability-readout .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+**One run:** a household adopts or does not adopt.
 
-Model · Individual portability
+**Many runs:** estimate how often that same household adopts in each scenario.
 
-:::::::::::::::
+| Invented example: 100 repetitions | Household 4 | Household 5 |
+|:--|--:|--:|
+| **Scenario 1 · Adoption through A** | **60 adopt / 100** | 30 adopt / 100 |
+| **Scenario 2 · Adoption through B** | 20 adopt / 100 | **40 adopt / 100** |
 
-Apply task weights to **ties**, rather than actor scores. The cascade then computes behavioral outcomes.
+The estimated chances are **60% vs 30%** in Scenario 1, and **20% vs 40%** in Scenario 2.
 
-$$P_r=\beta_r[\omega_{Ar}A+(1-\omega_{Ar})B].$$
-
-The weights come from section 01. $\beta_r$ sets contact intensity: **.4 for information; .8 for adoption**.
-
-An A-only tie gets probability $\beta_r\omega_{Ar}$; a B-only tie gets $\beta_r(1-\omega_{Ar})$. A tie in both gets $\beta_r$.
-
-::::::::::::::: {.takeaway}
-
-The matching rule changes contact opportunities. Cascade outcomes are computed from the resulting paths and response rules.
-
-:::::::::::::::
+<div class="src">Illustrative numbers, not simulation results. Actual design: 64 information realizations; for each, 32 adoption realizations in each scenario.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-La simulación lleva los pesos de tarea a los contactos. Esta es una decisión de extensión del modelo: combinar posiciones no equivale a calcular resultados en una mezcla de redes.
 
-Un vínculo exclusivo de A recibe beta por el peso de A; uno exclusivo de B recibe el peso complementario. Si existe en ambas capas, recibe beta. Beta fija la intensidad: 0,4 en información y 0,8 en adopción. La matriz describe quién puede contactar a quién. Las probabilidades propias de los actores se obtienen después, mediante las cascadas; no se calculan directamente a partir del puntaje R.
+Una ejecución termina con hogares que adoptaron y otros que no. Para conocer sus oportunidades repetimos ambos futuros y contamos con qué frecuencia adopta cada hogar.
+
+La tabla utiliza números inventados. Cuando el apoyo viaja por A, el hogar cuatro adopta sesenta veces de cien y el cinco treinta. Cuando viaja por B, el cuatro adopta veinte y el cinco cuarenta. El mismo hogar que tenía ventaja en el primer futuro queda por detrás en el segundo.
+
+El análisis real usa sesenta y cuatro realizaciones de información. Cada población informada se comparte entre los dos escenarios y se combina con treinta y dos realizaciones de adopción por escenario. Esas frecuencias estiman la probabilidad propia de adoptar de cada hogar.
 
 ::::::::::::::::
 
-## Information first; adoption second {#model-information .model-slide .process-model}
+## Count pairs that exchange their adoption order {#model-decomposition .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+In the example, **4 is ahead of 5 when adoption uses A**.
 
-Computational model · The process
+When adoption uses B, **5 is ahead of 4**.
 
-:::::::::::::::
+That is **one pair reversing its order**.
 
-<div class="cascade-sequence">
-<div><div class="step-label">01 · Information</div><h3>News travels</h3><p>Three fixed initiators start the cascade. Newly informed actors can pass the news onward.</p></div>
-<div><div class="step-label">02 · Eligibility</div><h3>Keep who heard</h3><p>Information finishes spreading. Hold that informed population fixed across adoption contrasts.</p></div>
-<div><div class="step-label">03 · Adoption</div><h3>Support accumulates</h3><p>Reuse the initiators. Informed actors adopt after support from <em>h</em> distinct active neighbors; new adopters become sources.</p></div>
-</div>
+Repeat the comparison for every pair of households:
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
-Continue adoption until no actor changes state. Exclude the three forced initiators from individual rankings.
+Reversal rate = pairs that exchange order / all household pairs.
 
 :::::::::::::::
+
+<div class="src">Compare estimated adoption probabilities, not single-run outcomes. The three forced initiators are excluded; tied pairs remain in the denominator but do not count as reversals.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-El proceso empieza con tres iniciadores. La información se transmite hasta que ya no alcanza a nadie más. Esa población informada queda fija cuando comparamos los escenarios de adopción.
 
-Después comienza la adopción: un actor informado necesita apoyo de cierto número de vecinos activos distintos. Cada nuevo adoptante puede apoyar a otros. Repetimos hasta que el proceso se detiene y excluimos a los iniciadores forzados de los rankings individuales.
+En la tabla anterior, cuatro tiene más probabilidad de adoptar que cinco cuando usamos A. Al usar B, cinco tiene más probabilidad que cuatro. Ese par intercambia su orden.
+
+Repetimos la comparación para todos los pares de hogares y contamos qué proporción invierte el orden. Los empates permanecen en el denominador, aunque no cuentan como inversiones. Excluyendo los tres iniciadores, tenemos treinta y siete hogares y seiscientos sesenta y seis pares por aldea.
+
+Calculamos la tasa en cada aldea y después promediamos las cuarenta. Esa medida sigue la ventaja relativa: el orden puede cambiar aunque el número total de adoptantes cambie poco.
 
 ::::::::::::::::
 
-## Repeat the process; estimate each actor’s chances {#model-probability-readout .prose-slide .model-slide}
+## Separate task relevance from network positions {#model-experiments .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+**Task relevance, $s$:** how differently the two tasks use A and B.
 
-Computational model · From cascades to individual rankings
+| $s$ | Information | Adoption after a complete shift |
+|:--|:--|:--|
+| **0** | 50% A + 50% B | Same mixture |
+| **0.5** | 75% A + 25% B | 25% A + 75% B |
+| **1** | A only | B only |
 
-:::::::::::::::
+**Network positions:** keep B’s structure, but reassign **0%, 50% or 100%** of its household labels.
 
-Repeat the sequence to estimate **each actor’s own chances** of information, adoption and adoption given information.
-
-| Illustrative actor, over 10 repetitions | Frequency |
-|:--|:--|
-| Receives information | 8 / 10 |
-| Adopts through the full sequence | 4 / 10 |
-| Adopts among occasions informed | 4 / 8 |
-
-::::::::::::::: {.takeaway}
-
-Since adoption requires information: $P(A_i)=P(I_i)\,P(A_i\mid I_i)$.
-
-:::::::::::::::
-
-<div class="src">Illustrative counts only. Actual design: 64 information populations × 32 adoption contact worlds.</div>
+<div class="src">Initial degree rankings are aligned. Relabeling changes occupants and cross-layer neighborhood overlap. We also test adoption halfway between unchanged relevance and a complete shift.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-Una realización muestra quién se informa y quién adopta. Al repetir el proceso, estimamos las probabilidades propias de cada actor. En el ejemplo, recibe información ocho veces de diez y adopta cuatro: la adopción total es 0,4 y, estando informado, 0,5. El producto de acceso por adopción condicional recupera la probabilidad total.
 
-Así distinguimos llegar a la información de actuar después del acceso. La probabilidad condicional sólo se define con información positiva. El diseño real usa sesenta y cuatro poblaciones informadas y treinta y dos realizaciones de adopción por población. Esas frecuencias producen los rankings que comparamos.
+Hasta ahora usamos el cambio más fácil de visualizar: información por A y adopción por B. El parámetro s permite hacerlo gradual.
+
+Con s igual a uno, las tareas pueden utilizar exclusivamente dominios distintos. Con s igual a medio, información utiliza tres cuartos de A y un cuarto de B; tras el cambio completo, adopción utiliza las proporciones inversas. Con s igual a cero, ambas usan mitad A y mitad B: cambiar la tarea deja la mezcla intacta.
+
+También probamos cuánto cambia adopción: puede conservar la mezcla inicial, pasar al punto intermedio o completar el desplazamiento. Esas tres opciones corresponden a tau igual a más uno, cero y menos uno.
+
+Por separado, variamos quién ocupa las posiciones de B. Partimos de rankings de grado alineados y reasignamos etiquetas de la mitad o de todos los hogares, preservando la estructura de B. Esto cambia las posiciones ocupadas y el solapamiento de vecindarios. Será el eje horizontal de los gráficos; los colores representan s. Una vez construido cada par de redes, lo fijamos para comparar los dos futuros.
 
 ::::::::::::::::
 
-## Three comparisons answer different questions {#model-decomposition .prose-slide .model-slide}
+## Adoption needs contacts from active neighbors {#model-response-rules .prose-slide .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+**Support requirement, $h$:** how many distinct active neighbors must make successful contact before an informed household adopts.
 
-Computational model · The process
+The main example uses **$h=2$**. We also test **1 and 3**.
 
-:::::::::::::::
+**Contact intensity, $\beta$:** chance of contact through a fully relevant tie. We set **.4 for information** and **.8 for adoption**.
 
-| Comparison | What it asks |
-|:--|:--|
-| **Information vs adoption** | Do the same actors exchange places between stages? |
-| **Changed vs unchanged adoption weights** | Do task weights change the adoption ordering, with the same eligibility and response-rule specification? |
-| **Difference in between-stage reversal rates** | Does changing weights add more reversals, net of the unchanged-weight baseline? |
+We also test requirements based on **30%, 40% or 50% of neighborhood size**.
 
-::::::::::::::: {.takeaway}
-
-The net difference can be negative. A tie is recorded separately from a strict reversal.
-
-:::::::::::::::
+<div class="src">A9: all nine rules. Proportional rules use weighted adoption degree; anchored rules use degree in A, fixed across adoption scenarios. These requirements are assumptions, not measured loan risk.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-La descomposición evita atribuir todo cambio a los pesos. Primero comparamos quién aventaja a quién entre información y adopción. Después comparamos adopción con y sin cambio de pesos, para la misma población elegible. Finalmente calculamos cuánto añade el cambio a las inversiones entre etapas. Esa diferencia puede ser positiva o negativa; los empates tienen su propio registro.
 
-::::::::::::::::
+H y beta describen aspectos diferentes del contacto. H fija cuántos vecinos distintos necesita un hogar para adoptar. Beta fija la probabilidad de contacto por un vínculo plenamente relevante.
 
-## The experiments vary three dimensions {#model-experiments .prose-slide .model-slide}
+En el ejemplo principal, h es dos; beta es 0,4 para información y 0,8 para adopción. Son supuestos del experimento. La probabilidad de adoptar de un hogar dependerá de cómo esos contactos se combinan a lo largo de la cascada.
 
-:::::::::::::::: {.slide-body}
-
-::::::::::::::: {.eyebrow}
-
-Model · Individual portability
-
-:::::::::::::::
-
-| Dimension | Levels |
-|:--|:--|
-| **Functional differentiation** $s$ | 0 · 0.5 · 1 |
-| **Adoption task demand** $\tau_2$ | Unchanged +1 · Partial 0 · Complete shift −1 |
-| **Layer correspondence** | Aligned degree ranks · Partial relabeling · Full relabeling |
-
-At $s=0$, a task shift leaves the mixture unchanged. At $s=1$, information uses A; adoption uses **A, an equal mixture, or B**. At $s=.5$, these shifts are moderated.
-
-::::::::::::::: {.takeaway}
-
-Paired task contrasts share layers, initiators, informed actors and contact uniforms. Design and exact controls: A8.
-
-:::::::::::::::
-
-::::::::::::::::
-
-:::::::::::::::: {.notes}
-
-Los experimentos combinan tres dimensiones: cuánto se distinguen funcionalmente los dominios, cuánto cambia la demanda y cómo se corresponden las posiciones entre capas. En el caso más marcado, información utiliza A y adopción puede mantenerse en A, usar una mezcla o desplazarse a B. Dentro de cada contraste compartimos redes, iniciadores, información y realizaciones aleatorias.
-
-::::::::::::::::
-
-## Response rules answer different questions {#model-response-rules .prose-slide .model-slide}
-
-:::::::::::::::: {.slide-body}
-
-::::::::::::::: {.eyebrow}
-
-Computational model · Response experiments
-
-:::::::::::::::
-
-**Absolute:** require $h=1,2,3$ distinct supporting neighbors. The illustrative benchmark is $h=2$.
-
-**Proportional:** require $\max(1,\lceil q\,k_{i,2}\rceil)$, where $k_{i,2}$ is weighted degree in the adoption layer. $q=.3,.4,.5$.
-
-**Anchored:** use the same fractions of actor $i$’s degree in A; requirements remain fixed across adoption task contrasts.
-
-Proportional rules change both contacts and requirements. Anchored and absolute contrasts hold requirements fixed.
-
-::::::::::::::::
-
-:::::::::::::::: {.notes}
-
-Comparamos tres reglas porque representan exigencias distintas. La absoluta pide uno, dos o tres vecinos de apoyo. La proporcional pide una fracción del grado ponderado para adopción. La anclada mantiene la exigencia ligada al grado de A, aunque los contactos puedan desplazarse hacia B: conserva deliberadamente el requisito para aislar el cambio de contactos.
-
-Dos apoyos es el caso más sencillo de estas reglas absolutas que requiere refuerzo de más de un vecino. Lo usamos como ilustración de ese proceso, no como una estimación del riesgo del préstamo ni como una regla universalmente realista. A9 conserva los nueve regímenes, incluidos los contrastes negativos.
+Probamos también uno y tres apoyos, y requisitos de 30, 40 o 50 por ciento del vecindario. Las reglas proporcionales utilizan el grado ponderado para adopción; las ancladas mantienen el requisito ligado al grado en A. A9 reúne las nueve reglas. La comparación de dos apoyos mantiene fija la exigencia y cambia por dónde puede llegar el apoyo.
 
 ::::::::::::::::
 
@@ -1248,56 +1253,14 @@ Dos apoyos es el caso más sencillo de estas reglas absolutas que requiere refue
 
 :::::::::::::::: {.notes}
 
-Los resultados muestran cuándo este proceso produce reordenamiento y cuándo sus condiciones impiden observarlo.
+
+Veamos primero si cambiar el dominio de apoyo cambia el orden de adopción. Después preguntaremos cuánto añade ese cambio a las inversiones entre información y adopción.
 
 ::::::::::::::::
 
-## Task shift adds reordering with two supports {#s24 .model-result .model-slide}
+## Do the same households stay ahead in adoption? {#s25 .model-result .model-slide}
 
 :::::::::::::::: {.slide-body}
-
-::::::::::::::: {.eyebrow}
-
-Simulation results · Individual level
-
-:::::::::::::::
-
-<div class="split model-results"><div class="col model-chart">
-
-![](figures/model_additional_reordering.png)
-
-</div><div class="col model-reading">
-
-<div class="big">+24.6 pp</div>
-Net increase in information–adoption reversals.
-
-**39 / 40 networks** show an increase.
-
-Network-pair bootstrap interval: **21.9–26.8 pp**.
-
-</div></div>
-
-<div class="src">40 network pairs · h = 2 · Complete shift · Bands: network-pair bootstrap.<br>Ranking stability with more Monte Carlo draws remains to be checked; full rules: A9.</div>
-
-::::::::::::::::
-
-:::::::::::::::: {.notes}
-
-En el escenario de dos apoyos, las inversiones entre información y adopción pasan de aproximadamente 2,1 por ciento sin cambio a 26,7 por ciento con cambio. Restar ambas tasas da los 24,6 puntos porcentuales de aumento neto. No es el porcentaje de pares que se invierten por primera vez.
-
-El aumento aparece en treinta y nueve de cuarenta pares de redes. La curva muestra el contraste y la banda recoge variación entre redes. Este resultado corresponde al escenario indicado; los otros regímenes se examinan más adelante.
-
-::::::::::::::::
-
-## Adoption rankings change for the same actors {#s25 .model-result .model-slide}
-
-:::::::::::::::: {.slide-body}
-
-::::::::::::::: {.eyebrow}
-
-Simulation results · Individual level
-
-:::::::::::::::
 
 <div class="split model-results"><div class="col model-chart">
 
@@ -1305,32 +1268,76 @@ Simulation results · Individual level
 
 </div><div class="col model-reading">
 
-<div class="big">29.0%</div>
-Pairs reverse between unchanged and changed adoption weights.
+**Compare Scenario 1 with Scenario 2.**
 
-Positions and initiators remain fixed.
+Who is more likely to adopt when we keep the domain, and when we change it?
+
+<div class="big">29.0%</div>
+Of pairs exchange their adoption order at the green rightmost point.
+
+**Same starting population. Different domain for support.**
 
 </div></div>
 
-<div class="src">40 synthetic network pairs · h = 2 · Complete task shift · Bands: bootstrap over network pairs.</div>
+<div class="src">40 simulated villages · Two supports required (h = 2) · Complete task shift.<br>Horizontal axis: reassign 0%, 50%, 100% of B’s household labels. Bands: bootstrap over network pairs.<br>Green: information uses A; adoption switches from A to B. Blue: weaker differentiation. Gray: no change in the mixture.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-Ahora mantenemos la comparación dentro de adopción. Al cambiar los pesos, veintinueve por ciento de los pares de actores invierte su orden. La población informada, los iniciadores y el umbral permanecen iguales. Esta comparación permite ver el reordenamiento sin confundirlo con las diferencias entre las reglas de información y adopción.
+
+Miremos el punto verde de la derecha. Allí, información usa A y comparamos adopción por A con adopción por B. El 29 por ciento de los pares intercambia su orden: quien tiene más probabilidad de adoptar en un futuro tiene menos que el otro hogar en el segundo.
+
+Es la comparación de la tabla anterior, aplicada a todos los pares. Los dos futuros comparten redes, hogares informados, iniciadores y el requisito de dos apoyos. El resultado muestra un cambio de ventaja relativa bajo esas reglas.
+
+De izquierda a derecha reasignamos más posiciones de B antes de construir la comparación. La curva verde separa completamente el uso de A y B; la azul utiliza mezclas menos distintas. La gris mantiene la misma mezcla y queda en cero. Las bandas recogen variación entre los cuarenta pares de redes.
+
+El 29 por ciento cuenta pares que invierten el orden. La siguiente figura cambia la comparación: sigue el orden desde información hasta adopción.
 
 ::::::::::::::::
 
-## Reordering persists after information access {#model-conditional .model-result .model-slide}
+## Does the advantage in hearing carry over to adoption? {#s24 .model-result .model-slide}
 
 :::::::::::::::: {.slide-body}
 
-::::::::::::::: {.eyebrow}
+<div class="split model-results"><div class="col model-chart">
 
-Simulation results · Individual level
+![](figures/model_additional_reordering.png)
 
-:::::::::::::::
+</div><div class="col model-reading">
+
+**Compare hearing with adoption.**
+
+Pairs reversing between stages:
+
+Keep the domain: **2.1%**.<br>
+Change the domain: **26.7%**.
+
+<div class="big">+24.6 pp</div>
+Additional reversals: **26.7 − 2.1**.
+
+</div></div>
+
+<div class="src">40 simulated villages · Two supports required (h = 2) · Complete task shift.<br>Horizontal axis: reassign 0%, 50%, 100% of B’s household labels. Bands: bootstrap over network pairs.<br>Highlighted values: s = 1, full relabeling. Increase in 39/40 villages; bootstrap interval 21.9–26.8 pp. Monte Carlo ranking stability remains to be checked.</div>
+
+::::::::::::::::
+
+:::::::::::::::: {.notes}
+
+
+Ahora ordenamos a los hogares por su probabilidad de informarse y por su probabilidad de adoptar. Preguntamos cuántos pares intercambian lugares entre esas dos etapas.
+
+Incluso manteniendo A aparecen inversiones: recibir la noticia y reunir dos apoyos son exigencias diferentes. En el caso destacado, esa tasa de referencia es de aproximadamente 2,1 por ciento.
+
+Si adopción pasa a B, la tasa llega a 26,7 por ciento. La diferencia es de 24,6 puntos porcentuales. Ese aumento aparece en treinta y nueve de las cuarenta aldeas y tiene un intervalo por remuestreo de redes de 21,9 a 26,8 puntos.
+
+El eje vertical muestra esa diferencia de tasas. No identifica pares que se invierten por primera vez ni representa más adopciones. Las bandas describen variación entre redes; queda pendiente comprobar la estabilidad de los rankings con más repeticiones.
+
+::::::::::::::::
+
+## What happens when a household has heard the news? {#model-conditional .model-result .model-slide}
+
+:::::::::::::::: {.slide-body}
 
 <div class="split model-results"><div class="col model-chart">
 
@@ -1338,20 +1345,33 @@ Simulation results · Individual level
 
 </div><div class="col model-reading">
 
-<div class="big green-text">+37.8 pp</div>
-Net increase in reversals using adoption **given information**.
+**Separate two chances:**
 
-Access remains necessary; it need not preserve relative advantage.
+Adopting through the **whole sequence**.
+
+Adopting **given that information arrived**.
+
+<div class="big green-text">+37.8 pp</div>
+Additional hearing–adoption reversals using the second chance.
+
+**Green: conditional. Violet: whole sequence.**
 
 </div></div>
 
-<div class="src">40 synthetic network pairs · h = 2 · Complete task shift · Bands: bootstrap over network pairs.</div>
+<div class="src">40 simulated villages · h = 2 · s = 1 · Complete shift.<br>Each line subtracts its own no-shift reversal rate. Conditional probabilities require positive estimated information access.</div>
 
 ::::::::::::::::
 
 :::::::::::::::: {.notes}
 
-Podemos además mirar qué ocurre después del acceso. Usando la probabilidad de adoptar estando informado, el incremento neto de inversiones es de 37,8 puntos porcentuales. Recibir la información no asegura conservar el lugar relativo al adoptar. Parte del reordenamiento continúa dentro de esa segunda etapa.
+
+Queda por separar dos razones por las que un hogar puede adoptar poco: recibe información pocas veces, o pocas veces adopta cuando ya está informado.
+
+Pensemos en un hogar que se informa ocho veces de diez y adopta cuatro. Su probabilidad de adoptar es cuatro de diez. Entre las ocasiones informadas, adopta cuatro de ocho: esa es la probabilidad condicional.
+
+La línea violeta compara información con adopción total; la verde compara información con adopción condicional. Cada una resta su propia tasa de inversiones sin cambio. El punto verde de la derecha muestra 37,8 puntos adicionales.
+
+El reordenamiento también aparece en esa lectura posterior al acceso. La comparación condicional excluye a quienes nunca se informaron en las repeticiones y utiliza otra probabilidad. Por eso, el 37,8 debe leerse como un resultado complementario, no como un efecto mayor que el 24,6.
 
 ::::::::::::::::
 
@@ -1385,7 +1405,10 @@ A also remains associated with own adoption in this sequential process.
 
 :::::::::::::::: {.notes}
 
-Los dominios también muestran una transición en sus asociaciones. La información está más relacionada con A; después del cambio, la adopción se relaciona más con B. A sigue teniendo señal. El resultado conserva así la estructura de una secuencia: lo que favorece llegar a una etapa puede seguir contando, aunque ya no sea la principal fuente de ventaja.
+
+Las asociaciones con la posición ayudan a interpretar ese cambio. La probabilidad de informarse está más relacionada con A. Tras desplazar la relevancia, la adopción se relaciona más con B.
+
+A conserva una asociación con adopción total, porque el acceso inicial sigue formando parte de la secuencia. Cambiar lo que ayuda en la segunda tarea puede modificar la ventaja sin borrar la importancia de la primera.
 
 ::::::::::::::::
 
@@ -1419,9 +1442,10 @@ Fewer reversals can mean a collapsed ranking.
 
 :::::::::::::::: {.notes}
 
-Al aumentar las exigencias, la lectura cambia. Con tres apoyos, casi nadie adopta después del desplazamiento y alrededor de noventa y siete por ciento de los pares empata. Algunas reglas proporcionales producen algo similar. En esos casos hay pocas inversiones porque el ranking se aplana. Debemos mirar las inversiones junto con adopción y empates.
 
-En A9 están las nueve reglas completas, con adopción, empates y diferencias con signo. Esa tabla muestra que la ilustración de dos apoyos no es una conclusión uniforme para todos los regímenes.
+Al pedir tres apoyos, casi nadie adopta después del desplazamiento y alrededor del 97 por ciento de los pares empata. Algunas reglas proporcionales producen un resultado parecido.
+
+Un ranking con muchos ceros deja poco espacio para observar inversiones. Por eso leemos juntas la adopción, los empates y las inversiones. A9 presenta las nueve reglas, incluidos los contrastes negativos: más exigencia de refuerzo no implica siempre más reordenamiento.
 
 ::::::::::::::::
 
@@ -1433,7 +1457,8 @@ En A9 están las nueve reglas completas, con adopción, empates y diferencias co
 
 :::::::::::::::: {.notes}
 
-Con la evidencia y el modelo a la vista, podemos delimitar la contribución y sus alcances.
+
+Podemos ahora reunir las dos piezas y precisar qué aporta cada una.
 
 ::::::::::::::::
 
@@ -1454,7 +1479,7 @@ Interpretation
 <h3>Observed empirical pattern</h3>
 Entry associates with **Advice/Decision**; own adoption with **Visiting**.
 
-Union centrality has a weaker adoption association.
+Union centrality has a weaker adoption association. Splitting Advice and Decision Support reveals heterogeneity (A7).
 
 ::::::::::::::
 
@@ -1469,9 +1494,9 @@ Consultation may help interpret organizational selection. Observation, coordinat
 
 :::::::::::::::
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
-BSS compares designation and adoption associations. The model illustrates own probabilities; intervention reselection is a separate question (A10).
+Observed: a change in associations. Simulated: individual reordering under explicit rules. The capacities producing the empirical pattern remain to be established.
 
 :::::::::::::::
 
@@ -1479,9 +1504,14 @@ BSS compares designation and adoption associations. The model illustrates own pr
 
 :::::::::::::::: {.notes}
 
-Después de los resultados podemos proponer interpretaciones. La consulta puede ayudar a entender la selección organizacional; observación, coordinación o apoyo podrían ser relevantes para adoptar. Son capacidades posibles, compartidas por más de una relación y no medidas directamente.
 
-BSS establece un cambio de asociaciones. El modelo especifica un mecanismo secuencial y examina sus consecuencias. Una prueba empírica tendría que observar recursos, información y acciones de los mismos actores. Las probabilidades propias tampoco determinan la eficacia de reseleccionar iniciadores: A10 aborda esa pregunta colectiva por separado.
+Los datos muestran que las asociaciones por dominio cambian entre designación y adopción. La simulación muestra cómo puede cambiar el orden de oportunidades cuando cambia el dominio que aporta apoyo, manteniendo redes y actores.
+
+Las capacidades concretas siguen por investigar. Consulta podría ayudar a explicar la selección; observación, coordinación o apoyo podrían contribuir a adoptar. Los generadores de nombres no miden directamente esas funciones.
+
+También importa la composición de Advice/Decision. Al separar sus componentes, Visiting no supera con claridad a Advice en adopción; A7 presenta esa heterogeneidad. El resultado principal corresponde al dominio combinado.
+
+Una prueba más directa tendría que observar recursos, recepción de información y acciones de los mismos hogares. Y si queremos evaluar a quién elegir para una intervención, debemos estudiar su contribución a la difusión colectiva: sus oportunidades propias no determinan por sí solas esa eficacia. A10 examina esa pregunta por separado.
 
 ::::::::::::::::
 
@@ -1523,7 +1553,10 @@ Roberto Cantillan<br>Pontificia Universidad Católica de Chile
 
 :::::::::::::::: {.notes}
 
-Vuelvo a la pregunta inicial. En estas aldeas, las relaciones asociadas con entrada y adopción son distintas. Esto invita a especificar qué significa ser central: en qué dominio, para qué tarea y en qué momento del proceso. Esa precisión es la que necesitamos para entender cuándo una ventaja puede acompañar al actor y cuándo puede quedar atrás.
+
+La pregunta inicial era si una posición favorable acompaña al actor cuando cambia de tarea. En estas aldeas, los dominios tienen asociaciones diferentes con designación y adopción. En la simulación, cambiar las relaciones relevantes puede cambiar quién queda por delante.
+
+Eso invita a precisar qué entendemos por ventaja en una red: qué relaciones la sostienen, para qué tarea cuentan y cuánto cambia su valor a lo largo del proceso. Esa continuidad es lo que propongo explicar, en lugar de darla por supuesta.
 
 ::::::::::::::::
 # Appendix {.center .middle background-color="#302a78"}
@@ -1538,7 +1571,7 @@ Vuelvo a la pregunta inicial. En estas aldeas, las relaciones asociadas con entr
 | Are the same actors prominent across domains? | **Positional correspondence** |
 | Do actors retain their advantage at the next task? | **Portability of advantage** |
 
-::::::::::::::: {.takeaway}
+::::::::::::::: {.takeaway .contribution-box}
 
 These are distinct questions. Changing what a task requires can reorder actors whose advantages lie in different domains.
 
@@ -1554,11 +1587,14 @@ Overlap and diffusion: Chandrasekhar et al. 2026 · Layer-switching: Min et al. 
 
 :::::::::::::::: {.notes}
 
-Compartir contactos entre capas no equivale a ocupar posiciones semejantes, ni asegura que una ventaja se conserve entre tareas. La tercera pregunta requiere considerar qué demanda cada tarea y cómo esas demandas valoran el perfil del actor. La inversión exige un cambio suficiente: una diferencia pequeña puede conservar el orden.
 
-Hay antecedentes explícitos sobre secuencias. Min y sus colegas estudian cómo la transmisión depende del canal por el que llegó la información y de aquel por el que se transmite después. Eso es dependencia de la trayectoria dentro de una difusión; aquí seguimos la ventaja de los actores entre logros sucesivos. Hansen también propone estudiar los rendimientos de las redes a través del tiempo. El aporte debe situarse en esta conversación, sin reclamar prioridad sobre toda forma de secuencia.
+Compartir contactos, ocupar posiciones semejantes y conservar ventaja son tres propiedades distintas. La última requiere considerar qué demanda cada tarea y cuánto cambia el valor de los dominios.
 
-Hsiao y Christakis preguntan cuándo seleccionar actores muy conectados genera difusión amplia. Su resultado depende de cómo se organizan las conexiones del conjunto. Esa distinción ayuda a separar nuestra pregunta individual de las consecuencias colectivas: reordenar oportunidades individuales no garantiza una diferencia grande en el resultado agregado. La regla de refuerzo también importa. En Chandrasekhar, varias interacciones a través de capas con un mismo contacto pueden contribuir al umbral; no debemos equiparar ese supuesto con cualquier regla que exija fuentes distintas.
+Min y sus colegas estudian cómo el canal de llegada de información condiciona su transmisión posterior. Hansen también propone seguir los rendimientos de las redes a través del tiempo. Nuestra pregunta se sitúa en esa conversación y sigue la ventaja relativa de los actores entre logros sucesivos.
+
+Hsiao y Christakis estudian cuándo seleccionar actores muy conectados produce difusión amplia. Su resultado depende de las conexiones del conjunto. Esa pregunta colectiva complementa a la nuestra: un cambio de oportunidades individuales puede coexistir con poco cambio agregado.
+
+Las reglas de refuerzo también deben distinguirse. En Chandrasekhar, interacciones en distintas capas con un mismo contacto pueden contribuir al umbral. Nuestro requisito absoluto cuenta vecinos distintos.
 
 ::::::::::::::::
 
@@ -1566,7 +1602,7 @@ Hsiao y Christakis preguntan cuándo seleccionar actores muy conectados genera d
 
 :::::::::::::::: {.slide-body}
 
-Consider a five-household chain: **1 — 2 — 3 — 4 — 5**.
+![The same five-household chain used in the main explanation.](figures/diffusion_centrality_chain.png){.dc-network-figure .dc-network-small}
 
 Households **2 and 3 each have two direct contacts**. Their contacts offer different numbers of two-step walks.
 
@@ -1586,9 +1622,12 @@ Illustrative arithmetic, not the parameter choice used in estimation. Walks can 
 
 :::::::::::::::: {.notes}
 
-Los hogares dos y tres tienen el mismo grado: cada uno se conecta con dos vecinos. Pero desde el dos hay tres recorridos de longitud dos: dos–uno–dos, dos–tres–dos y dos–tres–cuatro. Desde el tres hay cuatro: tres–dos–uno, tres–dos–tres, tres–cuatro–tres y tres–cuatro–cinco.
 
-Para facilitar el cálculo usamos q igual a un medio y sólo dos rondas. Ambos reciben uno por los contactos directos. Los recorridos de dos pasos reciben un cuarto cada uno: suman 0,75 para el hogar dos y uno para el tres. El total es 1,75 frente a dos. Los regresos cuentan, aunque no añadan una persona nueva. El ejemplo utiliza parámetros didácticos; la siguiente diapositiva muestra los que usamos realmente.
+Los hogares dos y tres tienen dos vecinos cada uno. Pero desde el dos salen tres recorridos de dos pasos, y desde el tres cuatro. La figura permite seguirlos, incluidos los que regresan al origen.
+
+Con q igual a un medio, los contactos directos aportan uno a ambos hogares. Cada recorrido de dos pasos aporta un cuarto: suman 0,75 para el dos y uno para el tres. Sus totales son 1,75 y dos.
+
+La diferencia aparece porque sus vecinos ofrecen oportunidades distintas de circulación. Este ejemplo usa dos rondas y parámetros didácticos; la siguiente diapositiva presenta el cálculo real.
 
 ::::::::::::::::
 
@@ -1614,11 +1653,12 @@ Measure: Banerjee et al. (2013), Eq. 5 · Layer parameters: Chandrasekhar et al.
 
 :::::::::::::::: {.notes}
 
-Ahora la ecuación resume los pasos del ejemplo. A describe los vínculos; elevarla a t cuenta recorridos de t pasos. El vector de unos suma sus destinos. Como nuestras capas son simétricas, esta suma por fila describe recorridos desde el hogar. q elevado a t pondera cada recorrido, y sumamos hasta T.
 
-La medida viene de Banerjee y sus colaboradores. Para los parámetros por capa seguimos el procedimiento de Chandrasekhar y sus colaboradores: q es la inversa del mayor valor propio y T el diámetro. q sitúa el proceso en el umbral espectral entre decaimiento y crecimiento de las contribuciones de recorridos largos. T fija un horizonte basado en la red; los recorridos contados pueden repetirse y no se restringen a caminos más cortos. En capas desconectadas tomamos la mayor distancia finita dentro de sus componentes.
+La matriz A registra vínculos. Su potencia t cuenta recorridos de t pasos, y el vector de unos suma los destinos. Ponderamos esos recorridos por q elevado a t y sumamos hasta T. En nuestras capas simétricas, la suma por fila describe recorridos desde cada hogar.
 
-Por último, restamos el mínimo y dividimos por el rango dentro de cada aldea y dominio. Eso permite leer la posición entre cero y uno; no convierte las capacidades en unidades equivalentes. La definición original empieza en t igual a uno. Nuestro término cero añade uno a todos los hogares y desaparece al normalizar. La medida comparte un criterio de cálculo entre dominios; no estima por sí misma recursos ni probabilidades de adopción.
+La medida viene de Banerjee y sus colaboradores. Seguimos a Chandrasekhar y sus colaboradores para fijar q como la inversa del mayor valor propio y T como el diámetro de la capa. En redes desconectadas usamos la mayor distancia finita dentro de los componentes. Q fija el umbral espectral; T establece el horizonte, aunque los recorridos pueden repetir hogares.
+
+Después restamos el mínimo y dividimos por el rango de cada aldea y dominio. El término t igual a cero añade una constante y desaparece al normalizar; la definición original empieza en uno. Compartimos un criterio de posición entre capas, sin suponer que las capacidades tengan unidades equivalentes.
 
 ::::::::::::::::
 
@@ -1638,7 +1678,10 @@ $$\Theta=(\beta_V^U-\beta_{AD}^U)-(\beta_V^G-\beta_{AD}^G)$$
 
 :::::::::::::::: {.notes}
 
-Cada ecuación usa las tres centralidades, los mismos controles y efectos fijos de aldea. Theta compara dos brechas: Visiting menos Advice/Decision en adopción, menos esa diferencia en designación. Estimar conjuntamente conserva la covarianza necesaria. Aquí se invierte el contraste entre asociaciones; para establecer inversiones individuales haría falta una comparación de los rankings de los hogares.
+
+Las dos ecuaciones incluyen las mismas tres centralidades, controles y efectos fijos de aldea. Theta resta dos diferencias: Visiting menos Advice/Decision en adopción, menos Visiting menos Advice/Decision en designación.
+
+La estimación conjunta conserva la covarianza entre las ecuaciones. El parámetro describe el cambio del contraste de asociaciones. Para observar inversiones individuales necesitaríamos comparar las oportunidades o rankings de los hogares.
 
 ::::::::::::::::
 
@@ -1667,9 +1710,10 @@ Different task scores do not necessarily imply different rankings.
 
 :::::::::::::::: {.notes}
 
-El criterio puede leerse sin hacer toda la expansión. Calculamos la ventaja del actor i frente a j en cada tarea y multiplicamos esas dos brechas. Si el producto es negativo, tienen signos opuestos: el orden se invirtió.
 
-La segunda expresión explica de dónde viene cada brecha. m recoge la posición promedio y d el perfil entre dominios. El componente que cambia con la tarea debe superar la ventaja promedio para cambiar el signo. Un empate deja el producto en cero y se registra aparte.
+Tomamos la diferencia entre los puntajes de dos actores en cada tarea y multiplicamos ambas diferencias. Un producto negativo indica signos opuestos: quien estaba por delante quedó por detrás. Cero indica un empate en al menos una tarea.
+
+La expresión de abajo separa posición promedio y perfil entre dominios. El componente que cambia con la tarea debe superar la ventaja inicial para invertir el signo.
 
 ::::::::::::::::
 
@@ -1695,7 +1739,10 @@ $$\omega_{Ar}=\frac{1+s\tau_r}{2},\qquad \omega_{Br}=1-\omega_{Ar}.$$
 
 :::::::::::::::: {.notes}
 
-Los pesos se construyen para sumar uno y mantenerse no negativos. s indica cuánta diferenciación admite el ajuste entre dominios; tau orienta la tarea hacia A o B. Si s es cero, cada dominio recibe la mitad, cualquiera sea tau. Si s es uno, la orientación puede desplazar todo el peso. Esto permite distinguir diferenciación funcional de cambio de demanda.
+
+Los pesos suman uno y se mantienen no negativos. S fija cuánto pueden diferenciarse los dominios; tau orienta la tarea hacia A o B.
+
+Con s igual a cero, cada dominio pesa la mitad, independientemente de tau. Con s igual a uno, la orientación puede concentrar todo el peso en un dominio. Así separamos el grado de diferenciación del cambio de demanda.
 
 ::::::::::::::::
 
@@ -1725,7 +1772,10 @@ If any factor is zero, this actor’s score stays the same. A changed score stil
 
 :::::::::::::::: {.notes}
 
-Al restar las dos tareas, el cambio de puntaje queda expresado como el producto de tres diferencias: dominios, demandas y posiciones del actor. Si cualquiera desaparece, su puntaje no cambia. Para pasar de ese cambio individual a una inversión debemos comparar también la brecha y el cambio del otro actor. La identidad aclara precisamente por qué un puntaje distinto no basta.
+
+El cambio del puntaje depende de tres elementos: diferenciación funcional, cambio de demanda y diferencia de posición del actor entre dominios. Si uno desaparece, el puntaje no cambia.
+
+Para saber si se invierte un orden debemos comparar también el cambio del otro actor y la brecha inicial. Esta identidad explica el cambio del puntaje; el criterio de inversión requiere esa comparación adicional.
 
 ::::::::::::::::
 
@@ -1754,7 +1804,10 @@ A generic prominence account predicts the same positions have similar associatio
 
 :::::::::::::::: {.notes}
 
-La tabla organiza las explicaciones alternativas y los análisis dirigidos a cada una. Prominencia general, composición, cercanía y medición pueden producir patrones parecidos por vías diferentes. Los controles y restricciones permiten evaluar algunas de esas vías; exposición no observada y homofilia siguen siendo límites de la interpretación.
+
+La tabla reúne explicaciones alternativas y los análisis que las examinan: prominencia general, composición, proximidad y medición.
+
+Las restricciones y los controles permiten evaluar parte de esas vías. La exposición no observada y la homofilia siguen limitando la interpretación causal.
 
 ::::::::::::::::
 
@@ -1778,7 +1831,10 @@ These secondary comparisons locate the pattern; they do not independently establ
 
 :::::::::::::::: {.notes}
 
-La heterogeneidad por casta localiza la asociación. Las comparaciones de perfiles balanceados y la interacción entre aldeas, en cambio, son imprecisas. Por eso no las presentamos como confirmación adicional. La diferenciación de posiciones está observada; su papel moderador en esta prueba secundaria permanece abierto.
+
+La heterogeneidad por casta ayuda a localizar la asociación. Las comparaciones de perfiles balanceados y la interacción entre aldeas son imprecisas.
+
+Tenemos evidencia de diferenciación posicional. Su papel como moderador en esta prueba secundaria permanece abierto; esos resultados no añaden una confirmación clara.
 
 ::::::::::::::::
 
@@ -1811,7 +1867,10 @@ exploratory.**
 
 :::::::::::::::: {.notes}
 
-Al separar consejo de apoyo para decisiones aparecen diferencias dentro del dominio compuesto. Lo interesante es el perfil relativo: cómo está situado un hogar en uno frente al otro. Este análisis es exploratorio. Sugiere una distinción para investigar, sin ampliar retrospectivamente las hipótesis principales.
+
+Al separar Advice y Decision Support aparecen diferencias dentro del dominio combinado. Este análisis explora si importa cómo se sitúa un hogar en uno frente al otro.
+
+La distinción abre una pregunta para investigar y ayuda a delimitar el resultado principal. Su carácter exploratorio debe quedar explícito.
 
 ::::::::::::::::
 
@@ -1840,9 +1899,10 @@ Appendix · Computational specification
 
 :::::::::::::::: {.notes}
 
-A8 reúne los parámetros y las verificaciones. Los cambios de demanda dejan resultados idénticos cuando los pesos no cambian, s es cero o las capas son idénticas. La reconstrucción agregada también coincide con la suma de resultados individuales.
 
-Estas son verificaciones de implementación. Alinear grados no equivale a tener capas idénticas. Tampoco estos controles demuestran estabilidad de los rankings al aumentar las repeticiones: esa comprobación de precisión sigue pendiente.
+Estas comprobaciones verifican la implementación del modelo. Los resultados de adopción coinciden exactamente entre escenarios cuando no cambian los pesos, s es cero o las capas son idénticas. La suma de resultados individuales también reconstruye el resultado agregado.
+
+Alinear grados no hace idénticas las capas. Tampoco estos controles resuelven la precisión de los rankings: aún debemos comprobar su estabilidad con más repeticiones.
 
 ::::::::::::::::
 
@@ -1872,7 +1932,10 @@ Appendix · s = 1, complete shift, full relabeling
 
 :::::::::::::::: {.notes}
 
-La tabla muestra todos los regímenes, incluidos los contrastes negativos. Las reglas absolutas y ancladas suelen permitir reordenamiento adicional; algunas proporcionales casi eliminan la adopción. Las tres columnas deben leerse juntas: cuántos adoptan, cuántos pares empatan y cuánto cambia la tasa de inversiones. La mayor exigencia de refuerzo no produce un resultado uniforme.
+
+Conviene leer las tres columnas juntas: adopción, empates y cambio en inversiones. Las reglas absolutas y ancladas suelen permitir reordenamiento adicional; algunas proporcionales casi eliminan la adopción.
+
+La tabla conserva los contrastes negativos. Permite ver en qué condiciones funciona la ilustración y cuándo el proceso se detiene o deja a muchos hogares empatados.
 
 ::::::::::::::::
 
@@ -1903,7 +1966,10 @@ A positive task contrast can coexist with a negative reselection gain.
 
 :::::::::::::::: {.notes}
 
-La extensión colectiva compara reseleccionar actores con reutilizarlos bajo estrategias concretas. Conviene distinguir la ganancia absoluta de reselección de su cambio frente al referente sin desplazamiento: una puede ser negativa y el otro positivo. La selección usa una aproximación voraz, de modo que son escenarios ilustrativos y no óptimos globales demostrados.
+
+Aquí estudiamos la pregunta colectiva: qué cambia si reseleccionamos actores en lugar de reutilizarlos bajo las estrategias consideradas.
+
+Distinguimos la ganancia de reseleccionar y cuánto cambia esa ganancia frente al referente sin desplazamiento. Pueden tener signos distintos. La selección utiliza una aproximación voraz; estos escenarios no demuestran óptimos globales.
 
 ::::::::::::::::
 
@@ -1936,7 +2002,10 @@ Every Visiting coefficient has p < .05. Inflow and outflow enter together; the o
 
 :::::::::::::::: {.notes}
 
-Esta tabla permite revisar las capas adicionales una a una. Cada especificación añade una relación o un bloque al modelo con los tres dominios principales. Visiting conserva su asociación y el flujo entrante de arroz o queroseno también tiene señal. La evaluación corresponde a adopción; no extiende el contraste completo entre entrada y adopción a todas las relaciones.
+
+Cada especificación añade una relación o un bloque al modelo con los tres dominios principales. Visiting conserva su asociación positiva y el flujo entrante de arroz o queroseno también muestra una asociación.
+
+Esta comprobación corresponde a adopción. El contraste conjunto entre designación y adopción se mantiene delimitado a los dominios del análisis principal.
 
 ::::::::::::::::
 
@@ -1946,8 +2015,6 @@ Esta tabla permite revisar las capas adicionales una a una. Cada especificación
 
 -   **Banerjee, A., Chandrasekhar, A. G., Duflo, E., & Jackson, M. O. (2013).** “The Diffusion of Microfinance.” *Science* 341(6144). doi:10.1126/science.1236498.
 
--   **Banerjee, A., Chandrasekhar, A. G., Duflo, E., & Jackson, M. O. (2019).** “Using Gossips to Spread Information: Theory and Evidence from Two Randomized Controlled Trials.” *The Review of Economic Studies* 86(6):2453–2490. doi:10.1093/restud/rdz008.
-
 -   **Beaman, L., BenYishay, A., Magruder, J., & Mobarak, A. M. (2021).** “Can Network Theory-Based Targeting Increase Technology Adoption?” *American Economic Review* 111(6):1918–1943. doi:10.1257/aer.20200295.
 
 -   **Becker, S. O., Hsiao, Y., Pfaff, S., & Rubin, J. (2020).** “Multiplex Network Ties and the Spatial Diffusion of Radical Innovations: Martin Luther's Leadership in the Early Reformation.” *American Sociological Review* 85(5):857–894. doi:10.1177/0003122420948059.
@@ -1956,7 +2023,8 @@ Esta tabla permite revisar las capas adicionales una a una. Cada especificación
 
 :::::::::::::::: {.notes}
 
-Estas referencias documentan los estudios empíricos de difusión y los antecedentes multiplex. Quedan disponibles para las preguntas sobre datos y diseño.
+
+Aquí quedan las fuentes de los estudios empíricos de difusión y de los antecedentes multiplex, para las preguntas sobre datos y diseño.
 
 ::::::::::::::::
 
@@ -1976,7 +2044,8 @@ Estas referencias documentan los estudios empíricos de difusión y los antecede
 
 :::::::::::::::: {.notes}
 
-Aquí se reúnen los antecedentes sobre estructura, refuerzo y combinación de relaciones.
+
+Estas referencias reúnen los antecedentes sobre estructura de redes, refuerzo y combinación de relaciones.
 
 ::::::::::::::::
 
@@ -1996,7 +2065,8 @@ Aquí se reúnen los antecedentes sobre estructura, refuerzo y combinación de r
 
 :::::::::::::::: {.notes}
 
-Estas referencias sitúan la perspectiva multiplex y la idea de seguir cómo una apertura se conecta con acciones posteriores.
+
+Aquí están los trabajos sobre multiplexidad y la conexión entre una apertura y las acciones posteriores.
 
 ::::::::::::::::
 
@@ -2014,7 +2084,8 @@ Estas referencias sitúan la perspectiva multiplex y la idea de seguir cómo una
 
 :::::::::::::::: {.notes}
 
-Aquí están las premisas sobre influencia específica, capital social y movilización.
+
+Estas son las fuentes sobre influencia específica, capital social y movilización que sostienen las premisas del argumento.
 
 ::::::::::::::::
 
@@ -2032,7 +2103,8 @@ Aquí están las premisas sobre influencia específica, capital social y moviliz
 
 :::::::::::::::: {.notes}
 
-Estas referencias completan el recorrido sobre identidades relacionales, compromiso e información y aprendizaje.
+
+El último grupo reúne los trabajos sobre identidades relacionales, compromiso, información y aprendizaje.
 
 ::::::::::::::::
 

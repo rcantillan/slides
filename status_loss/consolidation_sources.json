@@ -1,0 +1,1349 @@
+{
+  "built_utc": "2026-11-24T04:09:43.262063+00:00",
+  "slides": 162,
+  "chapter_order": [
+    "Activity",
+    "PSM without control reuse",
+    "CEM",
+    "Continuous treatment: comparison, separate results and preferred use",
+    "Text",
+    "Supplement: PSM without reuse, PSM with reuse, CEM, continuous"
+  ],
+  "continuous_preference": {
+    "type": "Project-specific methodological recommendation, not new estimation",
+    "policy_contrast": "Use contdid as the continuous realised-loss versus zero-loss benchmark, conditional on credible untreated trends and a defensible zero-loss comparison.",
+    "intensity_contrast": "Use supported Lundberg & Brand shifts for an additional-loss question; require sufficient adjustment and local support.",
+    "references": [
+      "https://journals.sagepub.com/doi/full/10.1177/00811750261459364",
+      "https://arxiv.org/html/2107.02637v3",
+      "https://bcallaway11.github.io/contdid/"
+    ]
+  },
+  "continuous_frameworks": {
+    "supported_shifts": {
+      "name": "Lundberg & Brand",
+      "main_script": "text_analysis/code/07_continuous_activity.R"
+    },
+    "continuous_did": {
+      "name": "Callaway, Goodman-Bacon & Sant’Anna / contdid",
+      "main_script": "text_analysis/code/08_continuous_did.R",
+      "estimator_option": "cck",
+      "documentation": "https://bcallaway11.github.io/contdid/",
+      "documentation_checked": "2026-11-23",
+      "installed_version_not_changed": true
+    }
+  },
+  "traceability": {
+    "annotated_slides": 162,
+    "method_slides": 34,
+    "mapped_matching_models": 246,
+    "source_files": {
+      "text_analysis/code/01_treatment.R": "4cd64d3c78742b3ade38a78f95efa0872271a35839ad85ed8e36f03aef533074",
+      "text_analysis/code/05_matching.R": "4ea5a1cf7f1fe7293cbedffc1ec45bf200a4ab292abf63057f44442de30c0f5a",
+      "text_analysis/code/03_build_activity_panel.R": "b38b1c7b1cb0e2cb88d3e7d88780cb1185b9e1d5b9349f43f6e48028bf098467",
+      "text_analysis/code/14_presentation_outputs.R": "fe8781b76cd4dbd9940e9ce806725ccbb524b08269400b8bda33c05942dec3d8",
+      "text_analysis/code/02_build_dataset.R": "49a18727b05e731300d11d296d586ceba258af1b6c49c5f1c658e394d2dea4b3",
+      "text_analysis/code/11_text_models.R": "02a135376ae149aaaa1972a12a97c02db6aad09d84f34211b41d3a55b6c85b50",
+      "text_analysis/code/06_activity_models.R": "f82995b0c56f7000dfecea1d791b2412098b2f31dfa84b9b086f818a9538aefa",
+      "text_analysis/code/07_continuous_activity.R": "77ccdd0bd5c65134b746391e88df32a4fca976951cb4e82f7723e61230b3ccc8",
+      "text_analysis/code/08_continuous_did.R": "44b73373fe05ee3a5804c9c36ca6e78ee3d370ddaab75d7b5ca7c7999e1ede09"
+    }
+  },
+  "psm_presentation": {
+    "main": "Without replacement, all five calipers",
+    "supplement": "All control-reuse analyses",
+    "original_caliper": 0.2,
+    "grid": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ]
+  },
+  "new_plots": 22,
+  "new_slides": 57,
+  "base": "/home/rober/Documents/RA/status_loss/output/presentation_history/before_prepolicy_controls/slides.qmd",
+  "effect_results": "Original 162 comparisons, 72 PSM 0.10/0.15 comparisons and 12 current CEM primary comparisons; separate result versions",
+  "current_cem": "Up to five/ten prior-history ranges: 12 completed current primary comparisons, without weekly activity controls; earlier results remain in the supplement",
+  "model_estimation_performed": true,
+  "new_models": 84,
+  "current_cem_primary_models": 12,
+  "cem_main_content_slides": 5,
+  "new_model_scope": "72 PSM comparisons plus 12 current CEM primary comparisons; original 162 saved comparisons preserved",
+  "sources": {
+    "output/presentation_history/before_prepolicy_controls/slides.qmd": "1c81d7cb5c3e303c7634fd93fe3d577d9c02e21a047826c9ebab6a79b5cd5420",
+    "text_analysis/presentation/build_plot_consolidation.py": "c9c5b4d1aa1cc89d33047c53b51eea43e3785138377d84649f7b49630ae70986",
+    "text_analysis/presentation/analysis_traceability.py": "bb6fff6cbc90d37bba48ac1450e00e4985669ca7526708cffc3e16ad4da1e5ef",
+    "text_analysis/presentation/organize_method_chapters.py": "cd2a9ba9f1f2bb68f515040baaad4579538684e0c0790f7964e530b9114d8b7d",
+    "text_analysis/presentation/build_consolidation_figures.R": "e430a6041d19bd0e1d136a58069202b83a92dee8d7d9071e26c8eaebd1efb6ec",
+    "text_analysis/presentation/merge_caliper_extension.R": "ae32b389a364246acaf374badc9167a350332decb95bef180e79c67983ec6eac",
+    "text_analysis/presentation/plain_language.py": "c8271f526e275a9cf9e49a2f0ca916dcbb02d2e347426ca2ea91ddea319788a4",
+    "text_analysis/presentation/plain_plot_labels.R": "677fcda603a3f4423cfc29eba70bd328867b0fddcba4e486870359c6f199cc9e",
+    "text_analysis/presentation/refresh_saved_figure_labels.R": "f4710be06cc9edbc763f6a8aaf256302adfc029c309e34cce5defa9b2d0b09c2",
+    "text_analysis/presentation/consolidate_current_cem.R": "e878bded11eac732870f336b7d72d7a5f8254b1f069396e600c4d8c04de6401f",
+    "text_analysis/presentation/build_current_cem_figures.R": "d248c39e5cd8b17042a66f99e6e796e03dcb89ef4e9a1616baad69df805cac75",
+    "text_analysis/presentation/styles.css": "018e51bf7cced742005aba6050f1881f07b479c3d84ff6b96fa9ead0d1411f95",
+    "text_analysis/presentation/data/full26_sources.json": "ab7dad51016f24d998c75ce51675d89d4c0dbc3afe47e8a97c02985a23c8940f",
+    "text_analysis/presentation/data/full26_caliper_summary.csv": "a7a28f94a9f604801e3917ef509171b4e5c7066750657e9bba80e76a1f87075d",
+    "text_analysis/presentation/data/full26_cck_average.csv": "2c1444ad5a93772c61c863a9319430d69da68cd3cfc35461dd7a03edeec9a9e2",
+    "text_analysis/presentation/data/full26_cck_curves.csv": "3f70db67bef754fd778505e8214e36b201a1b2ce9722bcd40322058bea791a46",
+    "text_analysis/presentation/data/full26_cck_group_means.csv": "3d59ed01c81a4c0ad29103abd86c0a467dfbe08648e06aa3950f99d8100cb165",
+    "text_analysis/presentation/data/full26_covariate_means.csv": "8dfd1d4e39dce267c3592d11fd10a395ee02e03046e99b93ad1491d044c02e4b",
+    "text_analysis/presentation/data/full26_matching_average.csv": "64bda110413dd7708472b0510127009fcff2fb6be01b26e4a5f1f273f8b56a8b",
+    "text_analysis/presentation/data/full26_matching_balance.csv": "f4ce1ca6fae01756e91ed95aab1539952002c2416796bef8dcf171f0e7a511a3",
+    "text_analysis/presentation/data/full26_matching_samples.csv": "7ab3e7b837a28241a65f901a12f93eef61ff1fd9ae1a8200699ef4b3faa2b991",
+    "text_analysis/presentation/data/full26_matching_weekly.csv": "8464ee5fe0ed939b39059a642291e521579dd430780d02bfb9b18a4fb1d438cf",
+    "text_analysis/presentation/data/full26_new_caliper_validation.csv": "f6234e85237fb2e48a7b18ff3b2e430360ed71d32d4cfa48bef92c0917225265",
+    "text_analysis/presentation/data/full26_observed_period_counts.csv": "5d9028b5ab878dbf7c54e4e6c7013d603f562489b5c7ce567710c0acb856014b",
+    "text_analysis/presentation/data/full26_observed_weekly_counts.csv": "5099339367e76942d3fe8814ae3d88ea4a9e2a67b1617062bd670c84515ce175",
+    "text_analysis/presentation/data/full26_sample_sizes_current.csv": "f79cb89e04bdf356dd45979d4910f8d8aa4ac2f98840d82a1a78d49aa8495036",
+    "text_analysis/presentation/data/full26_sample_sizes_saved.csv": "b3fad25dd6186a8fba0259bc6bbe8aa9cabc0efd6f9dca46e849cbb92de15e1b",
+    "text_analysis/presentation/data/full26_shift_average.csv": "84b6cd97a36c9c8f37ebe8b8b7a4abd4fe715cb86b76e4f24a857418eed57cc1",
+    "text_analysis/presentation/data/full26_shift_sample_plan.csv": "0ae0213b9753f02f82e13ce21767ffd5d66b4e7f3a3bd3dcec13fa33c02d739e",
+    "text_analysis/presentation/data/full26_shift_weekly.csv": "972dc99aa2e4b33fba8816e818064b558b806fbffadb07302b1be8cad9ef244d",
+    "text_analysis/outputs/reviewed/matching/VALIDATED": "5361fa22854c4081407f9f98fd812d7f8fec98cf4e1b9d7c5f66a43e429ef6ef",
+    "text_analysis/outputs/reviewed/matching/inputs.rds": "1c155a7e8f87de632b1ee912bd90be8b8414e570924c0ae742fa3c2e7bf92312",
+    "text_analysis/outputs/reviewed/matching/caliper_summary.csv": "a7a28f94a9f604801e3917ef509171b4e5c7066750657e9bba80e76a1f87075d",
+    "text_analysis/outputs/reviewed/matching/sample_flow.csv": "3e68861ccac05b1c87a8f6f6e45e03c67f4dc37c584657ab361cfac65de59e9f",
+    "text_analysis/outputs/reviewed/matching/balance.csv": "c8f5d8df13bfa084d47a805fdfb06d78011f5c40d208dbc9316ba48ae9a7f59b",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/VALIDATED": "fa9fd8d0da95f64701066522f422fc33bf4b2364700980a3f74fc53da59c0ff2",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/inputs.rds": "bc38b3f1f010984dafb95bcc5074772ed7d16c46e4c05cd2bc7ae53c13015341",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/average_estimates.csv": "a4113385d9b637b684177b50be8187196ee8b4336355d80fa071a13682fcfebe",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/weekly_estimates.csv": "431cd97229b8a75f7ec56a7dc598f363cad047328971b1c3961108364d546dbf",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/unadjusted_validation.csv": "c9753df9808774b6ca923430f2a7a41aebb83d22ac4086948795f7419706ea7c",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_1_1/tasks.csv": "a099ccafd7a26ac5a55ad15a0635fd83887a65ea7dc96b3c1ef722d8c376db7c",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/VALIDATED": "fa9fd8d0da95f64701066522f422fc33bf4b2364700980a3f74fc53da59c0ff2",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/inputs.rds": "87377ed80c81becd886d11a4ef93befc368af2b57603a364f0df09e5a6113159",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/average_estimates.csv": "18ea954b1351cb7080f90640b28cfb7ec61e89a0ff13b1bc3e29dfbb38ddeee4",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/weekly_estimates.csv": "c3fe977997c2ca36fdc4fb393b8df74a6b1a47b366dac080595f5eeb4a196d84",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/unadjusted_validation.csv": "30948d90a7e9fdee025427573099703b3b253184287b3b733048ecb88ba99486",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_10_with_replacement/tasks.csv": "b989dbcdc2bb0c47650da9dc2ccc759bd3a477b90cba30bbe29a2cc33730d0ff",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/VALIDATED": "fa9fd8d0da95f64701066522f422fc33bf4b2364700980a3f74fc53da59c0ff2",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/inputs.rds": "5862eed9bb51f1584e3fcc57b4cf190262a2b223ad5b1bcb87c41921e4e807f4",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/average_estimates.csv": "ea3702c3407cb0ae8ff092ea2c0862f62131482d8a5a248fee804f0cbdc76a4e",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/weekly_estimates.csv": "1f747fb0bef3fe8c5df1f06f40f1f4570bb073066345c976fb4cee3a42530031",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/unadjusted_validation.csv": "74857558c4de9c02b30b013335f6df7d3e07637db94c23b0cf4e485216012883",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_1_1/tasks.csv": "48ebff81bbae7a8ce03a21682186a000abce68c5d7222101b08c050760c123ab",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/VALIDATED": "fa9fd8d0da95f64701066522f422fc33bf4b2364700980a3f74fc53da59c0ff2",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/inputs.rds": "8348ac538180eaa2ba61adbf62573bf68ae3584264aa5c7be27aab7f853802b5",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/average_estimates.csv": "39e036386f8086bc4a29c4a5b04e836f89556bd1f3fcbaad6942b53acd98d33f",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/weekly_estimates.csv": "25b8e9c7f08203f02034160f88fb398b15df5acbbdd69fdf07f05d78714a1135",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/unadjusted_validation.csv": "9ad9df8663b0fed5ce0adafe1903323c41a584eef301cb4134f30362c0adb3d9",
+    "text_analysis/outputs/reviewed/activity_caliper_010_030/PSM_0_15_with_replacement/tasks.csv": "da4fc4062ed635e1601b240524dcbd5d5daeb8a8a224702b87f8c414bc097fed",
+    "text_analysis/presentation/data/current_cem_primary_average.csv": "e1980c7f62e8b8c1b71aeca4db37a48bf248c07f72b424548b75224d54aa00da",
+    "text_analysis/presentation/data/current_cem_primary_weekly.csv": "3fcbff2c738aaabf1b1bceaa1136a5278df90f14fe9fd6208e2afaf03c0f72bd",
+    "text_analysis/presentation/data/current_cem_primary_validation.csv": "6cd942b6054d3ab6b0f0fbec03e16b6c9bf7bed5951bc28acfe3e9e9f9500cd1",
+    "text_analysis/presentation/data/current_cem_comment_change_components.csv": "84c012396b0bce52d17422f2827e36a98b893b67ff2eb4cdf439fe772a05c73f",
+    "text_analysis/presentation/data/current_cem_primary_sources.json": "6061d2af1360bf88e6aad62e9db49b888bdd6a3d368b9df4e1e81e42c9711886",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/VALIDATED": "2893d0accf9c19f78cc9db24ebdb417e78b415a7ae402abc1b1cb923862d0e92",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/inputs.rds": "9535996eaef210fb9e6f6bd3dbb65adccde24cd09d3748c9639675554a2802c9",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/average_estimates.csv": "1095dd1529657c22e03a599f7be362b77cc54a6bd09e7f4b062c9a8a6ef7c46d",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/weekly_estimates.csv": "fad63c5bca9a7e785fa54442d13b69ab72db8f74cebcd789a9ae7d21d2b94322",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/unadjusted_validation.csv": "146392ddefa012a090835abb1818832fe44b7e3e9e4c51ce01e4dd621fa9d32b",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_main/tasks.csv": "df0a996ca39c3ec2d8caeaac09838363ccee5826032ff7e3640d0ffb7ddf20b7",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/VALIDATED": "2893d0accf9c19f78cc9db24ebdb417e78b415a7ae402abc1b1cb923862d0e92",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/inputs.rds": "a3928a008c57b33820de45629846d4532e8212964891a00d50ab7aeac6e9144e",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/average_estimates.csv": "5f62c0c603f15d3fd5ccd7e22b8004302b7d5a19f3780386f6d7639bcfba4092",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/weekly_estimates.csv": "1d4d4fc02dd6e000ff4ea3f028ccaa6b54892bf3c2ac20cf014b2125c91f9d76",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/unadjusted_validation.csv": "b96b55eccedd4d6c5064de2f88fedf9f708628ef3cdd7960d8a41add1c7e5db8",
+    "text_analysis/outputs/reviewed/cem_primary_current/CEM_empirical_volume/tasks.csv": "3d9d84e46af74181ac27ac79e470ef4158181f026b5b8149414405c3827312bc"
+  },
+  "figures": {
+    "figures/activity_three_specs_did.png": "1927d1e05e704b6ec70b6506e3d454a8703edb8c5f5df9231195f69d3fc422e2",
+    "figures/activity_three_specs_weekly_a_log.png": "fec5a328684023c25558a8d264fd1900842c24211a34fa2210f143d9c77bd056",
+    "figures/activity_three_specs_weekly_aa_log.png": "1bb4535e4a33ba3e00e79c18db10ee74d982351f9a86c243c5af4371e32c2516",
+    "figures/activity_three_specs_weekly_c_log.png": "76699587a84219832bf7fb09fd2856076449b39edd7d2a597651a9ebe5c6b74d",
+    "figures/consolidated_caliper_diagnostics.png": "c38b882793c361b18feab25688862aa8ce02d9e1ab086d4d5c3041b1978806f7",
+    "figures/consolidated_caliper_diagnostics_all.png": "39da6fdd5c937e620d7d6fabfcf012a90af26f6c9c6a3998e2d0a984c0b3689d",
+    "figures/consolidated_caliper_effects_1.png": "9fadd4e90c4685368a3587f0260abaa1295609b039dd914e2b28d9106de0b8f4",
+    "figures/consolidated_caliper_effects_2.png": "5cadbcafd7bbc930b8e9b59a303491eef143942b3c55993cbcf466b19bcef5c4",
+    "figures/consolidated_caliper_effects_3.png": "93686a7ac459244550d0038262f4888fac9a1e3c39c7466409070a2a2e0c772a",
+    "figures/consolidated_cck_average.png": "2691e440d6028eeed41109861d2afb7de118b1875f84f2c38eb00d4180d7499f",
+    "figures/consolidated_cck_group_changes.png": "514c6a81e1f04ea6eb62034e8ced53c549233eb60fb9ee1afecdaaede6418f3c",
+    "figures/consolidated_cem_current_balance.png": "706c202759e32724b7bb76380ffa62c56352fb3f7986b8c67d00d44501969d89",
+    "figures/consolidated_cem_versions.png": "5ff4eae648cb7346b4df9a64025c6b21dd908cb50eadf5265a74f53309b692a5",
+    "figures/consolidated_continuous_contrasts.png": "ed5e9a10f09799ab9b1377fd0938e50f8db57602ee6ea09eba2ba44975c62856",
+    "figures/consolidated_current_cem_average.png": "b695e2c0cfa91fcba8af420981edbb4b1de0ba5929c800eb93630a3404b04e24",
+    "figures/consolidated_current_cem_comment_changes.png": "cb7d558a3b8ac95958703e6922d5441a2c7ac76be3699a57de3d9f2e475c90ed",
+    "figures/consolidated_current_cem_weekly_a_log.png": "7d79c4db58af7f61d656141574c667adc239c2ae4b64657e5d40d5925dd174e2",
+    "figures/consolidated_current_cem_weekly_aa_log.png": "0d1d905b5066213f632763a76a46dfe60350f542869598bb775347f5373804b2",
+    "figures/consolidated_current_cem_weekly_c_log.png": "a50f04b273b60c8b10b6c221a83d15658466059625525394577f683fd8eca984",
+    "figures/consolidated_psm_balance.png": "fbdf61ea6d3cbf2737ab82bdc654edf677ebbece860a814a21197a031fd17f91",
+    "figures/consolidated_psm_effects_1.png": "24feaf8651ae610bc54201c3bc258e46194f59cbaba2d22a88789aa7523483ca",
+    "figures/consolidated_psm_effects_2.png": "93f79f82f44136d3ce111e667b202240ad80ba0fcae4309b7c9814bb53ce0b1c",
+    "figures/consolidated_psm_effects_3.png": "7e75bdb4e772ae770d54ebb38331e4b9d7cdffd8b4fc7d30f59f2f39e8fb5bee",
+    "figures/consolidated_psm_retention.png": "84cef61c70fb91d839c87d57813707ce74d022dde7580a784e3ccf64dc3d41d6",
+    "figures/consolidated_shift_grid.png": "4eda3b76fa08433a779913649b0ff8a26a107fc90b6feceef5a79f78cc91fc40",
+    "figures/consolidated_shift_support.png": "23074204b591f8ac5acf543319382004f971ef141b4141b667ec7be30aa4c019",
+    "figures/full26_avg_cem_1.png": "9860bdb730d5a68d43234c272bf7525e2c2e95cfd31dc5b92d6eb3b9b2ea9d71",
+    "figures/full26_avg_cem_2.png": "6984ed2452bb66af7ac581e67b318bfe3b86277066aa3cfdb2987deeec81ece6",
+    "figures/full26_avg_cem_3.png": "6d6637cefcd14c887f023f6f5bc654b894d9611071958557c72ad09a25040115",
+    "figures/full26_avg_psm_no_reuse_1.png": "f04e7b07b4a0cd0aa67d361dbc6ad851f7ebbfe6920a9e268d0e2908010d9c33",
+    "figures/full26_avg_psm_no_reuse_2.png": "8c1b728ec33967f604fb6542b5fb53f499bef8cf5653a641fea4873297d0d971",
+    "figures/full26_avg_psm_no_reuse_3.png": "516efa168150551173fe0b5768d398561ca6b9986ac566d401b2eb90818af4bd",
+    "figures/full26_avg_psm_reuse_1.png": "1dbc90e0a8b221db6905787945d57ffa1ac5cbc445a0fc8f108294b2ad4761f5",
+    "figures/full26_avg_psm_reuse_2.png": "d9dcdab998e6fac18fe4494f8c36e4af28eb1c9c70576cc74ba0b8e4c91daa74",
+    "figures/full26_avg_psm_reuse_3.png": "58a4b4f9e4286c3e5cb9cde5d864aff4baee7091a6c3a2c8e504ad567bfed38d",
+    "figures/full26_cck_level.png": "ea115219b48daf20a0901cd55cd8f77fa9b2ab830f06da190dcf9b1715c8e770",
+    "figures/full26_cck_slope.png": "e68209443f1f9a958b2f0bdb1ce9753de73634209a5b6c7aa5d6391cd99a727f",
+    "figures/full26_descriptive_cem_a.png": "dfcdb6fee656a44d09678a15de8e0d6be392acd0b9f6b5859da0c55a97cec96a",
+    "figures/full26_descriptive_cem_aa.png": "e9887fbaecee31efa3a5d977894703915163306e82b602772fcd919b8ff25508",
+    "figures/full26_descriptive_cem_c.png": "c62a4c451757f066577a529f68043897ea258f62b3bfa406ce4d1497c4834a77",
+    "figures/full26_shift_gam_10.png": "7fb55e562ccfc02e4a3b1ca58b9b15432b38ffd77e6ab7f3e92030640c132e9d",
+    "figures/full26_shift_gam_15.png": "bdb09f8c72b5f4ab9a05db01695ce2effd7f95b6c22288b88b22debe16391040",
+    "figures/full26_shift_gam_20.png": "bdf21e39ae114283087ea35c1cfd6a98a3727b9d16ade90017bc8751db6dac29",
+    "figures/full26_shift_gam_25.png": "eb9559e104f4acc7b8bddf1f0fe50502febfd1354a7edb11e975a3a331bb12d5",
+    "figures/full26_shift_gam_5.png": "9adaa789fc3927f03ccff632008ef2eefb934abaa5aa0a868e39efcb7adfd060",
+    "figures/full26_shift_models_15.png": "a251fcbbc13255e7023e2d6ac2d9ba28e0c53f559807cd36636d75488569ef20",
+    "figures/full26_shift_weekly_accepted_answers.png": "f30da433e394186ca683491c5b95cca97a28f9425a8f7bf2224580a651628de0",
+    "figures/full26_shift_weekly_answers.png": "d5fa0cc27c6c8dd962e623f34fd1903f53b6e8b343ec940638bff95a03b5b0c7",
+    "figures/full26_shift_weekly_comments.png": "5b7324e34aead1b8c9cdc2d911ac7e4ae148bd6c7c6ffa4f42e90c2742ca6d2b",
+    "figures/full26_weekly_cem_a_log_1.png": "4dc58f79ff7beb4d1d5a8b8e3dc626a11d91562a4e48e23ae28c2c7fce1a4b3b",
+    "figures/full26_weekly_cem_a_log_2.png": "61d6c72d06894572694abac6853095c25f623ce8050631752ce5fc4d0aa28636",
+    "figures/full26_weekly_cem_a_log_3.png": "10d23a2e96961653170701a6774a83b436b764d5faf08f4db97f440158cd34e3",
+    "figures/full26_weekly_cem_aa_log_1.png": "12f4a4664d0ab1b5ccf558ef62cf9e41c12445c27fcbecf3047304962f07fd87",
+    "figures/full26_weekly_cem_aa_log_2.png": "dc35be75656744ed23339318b9d0d95b1837a5cb2ace248a7f9976934649053a",
+    "figures/full26_weekly_cem_aa_log_3.png": "4ddf9dfe79efe54d727014ce23f742bcfdaf46686cd07f0de867341496266c16",
+    "figures/full26_weekly_cem_c_log_1.png": "29ee744641a11c15971af0f9cc476ca8b6dd3e50bcdad83b52a062fdf2009783",
+    "figures/full26_weekly_cem_c_log_2.png": "85c40723042c181f383b4ea15123fe1f7680f8abb89fa028eae2e0d2c62ec952",
+    "figures/full26_weekly_cem_c_log_3.png": "c6abdb0b2a2ea49954d4af0e6d5a66407a5dd46ddbcc62a65fc8ef87113149b9",
+    "figures/full26_weekly_psm_no_reuse_a_log_1.png": "49c3002a8e4a5f42a887dc4e1b12ec83c05aae47c42520aa3857c38a1e45a235",
+    "figures/full26_weekly_psm_no_reuse_aa_log_1.png": "c99880a795521fdda61de983e3af7f455bbe83aa36e27f35044596b8d65979c1",
+    "figures/full26_weekly_psm_no_reuse_c_log_1.png": "08b5eb7fccf447d09998febd14ed83291074cccb87d811057fb5b820821d2675",
+    "figures/full26_weekly_psm_reuse_a_log_1.png": "6799a5efdeadff822e3dc263e5e4beed1957ce7e38cbe7c476f9be8d219dc089",
+    "figures/full26_weekly_psm_reuse_aa_log_1.png": "2ede87ce7dd324510548f1072e37d6baf189e63dc7a9a9e1ce00c0f3d525e459",
+    "figures/full26_weekly_psm_reuse_c_log_1.png": "cc35308262fc2be5b7ead9cfba107e2ea182a1d6ce414c36dcd4a5b924acdf2a",
+    "figures/original_descriptives.png": "ac5b08cd9c64615908f6564b5d3986b964f575f835de4a325368fcc25c905db4"
+  },
+  "new_plot_slides": [
+    {
+      "slug": "psm-selection-profile",
+      "title": "Probability matching: treated-user retention",
+      "figure": "figures/consolidated_psm_retention.png",
+      "caption": "Five Probability matching designs without control reuse; denominator = 49,588 eligible treated users.",
+      "interpretation": "No control is reused in these designs. Reuse results and their control counts adjusted for unequal weights are in the supplement."
+    },
+    {
+      "slug": "balance",
+      "title": "Probability matching: balance on the four prior measured characteristics",
+      "figure": "figures/consolidated_psm_balance.png",
+      "caption": "Probability matching designs and the before-matching population; standardized difference between groups on the original variables.",
+      "interpretation": "Inspect all four measured characteristics; the 0.10 line is a diagnostic reference, not an identification test."
+    },
+    {
+      "slug": "caliper-diagnostic-plots",
+      "title": "Matching distance: retained users and remaining differences",
+      "figure": "figures/consolidated_caliper_diagnostics.png",
+      "caption": "Five maximum distances, without control reuse. Each distance is expressed relative to the variability of the score or prior characteristic.",
+      "interpretation": "Wider limits retain more treated users. Check the remaining differences in all four prior characteristics alongside those counts."
+    },
+    {
+      "slug": "psm-promedio",
+      "title": "Before and after matching: no weekly activity controls",
+      "figure": "figures/consolidated_psm_effects_1.png",
+      "caption": "Every row uses no weekly activity controls. “Before matching” uses the full eligible comparison sample; the other rows use retained matched users. Colours change only the before-policy reference.",
+      "interpretation": "Compare the full sample with the five matching distances. The blue and orange points do not represent different activity controls."
+    },
+    {
+      "slug": "cem-new-balance",
+      "title": "Did the history groups make prior behaviour more comparable?",
+      "figure": "figures/consolidated_cem_current_balance.png",
+      "caption": "Each dot is a remaining difference in a prior group average, divided by the same before-matching spread. Zero means equal group averages; smaller values mean closer averages.",
+      "interpretation": "Compare the ungrouped users with the two current range rules. This checks measured prior history; it does not establish the causal assumptions."
+    },
+    {
+      "slug": "cem-current-average",
+      "title": "Current history groups and probability matching: average effects",
+      "figure": "figures/consolidated_current_cem_average.png",
+      "caption": "All rows use current matching weights and no weekly activity controls. The probability-matching benchmark uses distance 0.20 without control reuse. Colours identify the two before-policy references.",
+      "interpretation": "Different rows retain different users and weights. Compare the results under both time references; agreement or disagreement alone does not establish causality."
+    },
+    {
+      "slug": "continuous-support-grid",
+      "title": "Larger shifts have smaller supported targets",
+      "figure": "figures/consolidated_shift_support.png",
+      "caption": "Each increment has its own supported positive-loss target; percentages use the 34,450 users used to fit the model.",
+      "interpretation": "Differences across increments reflect both the size of the loss increase and the target population."
+    },
+    {
+      "slug": "continuous-shift-grid",
+      "title": "Additional-loss comparisons with nearby observed losses: all increments and both models",
+      "figure": "figures/consolidated_shift_grid.png",
+      "caption": "Extra loss of 5–25 percentage points; model with smooth curves and linear models; 200 user repeated uncertainty calculations resamples; 95% confidence intervals for each estimate.",
+      "interpretation": "These finite increases compare predictions for the same prior history within each increment’s supported target."
+    },
+    {
+      "slug": "continuous-cck-average-plot",
+      "title": "Continuous difference in changes: average effect relative to zero loss",
+      "figure": "figures/consolidated_cck_average.png",
+      "caption": "Saved official continuous-difference in changes average export; 34,450 users; log(1 + count); 95% confidence intervals for each estimate.",
+      "interpretation": "This compares positive loss with zero loss. It answers a different question from an extra 15-percentage points loss."
+    },
+    {
+      "slug": "continuous-cck-changes-plot",
+      "title": "Group changes explain the continuous-difference in changes average",
+      "figure": "figures/consolidated_cck_group_changes.png",
+      "caption": "User averages over 26 pre and 26 post weeks; positive-loss and zero-loss users; descriptive group means.",
+      "interpretation": "Answers fall in both groups; the positive average contrast reflects a smaller fall among users with loss."
+    },
+    {
+      "slug": "continuous-compare-results",
+      "title": "Different contrasts can have different signs",
+      "figure": "figures/consolidated_continuous_contrasts.png",
+      "caption": "Left: supported +15-percentage points model with smooth curves shift. Right: average positive-loss versus zero-loss contrast. For each estimate 95% intervals.",
+      "interpretation": "Shared outcome units do not make the effects interchangeable. The targets, comparisons and adjustment choices differ."
+    },
+    {
+      "slug": "activity-sensitivity-2",
+      "title": "Probability matching sensitivity: weekly total contributions",
+      "figure": "figures/consolidated_psm_effects_2.png",
+      "caption": "Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate.",
+      "interpretation": "These models condition on contemporary activity, which can itself respond to treatment."
+    },
+    {
+      "slug": "activity-sensitivity-3",
+      "title": "Probability matching sensitivity: days with other contributions",
+      "figure": "figures/consolidated_psm_effects_3.png",
+      "caption": "Probability matching only, with the before-matching reference; both time references; 95% confidence intervals for each estimate.",
+      "interpretation": "These models condition on contemporary activity, which can itself respond to treatment."
+    },
+    {
+      "slug": "supplement-reuse-diagnostics",
+      "title": "Supplement: control reuse and maximum matching distance diagnostics",
+      "figure": "figures/consolidated_caliper_diagnostics_all.png",
+      "caption": "All five matching distances, with and without replacement; matching populations before activity restriction.",
+      "interpretation": "Reuse may retain more treated users while concentrating control weights. Inspect control count adjusted for unequal weights separately from distinct people."
+    },
+    {
+      "slug": "caliper-effects-overview",
+      "title": "Maximum matching distance effects across both Probability matching strategies",
+      "figure": "figures/consolidated_caliper_effects_1.png",
+      "caption": "No contemporary activity control; both time references; 95% confidence intervals for each estimate; 1,000 user multiplier draws.",
+      "interpretation": "Compare matching distances within each reference. Changing the maximum matching distance also changes retained users and weights."
+    },
+    {
+      "slug": "caliper-effects-adjustment-2",
+      "title": "Matching distances with weekly volume controls",
+      "figure": "figures/consolidated_caliper_effects_2.png",
+      "caption": "Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate.",
+      "interpretation": "Contemporary activity can respond to treatment. Interpret these as conditional comparisons."
+    },
+    {
+      "slug": "caliper-effects-adjustment-3",
+      "title": "Matching distances with other-activity day controls",
+      "figure": "figures/consolidated_caliper_effects_3.png",
+      "caption": "Both Probability matching strategies, all five matching distances and both time references; 95% confidence intervals for each estimate.",
+      "interpretation": "Contemporary activity can respond to treatment. Interpret these as conditional comparisons."
+    },
+    {
+      "slug": "cem-version-retention",
+      "title": "Wider history groups keep more treated users",
+      "figure": "figures/consolidated_cem_versions.png",
+      "caption": "Each of the four prior characteristics is split into up to five or ten ranges. We compare treated and control users who share the same combination of four ranges.",
+      "interpretation": "Wider ranges retain 30,296 treated users; narrower ranges retain 25,406. These are sample sizes; the policy comparisons are shown separately."
+    },
+    {
+      "slug": "cem-current-weekly-comments",
+      "title": "Current weekly comments: compare the three matching rules",
+      "figure": "figures/consolidated_current_cem_weekly_c_log.png",
+      "caption": "Current five-range and ten-range rules, with probability matching at distance 0.20. No weekly activity controls. After-policy points use the final before-policy week as reference.",
+      "interpretation": "The groups, weights and starting week determine the comparison. Bars are 95% bands covering the whole weekly curve."
+    },
+    {
+      "slug": "cem-current-weekly-answers",
+      "title": "Current weekly answers: compare matching rules",
+      "figure": "figures/consolidated_current_cem_weekly_a_log.png",
+      "caption": "Current weights; no weekly activity controls; final before-policy week as reference.",
+      "interpretation": "Compare the same outcome and estimator across the three retained populations."
+    },
+    {
+      "slug": "cem-current-weekly-accepted",
+      "title": "Current weekly accepted answers: compare matching rules",
+      "figure": "figures/consolidated_current_cem_weekly_aa_log.png",
+      "caption": "Current weights; no weekly activity controls; final before-policy week as reference.",
+      "interpretation": "Compare the same outcome and estimator across the three retained populations."
+    },
+    {
+      "slug": "cem-current-comment-changes",
+      "title": "Why comment estimates differ: changes in each group",
+      "figure": "figures/consolidated_current_cem_comment_changes.png",
+      "caption": "Each dot is the after-minus-before change in one group. Subtract the control change from the treated change to obtain the effect. Values use logarithm of (1 + weekly comments).",
+      "interpretation": "The arithmetic comparison changes with the retained users, their weights and the before-policy reference."
+    }
+  ],
+  "slide_index": [
+    {
+      "slug": "portada",
+      "title": "Status loss,<br>continued participation",
+      "title_es": "Pérdida de estatus y participación",
+      "number": 1
+    },
+    {
+      "slug": "agenda",
+      "title": "Agenda",
+      "title_es": "Agenda",
+      "number": 2
+    },
+    {
+      "number": 3,
+      "slug": "analysis-versions",
+      "title": "How to read the evidence",
+      "title_es": "How to read the evidence"
+    },
+    {
+      "slug": "preguntas",
+      "title": "Reputation loss: activity, expression and context",
+      "title_es": "Pérdida de reputación: actividad, expresión y contexto",
+      "number": 4
+    },
+    {
+      "slug": "sec-1",
+      "title": "1 · Activity analysis",
+      "title_es": "Sección 1 · Análisis original",
+      "number": 5
+    },
+    {
+      "slug": "original-descriptivos",
+      "title": "Activity before and after the reform",
+      "title_es": "Análisis original (tal como se construyó): actividad alrededor de la reforma",
+      "number": 6
+    },
+    {
+      "slug": "control-actividad-construccion",
+      "title": "Three specifications of weekly activity",
+      "title_es": "Tres especificaciones de actividad semanal",
+      "number": 7
+    },
+    {
+      "slug": "original-codigo-did",
+      "title": "Before matching difference in changes: comparison and uncertainty",
+      "title_es": "DiD con agrupación por usuario original",
+      "number": 8
+    },
+    {
+      "slug": "original-event-study",
+      "title": "Before matching difference in changes: negative relative change in comments",
+      "title_es": "Comentarios: contraste negativo con los tres ajustes",
+      "number": 9
+    },
+    {
+      "slug": "activity-weekly-a-log",
+      "title": "Weekly difference in changes: answers",
+      "title_es": "DiD semanal: respuestas",
+      "number": 10
+    },
+    {
+      "slug": "activity-weekly-aa-log",
+      "title": "Weekly difference in changes: accepted answers",
+      "title_es": "DiD semanal: respuestas aceptadas",
+      "number": 11
+    },
+    {
+      "slug": "activity-weekly-c-log",
+      "title": "Weekly difference in changes: comments",
+      "title_es": "DiD semanal: comentarios",
+      "number": 12
+    },
+    {
+      "slug": "sec-3",
+      "title": "2 · Propensity score matching",
+      "title_es": "Sección 2 · Matching",
+      "number": 13
+    },
+    {
+      "slug": "matching-methods-intuition",
+      "title": "Probability matching: how we form the comparison group",
+      "title_es": "Before the results: what PSM and CEM do",
+      "number": 14
+    },
+    {
+      "slug": "matching-covariate-definition",
+      "title": "What the four matching measured characteristics measure",
+      "title_es": "What the four matching covariates measure",
+      "number": 15
+    },
+    {
+      "slug": "matching-muestra",
+      "title": "Matching retention and activity coverage",
+      "title_es": "Matching eligibility and observed activity are distinct",
+      "number": 16
+    },
+    {
+      "number": 17,
+      "slug": "psm-n-guide-people",
+      "title": "Probability matching: column definitions — people",
+      "title_es": "Probability matching: column definitions — people"
+    },
+    {
+      "number": 18,
+      "slug": "psm-n-guide-observations",
+      "title": "Probability matching: activity users and weekly rows",
+      "title_es": "Probability matching: activity users and weekly rows"
+    },
+    {
+      "number": 19,
+      "slug": "psm-n-current",
+      "title": "Probability matching: complete sample sizes — without control reuse",
+      "title_es": "Probability matching: complete sample sizes — without control reuse"
+    },
+    {
+      "number": 20,
+      "slug": "psm-n-analysed",
+      "title": "Probability matching: users in the weekly-model input — without control reuse",
+      "title_es": "Probability matching: users in the weekly-model input — without control reuse"
+    },
+    {
+      "slug": "matching-table-guide",
+      "title": "How to read the measured characteristic mean tables",
+      "title_es": "How to read the covariate mean tables",
+      "number": 21
+    },
+    {
+      "slug": "matching-means-psm",
+      "title": "Covariate means: Distance 0.20: no control reuse",
+      "title_es": "Covariate means: PSM 0.20: no reuse",
+      "number": 22
+    },
+    {
+      "slug": "psm-codigo",
+      "title": "Distance one treated person matched to one control uses original prior-history variables",
+      "title_es": "PSM uno a uno con variables previas originales",
+      "number": 23
+    },
+    {
+      "slug": "modelos",
+      "title": "Probability matching: time window and outcome specifications",
+      "title_es": "PSM and CEM use the same 26-week windows",
+      "number": 24
+    },
+    {
+      "slug": "psm-selection-profile",
+      "title": "Probability matching: treated-user retention",
+      "title_es": "Retention differs across PSM and CEM",
+      "number": 25
+    },
+    {
+      "slug": "balance",
+      "title": "Probability matching: balance on the four prior measured characteristics",
+      "title_es": "Balance in the four prior-history variables",
+      "number": 26
+    },
+    {
+      "slug": "matching-diagnostics-guide",
+      "title": "How to read matching coverage and balance",
+      "title_es": "How to read matching coverage and balance",
+      "number": 27
+    },
+    {
+      "number": 28,
+      "slug": "psm-caliper-rationale",
+      "title": "Probability matching: why this maximum matching distance grid?",
+      "title_es": "Probability matching: why this maximum matching distance grid?"
+    },
+    {
+      "slug": "matching-caliper-sensitivity",
+      "title": "Probability matching matching distances: without control reuse",
+      "title_es": "Larger calipers: coverage and balance",
+      "number": 29
+    },
+    {
+      "number": 30,
+      "slug": "method-caliper-comparison",
+      "title": "What changes when we change the maximum matching distance?",
+      "title_es": "What changes when we change the maximum matching distance?"
+    },
+    {
+      "number": 31,
+      "slug": "caliper-diagnostic-plots",
+      "title": "Matching distance: retained users and remaining differences",
+      "title_es": "Matching distance: retained users and remaining differences"
+    },
+    {
+      "slug": "psm-reference-code",
+      "title": "Which weeks define the before-policy comparison?",
+      "title_es": "Código R: dos referencias y pesos explícitos",
+      "number": 32
+    },
+    {
+      "slug": "psm-did-code",
+      "title": "What happened to comments after matching?",
+      "title_es": "Código R: DiD y tres controles de actividad",
+      "number": 33
+    },
+    {
+      "slug": "controles-modelos",
+      "title": "Which variables enter the main result?",
+      "title_es": "Each adjustment has a separate role",
+      "number": 34
+    },
+    {
+      "slug": "bootstrap-meaning",
+      "title": "Probability matching: what the repeated uncertainty calculations measures",
+      "title_es": "What bootstrap replications mean",
+      "number": 35
+    },
+    {
+      "slug": "caliper-results-psm_no_reuse",
+      "title": "Maximum matching distance sensitivity: controls are not reused",
+      "title_es": "Caliper sensitivity: controls are not reused",
+      "number": 36
+    },
+    {
+      "slug": "psm-promedio",
+      "title": "Before and after matching: no weekly activity controls",
+      "title_es": "Activity effects: PSM and CEM, both time references",
+      "number": 37
+    },
+    {
+      "slug": "matching-outcome-means-comments",
+      "title": "Observed weekly counts: comments",
+      "title_es": "Observed weekly counts: comments",
+      "number": 38
+    },
+    {
+      "slug": "psm-reference-sensitivity",
+      "title": "Comments: the reference period matters",
+      "title_es": "Comments: the reference period matters",
+      "number": 39
+    },
+    {
+      "slug": "weekly-window-definition",
+      "title": "Why 52 weeks produce 51 estimated changes",
+      "title_es": "Why 52 observed weeks yield 51 weekly contrasts",
+      "number": 40
+    },
+    {
+      "slug": "psm-weekly-a_log",
+      "title": "Weekly answers: Probability matching comparisons",
+      "title_es": "Weekly answers: PSM comparisons",
+      "number": 41
+    },
+    {
+      "slug": "psm-weekly-aa_log",
+      "title": "Weekly accepted answers: Probability matching comparisons",
+      "title_es": "Weekly accepted answers: PSM comparisons",
+      "number": 42
+    },
+    {
+      "slug": "psm-weekly-c_log",
+      "title": "Weekly comments: Probability matching comparisons",
+      "title_es": "Weekly comments: PSM comparisons",
+      "number": 43
+    },
+    {
+      "number": 44,
+      "slug": "sec-cem",
+      "title": "3 · Matching by prior-history ranges",
+      "title_es": "3 · Matching by prior-history ranges"
+    },
+    {
+      "number": 45,
+      "slug": "cem-main-how",
+      "title": "How matching by history ranges works",
+      "title_es": "How matching by history ranges works"
+    },
+    {
+      "number": 46,
+      "slug": "cem-range-choices",
+      "title": "We test two rules for the history ranges",
+      "title_es": "We test two rules for the history ranges"
+    },
+    {
+      "number": 47,
+      "slug": "cem-new-balance",
+      "title": "Did the history groups make prior behaviour more comparable?",
+      "title_es": "Did the history groups make prior behaviour more comparable?"
+    },
+    {
+      "number": 48,
+      "slug": "cem-current-average",
+      "title": "Current history groups and probability matching: average effects",
+      "title_es": "Current history groups and probability matching: average effects"
+    },
+    {
+      "number": 49,
+      "slug": "cem-current-why-comments",
+      "title": "Why the comment estimates differ across matching rules",
+      "title_es": "Why the comment estimates differ across matching rules"
+    },
+    {
+      "slug": "sec-5",
+      "title": "4 · Continuous treatment",
+      "title_es": "Tratamiento continuo: actividad",
+      "number": 50
+    },
+    {
+      "slug": "contdid-comparison",
+      "title": "Two continuous approaches: different interventions",
+      "title_es": "Dos análisis continuos: contrastes distintos",
+      "number": 51
+    },
+    {
+      "number": 52,
+      "slug": "continuous-compare-shared",
+      "title": "What both approaches do in our implementation",
+      "title_es": "What both approaches do in our implementation"
+    },
+    {
+      "number": 53,
+      "slug": "continuous-compare-row-unit",
+      "title": "What one row represents in each analysis",
+      "title_es": "What one row represents in each analysis"
+    },
+    {
+      "number": 54,
+      "slug": "continuous-compare-adjustment",
+      "title": "What differs in adjustment and support",
+      "title_es": "What differs in adjustment and support"
+    },
+    {
+      "number": 55,
+      "slug": "continuous-compare-assumptions",
+      "title": "The causal assumptions are different",
+      "title_es": "The causal assumptions are different"
+    },
+    {
+      "slug": "dosis-metodo",
+      "title": "Lundberg & Brand: additional-loss comparisons with nearby observed losses",
+      "title_es": "Pérdida continua: una dosis relativa",
+      "number": 56
+    },
+    {
+      "slug": "rel-controls-intuition",
+      "title": "What was this user like before the reform?",
+      "title_es": "Qué controlamos: cómo era el usuario antes de la reforma",
+      "number": 57
+    },
+    {
+      "slug": "rel-support-intuition",
+      "title": "Support means data near the higher loss",
+      "title_es": "Support means data near the higher loss",
+      "number": 58
+    },
+    {
+      "slug": "rel-counterfactual-intuition",
+      "title": "Compare the same history with 15 percentage points more loss",
+      "title_es": "Cómo se construye la comparación: misma historia, mayor pérdida",
+      "number": 59
+    },
+    {
+      "slug": "rel-dos-ejercicios",
+      "title": "Support for each increment: main analysis",
+      "title_es": "Soporte de cada incremento: análisis principal",
+      "number": 60
+    },
+    {
+      "slug": "rel-control-construction",
+      "title": "Continuous-loss intensity controls use pre-reform history",
+      "title_es": "Construcción de controles del tratamiento continuo",
+      "number": 61
+    },
+    {
+      "slug": "rel-codigo",
+      "title": "Code behind the displayed loss intensity estimates",
+      "title_es": "Código de las estimaciones de dosis mostradas",
+      "number": 62
+    },
+    {
+      "slug": "rel-training-target",
+      "title": "Model fitting and target population are different",
+      "title_es": "Aprender con la muestra completa y promediar donde hay soporte",
+      "number": 63
+    },
+    {
+      "slug": "rel-lectura",
+      "title": "How to read a continuous-loss intensity effect",
+      "title_es": "Cómo leer la variable dependiente",
+      "number": 64
+    },
+    {
+      "slug": "rel-soporte",
+      "title": "Who enters each supported-shift average?",
+      "title_es": "Who enters each supported-shift average?",
+      "number": 65
+    },
+    {
+      "number": 66,
+      "slug": "method-supported-shift",
+      "title": "Lundberg & Brand: supported comparisons",
+      "title_es": "Lundberg & Brand: supported comparisons"
+    },
+    {
+      "number": 67,
+      "slug": "continuous-support-grid",
+      "title": "Larger shifts have smaller supported targets",
+      "title_es": "Larger shifts have smaller supported targets"
+    },
+    {
+      "slug": "rel-propio-5",
+      "title": "Activity among users with loss: +5 percentage points",
+      "title_es": "Activity among users with loss: +5 pp",
+      "number": 68
+    },
+    {
+      "slug": "rel-propio-10",
+      "title": "Activity among users with loss: +10 percentage points",
+      "title_es": "Activity among users with loss: +10 pp",
+      "number": 69
+    },
+    {
+      "slug": "rel-actividad",
+      "title": "Activity among users with loss: +15 percentage points",
+      "title_es": "Activity among users with loss: +15 pp",
+      "number": 70
+    },
+    {
+      "slug": "rel-sensibilidad-20",
+      "title": "Activity among users with loss: +20 percentage points",
+      "title_es": "Activity among users with loss: +20 pp",
+      "number": 71
+    },
+    {
+      "slug": "rel-propio-25",
+      "title": "Activity among users with loss: +25 percentage points",
+      "title_es": "Activity among users with loss: +25 pp",
+      "number": 72
+    },
+    {
+      "number": 73,
+      "slug": "continuous-shift-grid",
+      "title": "Additional-loss comparisons with nearby observed losses: all increments and both models",
+      "title_es": "Additional-loss comparisons with nearby observed losses: all increments and both models"
+    },
+    {
+      "slug": "rel-weekly-method",
+      "title": "Weekly +15-percentage points contrasts: construction and uncertainty",
+      "title_es": "Weekly +15-pp contrasts: construction and uncertainty",
+      "number": 74
+    },
+    {
+      "slug": "rel-weekly-answers",
+      "title": "Weekly +15 percentage points among users with loss: answers",
+      "title_es": "Weekly +15 pp among users with loss: answers",
+      "number": 75
+    },
+    {
+      "slug": "rel-weekly-accepted-answers",
+      "title": "Weekly +15 percentage points among users with loss: accepted answers",
+      "title_es": "Weekly +15 pp among users with loss: accepted answers",
+      "number": 76
+    },
+    {
+      "slug": "rel-weekly-comments",
+      "title": "Weekly +15 percentage points among users with loss: comments",
+      "title_es": "Weekly +15 pp among users with loss: comments",
+      "number": 77
+    },
+    {
+      "slug": "contdid-identification",
+      "title": "Callaway et al.: continuous difference in changes with contdid",
+      "title_es": "Continuous DiD compares each dose with zero loss",
+      "number": 78
+    },
+    {
+      "slug": "contdid-code",
+      "title": "contdid: our call selects the Callaway and coauthors’ method estimator",
+      "title_es": "Implementación CCK del preprint",
+      "number": 79
+    },
+    {
+      "slug": "contdid-activity-level",
+      "title": "Activity: continuous difference in changes relative to zero loss",
+      "title_es": "Activity: continuous DiD relative to zero loss",
+      "number": 80
+    },
+    {
+      "slug": "contdid-activity-average",
+      "title": "Continuous difference in changes: changes in both groups",
+      "title_es": "Continuous DiD: changes in both groups",
+      "number": 81
+    },
+    {
+      "number": 82,
+      "slug": "method-cck-comparison",
+      "title": "Callaway et al. / contdid: the comparison",
+      "title_es": "Callaway et al. / contdid: the comparison"
+    },
+    {
+      "number": 83,
+      "slug": "continuous-cck-average-plot",
+      "title": "Continuous difference in changes: average effect relative to zero loss",
+      "title_es": "Continuous difference in changes: average effect relative to zero loss"
+    },
+    {
+      "number": 84,
+      "slug": "continuous-cck-changes-plot",
+      "title": "Group changes explain the continuous-difference in changes average",
+      "title_es": "Group changes explain the continuous-difference in changes average"
+    },
+    {
+      "number": 85,
+      "slug": "continuous-compare-results",
+      "title": "Different contrasts can have different signs",
+      "title_es": "Different contrasts can have different signs"
+    },
+    {
+      "number": 86,
+      "slug": "continuous-choice-main",
+      "title": "Preferred use for this study",
+      "title_es": "Preferred use for this study"
+    },
+    {
+      "number": 87,
+      "slug": "continuous-choice-checks",
+      "title": "What could change that preference?",
+      "title_es": "What could change that preference?"
+    },
+    {
+      "slug": "sec-2",
+      "title": "5 · Text and context",
+      "title_es": "Text and context: ±26 weeks",
+      "number": 88
+    },
+    {
+      "slug": "text-window-coverage",
+      "title": "Text coverage remains shorter after the event",
+      "title_es": "The raw comment files cover the full pre period",
+      "number": 89
+    },
+    {
+      "slug": "text-current-plan",
+      "title": "Text and context use their available window",
+      "title_es": "Text re-estimation follows the same comparison designs",
+      "number": 90
+    },
+    {
+      "slug": "cierre",
+      "title": "Findings from the ±26-week activity analysis",
+      "title_es": "Findings from the ±26-week activity analysis",
+      "number": 91
+    },
+    {
+      "slug": "apendice",
+      "title": "Appendix: ±26-week sensitivities",
+      "title_es": "Appendix: ±26-week sensitivities",
+      "number": 92
+    },
+    {
+      "number": 93,
+      "slug": "appendix-psm",
+      "title": "Appendix · Probability matching sensitivities",
+      "title_es": "Appendix · Probability matching sensitivities"
+    },
+    {
+      "slug": "activity-sensitivity-2",
+      "title": "Probability matching sensitivity: weekly total contributions",
+      "title_es": "Activity sensitivity: weekly total contributions",
+      "number": 94
+    },
+    {
+      "slug": "caliper-psm_no_reuse-2",
+      "title": "Probability matching without control reuse: activity adjustment 2",
+      "title_es": "PSM without control reuse: activity adjustment 2",
+      "number": 95
+    },
+    {
+      "slug": "activity-sensitivity-3",
+      "title": "Probability matching sensitivity: days with other contributions",
+      "title_es": "Activity sensitivity: days with other contributions",
+      "number": 96
+    },
+    {
+      "slug": "caliper-psm_no_reuse-3",
+      "title": "Probability matching without control reuse: activity adjustment 3",
+      "title_es": "PSM without control reuse: activity adjustment 3",
+      "number": 97
+    },
+    {
+      "slug": "caliper-weekly-psm_no_reuse-a_log",
+      "title": "Matching distances: answers · no control reuse",
+      "title_es": "Calipers: answers · no control reuse",
+      "number": 98
+    },
+    {
+      "slug": "caliper-weekly-psm_no_reuse-aa_log",
+      "title": "Matching distances: accepted answers · no control reuse",
+      "title_es": "Calipers: accepted answers · no control reuse",
+      "number": 99
+    },
+    {
+      "slug": "caliper-weekly-psm_no_reuse-c_log",
+      "title": "Matching distances: comments · no control reuse",
+      "title_es": "Calipers: comments · no control reuse",
+      "number": 100
+    },
+    {
+      "slug": "means-PSM-0-25-1:1",
+      "title": "Covariate means: Distance 0.25: no control reuse",
+      "title_es": "Covariate means: PSM 0.25: no reuse",
+      "number": 101
+    },
+    {
+      "slug": "means-PSM-0-30-1:1",
+      "title": "Covariate means: Distance 0.30: no control reuse",
+      "title_es": "Covariate means: PSM 0.30: no reuse",
+      "number": 102
+    },
+    {
+      "number": 103,
+      "slug": "supplement-psm-reuse",
+      "title": "Supplement · Probability matching with control reuse",
+      "title_es": "Supplement · Probability matching with control reuse"
+    },
+    {
+      "number": 104,
+      "slug": "psm-n-current-reuse",
+      "title": "Probability matching: complete sample sizes — with control reuse",
+      "title_es": "Probability matching: complete sample sizes — with control reuse"
+    },
+    {
+      "number": 105,
+      "slug": "psm-n-analysed-reuse",
+      "title": "Probability matching: users in the weekly-model input — with control reuse",
+      "title_es": "Probability matching: users in the weekly-model input — with control reuse"
+    },
+    {
+      "number": 106,
+      "slug": "supplement-reuse-caliper-table",
+      "title": "Probability matching matching distances: with control reuse",
+      "title_es": "Probability matching matching distances: with control reuse"
+    },
+    {
+      "number": 107,
+      "slug": "supplement-reuse-diagnostics",
+      "title": "Supplement: control reuse and maximum matching distance diagnostics",
+      "title_es": "Supplement: control reuse and maximum matching distance diagnostics"
+    },
+    {
+      "number": 108,
+      "slug": "psm-n-guide-ess",
+      "title": "Control reuse: why the adjusted count is lower",
+      "title_es": "Control reuse: why the adjusted count is lower"
+    },
+    {
+      "slug": "matching-means-replacement",
+      "title": "Covariate means: Distance 0.20: reuse",
+      "title_es": "Covariate means: PSM 0.20: reuse",
+      "number": 109
+    },
+    {
+      "slug": "psm-replacement-code",
+      "title": "Probability matching with replacement reuses eligible controls",
+      "title_es": "PSM con reemplazo: reutilización de controles",
+      "number": 110
+    },
+    {
+      "slug": "caliper-results-psm_reuse",
+      "title": "Maximum matching distance sensitivity: controls may be reused",
+      "title_es": "Caliper sensitivity: controls may be reused",
+      "number": 111
+    },
+    {
+      "number": 112,
+      "slug": "method-matched-effects",
+      "title": "How matching enters the outcome comparison",
+      "title_es": "How matching enters the outcome comparison"
+    },
+    {
+      "number": 113,
+      "slug": "caliper-effects-overview",
+      "title": "Maximum matching distance effects across both Probability matching strategies",
+      "title_es": "Maximum matching distance effects across both Probability matching strategies"
+    },
+    {
+      "slug": "caliper-psm_reuse-2",
+      "title": "Probability matching with control reuse: activity adjustment 2",
+      "title_es": "PSM with control reuse: activity adjustment 2",
+      "number": 114
+    },
+    {
+      "number": 115,
+      "slug": "caliper-effects-adjustment-2",
+      "title": "Matching distances with weekly volume controls",
+      "title_es": "Matching distances with weekly volume controls"
+    },
+    {
+      "slug": "caliper-psm_reuse-3",
+      "title": "Probability matching with control reuse: activity adjustment 3",
+      "title_es": "PSM with control reuse: activity adjustment 3",
+      "number": 116
+    },
+    {
+      "number": 117,
+      "slug": "caliper-effects-adjustment-3",
+      "title": "Matching distances with other-activity day controls",
+      "title_es": "Matching distances with other-activity day controls"
+    },
+    {
+      "slug": "caliper-weekly-psm_reuse-a_log",
+      "title": "Matching distances: answers · control reuse allowed",
+      "title_es": "Calipers: answers · control reuse allowed",
+      "number": 118
+    },
+    {
+      "slug": "caliper-weekly-psm_reuse-aa_log",
+      "title": "Matching distances: accepted answers · control reuse allowed",
+      "title_es": "Calipers: accepted answers · control reuse allowed",
+      "number": 119
+    },
+    {
+      "slug": "caliper-weekly-psm_reuse-c_log",
+      "title": "Matching distances: comments · control reuse allowed",
+      "title_es": "Calipers: comments · control reuse allowed",
+      "number": 120
+    },
+    {
+      "slug": "means-PSM-0-25-with-replacement",
+      "title": "Covariate means: Distance 0.25: reuse",
+      "title_es": "Covariate means: PSM 0.25: reuse",
+      "number": 121
+    },
+    {
+      "slug": "means-PSM-0-30-with-replacement",
+      "title": "Covariate means: Distance 0.30: reuse",
+      "title_es": "Covariate means: PSM 0.30: reuse",
+      "number": 122
+    },
+    {
+      "slug": "matching-outcome-means-a",
+      "title": "Observed weekly counts: answers",
+      "title_es": "Observed weekly counts: answers",
+      "number": 123
+    },
+    {
+      "slug": "matching-outcome-means-aa",
+      "title": "Observed weekly counts: accepted answers",
+      "title_es": "Observed weekly counts: accepted answers",
+      "number": 124
+    },
+    {
+      "number": 125,
+      "slug": "appendix-cem-current",
+      "title": "Supplement · Current history-range groups",
+      "title_es": "Supplement · Current history-range groups"
+    },
+    {
+      "number": 126,
+      "slug": "cem-range-boundaries",
+      "title": "Actual boundaries used to form history groups",
+      "title_es": "Actual boundaries used to form history groups"
+    },
+    {
+      "number": 127,
+      "slug": "method-new-cem",
+      "title": "How we constructed the new Matching by history ranges groups",
+      "title_es": "How we constructed the new Matching by history ranges groups"
+    },
+    {
+      "number": 128,
+      "slug": "cem-version-retention",
+      "title": "Wider history groups keep more treated users",
+      "title_es": "Wider history groups keep more treated users"
+    },
+    {
+      "number": 129,
+      "slug": "cem-n-guide-people",
+      "title": "Matching by history ranges: column definitions — people",
+      "title_es": "Matching by history ranges: column definitions — people"
+    },
+    {
+      "number": 130,
+      "slug": "cem-n-guide-observations",
+      "title": "Matching by history ranges: activity users and weekly rows",
+      "title_es": "Matching by history ranges: activity users and weekly rows"
+    },
+    {
+      "number": 131,
+      "slug": "cem-n-guide-ess",
+      "title": "Matching by history ranges: why the adjusted control count is lower",
+      "title_es": "Matching by history ranges: why the adjusted control count is lower"
+    },
+    {
+      "number": 132,
+      "slug": "cem-n-current",
+      "title": "Matching by history ranges: complete user counts — current designs",
+      "title_es": "Matching by history ranges: complete user counts — current designs"
+    },
+    {
+      "number": 133,
+      "slug": "cem-n-current-input",
+      "title": "Matching by history ranges: users in the weekly-model input",
+      "title_es": "Matching by history ranges: users in the weekly-model input"
+    },
+    {
+      "number": 134,
+      "slug": "cem-current-weekly-comments",
+      "title": "Current weekly comments: compare the three matching rules",
+      "title_es": "Current weekly comments: compare the three matching rules"
+    },
+    {
+      "number": 135,
+      "slug": "cem-current-weekly-answers",
+      "title": "Current weekly answers: compare matching rules",
+      "title_es": "Current weekly answers: compare matching rules"
+    },
+    {
+      "number": 136,
+      "slug": "cem-current-weekly-accepted",
+      "title": "Current weekly accepted answers: compare matching rules",
+      "title_es": "Current weekly accepted answers: compare matching rules"
+    },
+    {
+      "number": 137,
+      "slug": "cem-current-comment-changes",
+      "title": "Why comment estimates differ: changes in each group",
+      "title_es": "Why comment estimates differ: changes in each group"
+    },
+    {
+      "number": 138,
+      "slug": "appendix-cem",
+      "title": "Supplement · Earlier history-range groups",
+      "title_es": "Supplement · Earlier history-range groups"
+    },
+    {
+      "slug": "cem-strata-intuition",
+      "title": "Earlier groups: Matching by history ranges: exact matches on bands of prior history",
+      "title_es": "CEM: exact matches on bands of prior history",
+      "number": 139
+    },
+    {
+      "slug": "cem-weights-intuition",
+      "title": "Earlier groups: Matching by history ranges weights: make the groups comparable",
+      "title_es": "CEM weights: make the strata comparable",
+      "number": 140
+    },
+    {
+      "number": 141,
+      "slug": "cem-n-saved",
+      "title": "Earlier groups: Matching by history ranges: complete user counts — saved designs",
+      "title_es": "Earlier groups: Matching by history ranges: complete user counts — saved designs"
+    },
+    {
+      "number": 142,
+      "slug": "cem-n-analysed",
+      "title": "Earlier groups: Matching by history ranges: users in the weekly-model input",
+      "title_es": "Earlier groups: Matching by history ranges: users in the weekly-model input"
+    },
+    {
+      "slug": "matching-means-cem",
+      "title": "Earlier groups: Covariate means: Earlier: fixed history ranges",
+      "title_es": "Covariate means: CEM: fixed bands",
+      "number": 143
+    },
+    {
+      "slug": "matching-means-cem-empirical",
+      "title": "Earlier groups: Covariate means: Earlier: answer-count groups",
+      "title_es": "Covariate means: CEM: answer deciles",
+      "number": 144
+    },
+    {
+      "number": 145,
+      "slug": "cem-average-effects",
+      "title": "Earlier groups: Matching by history ranges: average effects in the saved designs",
+      "title_es": "Earlier groups: Matching by history ranges: average effects in the saved designs"
+    },
+    {
+      "slug": "cem-weekly-a_log",
+      "title": "Earlier groups: Weekly answers: Matching by history ranges comparisons",
+      "title_es": "Weekly answers: CEM comparisons",
+      "number": 146
+    },
+    {
+      "slug": "cem-weekly-aa_log",
+      "title": "Earlier groups: Weekly accepted answers: Matching by history ranges comparisons",
+      "title_es": "Weekly accepted answers: CEM comparisons",
+      "number": 147
+    },
+    {
+      "slug": "cem-weekly-c_log",
+      "title": "Earlier groups: Weekly comments: Matching by history ranges comparisons",
+      "title_es": "Weekly comments: CEM comparisons",
+      "number": 148
+    },
+    {
+      "number": 149,
+      "slug": "cem-average-adjusted-2",
+      "title": "Matching by history ranges average effects: activity adjustment 2",
+      "title_es": "Matching by history ranges average effects: activity adjustment 2"
+    },
+    {
+      "number": 150,
+      "slug": "cem-average-adjusted-3",
+      "title": "Matching by history ranges average effects: activity adjustment 3",
+      "title_es": "Matching by history ranges average effects: activity adjustment 3"
+    },
+    {
+      "slug": "cem-adjusted-a_log-2",
+      "title": "Matching by history ranges answers: activity adjustment 2",
+      "title_es": "CEM answers: activity adjustment 2",
+      "number": 151
+    },
+    {
+      "slug": "cem-adjusted-aa_log-2",
+      "title": "Matching by history ranges accepted answers: activity adjustment 2",
+      "title_es": "CEM accepted answers: activity adjustment 2",
+      "number": 152
+    },
+    {
+      "slug": "cem-adjusted-c_log-2",
+      "title": "Matching by history ranges comments: activity adjustment 2",
+      "title_es": "CEM comments: activity adjustment 2",
+      "number": 153
+    },
+    {
+      "slug": "cem-adjusted-a_log-3",
+      "title": "Matching by history ranges answers: activity adjustment 3",
+      "title_es": "CEM answers: activity adjustment 3",
+      "number": 154
+    },
+    {
+      "slug": "cem-adjusted-aa_log-3",
+      "title": "Matching by history ranges accepted answers: activity adjustment 3",
+      "title_es": "CEM accepted answers: activity adjustment 3",
+      "number": 155
+    },
+    {
+      "slug": "cem-adjusted-c_log-3",
+      "title": "Matching by history ranges comments: activity adjustment 3",
+      "title_es": "CEM comments: activity adjustment 3",
+      "number": 156
+    },
+    {
+      "slug": "cem-descriptive-a",
+      "title": "Observed counts with Matching by history ranges: answers",
+      "title_es": "Observed counts with CEM: answers",
+      "number": 157
+    },
+    {
+      "slug": "cem-descriptive-aa",
+      "title": "Observed counts with Matching by history ranges: accepted answers",
+      "title_es": "Observed counts with CEM: accepted answers",
+      "number": 158
+    },
+    {
+      "slug": "cem-descriptive-c",
+      "title": "Observed counts with Matching by history ranges: comments",
+      "title_es": "Observed counts with CEM: comments",
+      "number": 159
+    },
+    {
+      "number": 160,
+      "slug": "appendix-continuous",
+      "title": "Appendix · Continuous sensitivities",
+      "title_es": "Appendix · Continuous sensitivities"
+    },
+    {
+      "slug": "rel-raw-models-activity",
+      "title": "The original continuous models: model with smooth curves and linear",
+      "title_es": "The original continuous models: GAM and linear",
+      "number": 161
+    },
+    {
+      "slug": "contdid-activity-slope",
+      "title": "Continuous difference in changes slope: stronger assumptions are needed",
+      "title_es": "Continuous DiD slope: stronger assumptions are needed",
+      "number": 162
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "AI-generated topology illustration, visually checked",
+  "source": "/home/rober/.codex/generated_images/01a10dff-4940-7103-b175-0a39b4aaf91a/exec-aad99eea-7fba-40f5-be80-46737f3b2432.png",
+  "edges": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "highlighted_nodes": [
+    2,
+    3
+  ],
+  "one_step_walks": {
+    "2": 2,
+    "3": 2
+  },
+  "two_step_walks": {
+    "2": 3,
+    "3": 4
+  },
+  "purpose": "Pedagogical graph, not an observed village; count walks including returns."
+}
