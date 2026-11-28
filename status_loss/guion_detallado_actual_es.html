@@ -11,8 +11,8 @@
 <a href="#slide-8">8. Actividad y antigüedad antes de la política</a>
 <a href="#slide-9">9. De las contribuciones semanales al Herfindahl</a>
 <a href="#slide-10">10. Código del Herfindahl previo</a>
-<a href="#slide-11">11. Código del DiD con efectos fijos de usuario y semana</a>
-<a href="#slide-12">12. Antes del matching: DiD con efectos fijos</a>
+<a href="#slide-11">11. Código del DiD por grupo y semana sin emparejar</a>
+<a href="#slide-12">12. Antes del matching: promedio de las estimaciones posteriores</a>
 <a href="#slide-13">13. Respuestas por semana antes del matching</a>
 <a href="#slide-14">14. Respuestas aceptadas por semana antes del matching</a>
 <a href="#slide-15">15. Comentarios por semana antes del matching</a>
@@ -135,13 +135,13 @@
 </nav><main id="inicio"><h1>Guion detallado en español</h1><p>Presentación actual: 131 diapositivas, 91 principales y 40 de suplemento.</p>
 <p>Explicación oral, procedimiento, cifras de comprobación y fuentes. Los intervalos se muestran como estimación [límite inferior; límite superior]. Las cifras usan coma decimal y punto de miles.</p>
 <h3>Cómo usar este guion</h3><p>Este documento acompaña exactamente las 131 diapositivas actuales: 91 del cuerpo principal y 40 del suplemento. Cada entrada conserva el número, el título original y el enlace a la diapositiva. El párrafo de guion se puede decir en voz alta; los pasos amplían el procedimiento y las cifras permiten comprobar la lectura. No está pensado para leerlo íntegro en una exposición breve. El suplemento se prepara para responder preguntas, no para recitarlo completo.</p>
-<h3>Qué hemos estimado</h3><p>La primera figura describe las preguntas. Los modelos estiman respuestas, respuestas aceptadas y comentarios. El primer modelo usa efectos fijos de usuario y semana. El matching sin reutilización usa el Herfindahl previo y presenta siete calipers de 0,20 a 0,50.</p>
-<h3>Referencias y controles</h3><p>El DiD inicial usa efectos fijos y la curva semanal toma la semana -1 como referencia. El PSM y el CEM usan el mismo ajuste de grupo y semana. El promedio agrega las 26 semanas posteriores. Las curvas usan la semana -1 después del anuncio y bases consecutivas antes del anuncio. El Herfindahl es fijo por usuario y entra al formar los pares por probabilidad.</p>
+<h3>Qué hemos estimado</h3><p>La primera figura describe las preguntas. Los modelos estiman respuestas, respuestas aceptadas y comentarios. El primer modelo estima diferencias por grupo y semana sin emparejar. El matching sin reutilización usa el Herfindahl previo y presenta siete calipers de 0,20 a 0,50.</p>
+<h3>Referencias y controles</h3><p>El DiD inicial, el PSM y el CEM usan el mismo ajuste de grupo y semana. El promedio agrega las 26 semanas posteriores. Las curvas usan la semana -1 después del anuncio y bases consecutivas antes del anuncio. El Herfindahl es fijo por usuario y entra al formar los pares por probabilidad.</p>
 <h3>Qué hace el matching y qué no garantiza</h3><p>El PSM usa cinco resúmenes previos, incluido el Herfindahl. El emparejamiento por rangos conserva sus cuatro variables. La comparación por probabilidad busca cercanía conjunta dentro de límites; la comparación por rangos exige compartir cuatro categorías. No iguala automáticamente toda la trayectoria de actividad, ni características no medidas, ni la evolución que habría ocurrido sin política. Diferentes reglas conservan personas diferentes y pueden apuntar a efectos sobre poblaciones diferentes.</p>
 <h3>Personas, registros y actividad observada</h3><p>Hay 96.659 elegibles: 49.588 tratados y 47.071 controles. De ellos, 85.605 aportan al menos una semana activa y generan 452.116 registros semanales. Una semana con alguna contribución tiene una fila por persona; varias contribuciones no multiplican esa fila. Una semana sin ninguna contribución no se añade automáticamente. Los modelos continuos promedio requieren actividad observada antes y después, de modo que sus 34.450 usuarios no son el mismo conjunto que el panel semanal completo.</p>
 <h3>Qué significa la escala del resultado</h3><p>Los modelos principales explican el logaritmo de uno más el conteo semanal. No es el conteo bruto, ni el logaritmo del promedio de conteos, ni un porcentaje directo. En el caso de respuestas aceptadas, el código preserva el conteo original y usa como mínimo cero al transformarlo. Para explicar un efecto empiezo por el cambio de tratados menos el de controles en esa escala. No digo que un coeficiente de menos 0,069 sea una caída de 0,069 comentarios ni una reducción directa del 6,9 por ciento.</p>
 <h3>Un resultado relativo no dice si los tratados subieron o bajaron</h3><p>El signo sale de restar dos cambios. Tratados que suben 0,082 y controles que suben 0,151 producen menos 0,069. Tratados que bajan 0,058 y controles que bajan 0,103 producen aproximadamente más 0,045. En ambos ejemplos, la interpretación depende de la referencia y de los usuarios comparados. Por eso el guion abre la resta en lugar de identificar negativo con caída absoluta o positivo con aumento absoluto.</p>
-<h3>Qué significan las barras y los colores</h3><p>El significado del color depende de la figura. Puede distinguir grupos, referencias anteriores, formas de modelo o períodos; hay que leer la leyenda de cada gráfico. Un intervalo que incluye cero no demuestra igualdad exacta, y uno que lo excluye no prueba causalidad. El DiD con efectos fijos muestra intervalos puntuales. Las curvas semanales del PSM y del CEM tienen intervalos puntuales agrupados por usuario. Los incrementos continuos usan intervalos puntuales; el procedimiento continuo frente a cero distingue bandas de curvas e intervalos de promedios.</p>
+<h3>Qué significan las barras y los colores</h3><p>El significado del color depende de la figura. Puede distinguir grupos, referencias anteriores, formas de modelo o períodos; hay que leer la leyenda de cada gráfico. Un intervalo que incluye cero no demuestra igualdad exacta, y uno que lo excluye no prueba causalidad. Las curvas semanales antes del matching, del PSM y del CEM muestran intervalos analíticos puntuales. Los incrementos continuos usan intervalos puntuales; el procedimiento continuo frente a cero distingue bandas de curvas e intervalos de promedios.</p>
 <h3>Por qué no añadimos actividad semanal al resultado principal tras matching</h3><p>El matching usa mediciones anteriores al anuncio. El volumen de contribuciones y los días activos del modelo de resultados son de la misma semana que el resultado: también pueden responder a la reforma. El volumen contiene además preguntas, respuestas y comentarios. Condicionar por estas variables puede absorber parte del cambio que estudiamos y no conserva automáticamente la misma pregunta causal. Los modelos principales actuales posteriores al matching no las incluyen; las variantes adicionales están identificadas en el suplemento.</p>
 <h3>Cómo se decide la distancia y cómo se deciden los rangos</h3><p>La distancia original de 0,20 se compara con 0,25, 0,30, 0,35, 0,40, 0,45 y 0,50. La motivación bibliográfica sobre 0,20 corresponde al puntaje transformado y no establece un óptimo de nuestra regla conjunta. Los rangos actuales usan hasta cinco o diez grupos por característica, calculados sobre todos los elegibles mediante cuantiles de valores observados. Repeticiones se fusionan. Son sensibilidades del diseño: no se elige una configuración porque produzca el signo preferido.</p>
 <h3>Qué resume el conteo de controles ajustado por pesos</h3><p>Si cien controles tienen pesos iguales, su conteo ajustado es cien. Si unos pocos concentran el peso, el conteo ajustado cae aunque sigan existiendo cien personas. En el programa se calcula elevando al cuadrado la suma de los pesos y dividiendo por la suma de los pesos al cuadrado. Resume concentración antes de restringir actividad observada; no es el número real de controles, de registros ni la precisión exacta del modelo.</p>
@@ -244,58 +244,58 @@
 <li><a href="analysis_code/06_activity_models.R.html#L18232">text_analysis/code/06_activity_models.R: 18232-18241</a></li>
 <li><a href="analysis_code/03_build_activity_panel.R.html#L153">text_analysis/code/03_build_activity_panel.R: 153-155</a></li>
 <li><a href="analysis_code/index.html#prior-activity-construction-code">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-11"><h2>11. Código del DiD con efectos fijos de usuario y semana</h2>
-<p class="original">Título original: The original panel model and its weekly extension<br><a href="slides.html#/prior-activity-model-code">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>La primera llamada reproduce la fórmula histórica de plm para respuestas en el panel no balanceado. La segunda extiende esa estructura a un estudio de eventos en la muestra sin emparejar. El mismo modelo semanal se estima para respuestas, respuestas aceptadas y comentarios. La fórmula histórica de respuestas aceptadas incluía reputación semanal y cohorte. Los modelos actuales usan un lado derecho común.</p>
+<article id="slide-11"><h2>11. Código del DiD por grupo y semana sin emparejar</h2>
+<p class="original">Título original: Before matching: the group-time model<br><a href="slides.html#/prior-activity-model-code">Abrir esta diapositiva</a></p>
+<h3>Guion para explicarla</h3><p>El ajuste por grupo y semana es el mismo para la muestra sin emparejar, el matching por probabilidad y el matching por rangos. La muestra sin emparejar usa peso uno. La fórmula histórica de plm se conserva como referencia de efectos fijos.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Usar la misma referencia de 26 semanas previas para las comparaciones de actividad.</li><li>Leer la muestra y el ajuste de la figura antes de comparar los resultados.</li></ol>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
-<li><a href="analysis_code/06_original_twfe.R.html#L13">text_analysis/code/06_original_twfe.R: 13-33</a></li>
+<li><a href="analysis_code/06_matching_attgt.R.html#L9">text_analysis/code/06_matching_attgt.R: 9-20</a></li>
 <li><a href="analysis_code/index.html#prior-activity-model-code">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-12"><h2>12. Antes del matching: DiD con efectos fijos</h2>
-<p class="original">Título original: Before matching: differences in changes with two-way fixed effects<br><a href="slides.html#/original-event-study">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>En el panel sin emparejar, las estimaciones son +0,043 para respuestas, -0,0007 para respuestas aceptadas y -0,155 para comentarios. En el mismo panel, la fórmula original de plm para respuestas aceptadas con reputación semanal daba -0,0012. Quitar la reputación semanal apenas cambia esa estimación.</p>
-<h3>Procedimiento y lectura</h3><ol><li>Leer el coeficiente de la interacción tratado por período posterior y su intervalo.</li></ol>
-<h3>Cómo leer el gráfico</h3><p>Cada punto es el coeficiente de la interacción tratado por período posterior en un modelo con efectos fijos de usuario y semana.</p>
+<article id="slide-12"><h2>12. Antes del matching: promedio de las estimaciones posteriores</h2>
+<p class="original">Título original: Before matching: average of post-announcement estimates<br><a href="slides.html#/original-event-study">Abrir esta diapositiva</a></p>
+<h3>Guion para explicarla</h3><p>El DiD sin emparejar reproduce los tres descensos de la especificación histórica sin ajuste por actividad. Los intervalos actuales son analíticos. Las diferencias semanales previas son evidencia contra tendencias paralelas sin emparejar.</p>
+<h3>Procedimiento y lectura</h3><ol><li>Leer el promedio de las 26 estimaciones posteriores y su intervalo del 95 %.</li></ol>
+<h3>Cómo leer el gráfico</h3><p>Cada punto promedia las 26 estimaciones posteriores al anuncio del modelo por grupo y semana, con pesos unitarios antes de emparejar.</p>
 <h3>Efectos promedio sin matching</h3><table><thead><tr><th>Resultado</th><th>Especificación</th><th>Coeficiente e intervalo del 95%</th></tr></thead><tbody>
-<tr><td>Respuestas</td><td>Efectos fijos de usuario y semana</td><td>+0,043 [+0,027; +0,059]</td></tr>
-<tr><td>Respuestas aceptadas</td><td>Efectos fijos de usuario y semana</td><td>-0,001 [-0,012; +0,010]</td></tr>
-<tr><td>Comentarios</td><td>Efectos fijos de usuario y semana</td><td>-0,155 [-0,173; -0,138]</td></tr>
+<tr><td>Respuestas</td><td>DiD por grupo y semana</td><td>-0,045 [-0,070; -0,019]</td></tr>
+<tr><td>Respuestas aceptadas</td><td>DiD por grupo y semana</td><td>-0,066 [-0,084; -0,049]</td></tr>
+<tr><td>Comentarios</td><td>DiD por grupo y semana</td><td>-0,251 [-0,279; -0,222]</td></tr>
 </tbody></table>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
-<li><a href="analysis_code/06_original_twfe.R.html#L14">text_analysis/code/06_original_twfe.R: 14-30</a></li>
+<li><a href="analysis_code/06_matching_attgt.R.html#L9">text_analysis/code/06_matching_attgt.R: 9-20</a></li>
 <li><a href="analysis_code/index.html#original-event-study">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-13"><h2>13. Respuestas por semana antes del matching</h2>
 <p class="original">Título original: Before matching: weekly changes in answers<br><a href="slides.html#/activity-weekly-a-log">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>La extensión semanal compara la brecha entre tratados y controles de cada semana con la brecha de la última semana previa (-1). En la semana 26 el coeficiente es +0,072 en la escala log(1 + conteo). De los 26 intervalos posteriores, 12 excluyen cero. Son intervalos puntuales del 95 % agrupados por usuario.</p>
-<h3>Procedimiento y lectura</h3><ol><li>Usar la semana -1 como referencia y leer por separado las semanas previas y posteriores.</li></ol>
-<h3>Cómo leer el gráfico</h3><p>Cada punto compara la brecha entre tratados y controles con la de la semana -1. Las barras son intervalos puntuales agrupados por usuario.</p>
+<h3>Guion para explicarla</h3><p>Los 26 estimados posteriores de respuestas son negativos. En la semana 26 el estimado es -0,020 en log(1 + conteo).</p>
+<h3>Procedimiento y lectura</h3><ol><li>Leer las semanas previas como comparaciones consecutivas y las posteriores respecto de la semana -1.</li></ol>
+<h3>Cómo leer el gráfico</h3><p>Antes del anuncio, los puntos comparan semanas consecutivas. Después del anuncio, se usa la semana -1 como base. Las barras muestran intervalos puntuales.</p>
 <h3>Efectos promedio sin matching</h3><table><thead><tr><th>Resultado</th><th>Especificación</th><th>Coeficiente e intervalo del 95%</th></tr></thead><tbody>
-<tr><td>Respuestas</td><td>Efectos fijos de usuario y semana</td><td>+0,043 [+0,027; +0,059]</td></tr>
+<tr><td>Respuestas</td><td>DiD por grupo y semana</td><td>-0,045 [-0,070; -0,019]</td></tr>
 </tbody></table>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
-<li><a href="analysis_code/06_original_twfe.R.html#L14">text_analysis/code/06_original_twfe.R: 14-30</a></li>
+<li><a href="analysis_code/06_matching_attgt.R.html#L9">text_analysis/code/06_matching_attgt.R: 9-20</a></li>
 <li><a href="analysis_code/index.html#activity-weekly-a-log">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-14"><h2>14. Respuestas aceptadas por semana antes del matching</h2>
 <p class="original">Título original: Before matching: weekly changes in accepted answers<br><a href="slides.html#/activity-weekly-aa-log">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>La curva compara la brecha de cada semana con la brecha de la semana -1 usando efectos fijos de usuario y semana. En la semana 26 el coeficiente de respuestas aceptadas es +0,016. De los 26 intervalos puntuales posteriores, 0 excluyen cero.</p>
-<h3>Procedimiento y lectura</h3><ol><li>Usar la semana -1 como referencia y leer por separado las semanas previas y posteriores.</li></ol>
-<h3>Cómo leer el gráfico</h3><p>Cada punto compara la brecha entre tratados y controles con la de la semana -1. Las barras son intervalos puntuales agrupados por usuario.</p>
+<h3>Guion para explicarla</h3><p>Los 26 estimados posteriores de respuestas aceptadas son negativos. En la semana 26 el estimado es -0,064 en log(1 + conteo).</p>
+<h3>Procedimiento y lectura</h3><ol><li>Leer las semanas previas como comparaciones consecutivas y las posteriores respecto de la semana -1.</li></ol>
+<h3>Cómo leer el gráfico</h3><p>Antes del anuncio, los puntos comparan semanas consecutivas. Después del anuncio, se usa la semana -1 como base. Las barras muestran intervalos puntuales.</p>
 <h3>Efectos promedio sin matching</h3><table><thead><tr><th>Resultado</th><th>Especificación</th><th>Coeficiente e intervalo del 95%</th></tr></thead><tbody>
-<tr><td>Respuestas aceptadas</td><td>Efectos fijos de usuario y semana</td><td>-0,001 [-0,012; +0,010]</td></tr>
+<tr><td>Respuestas aceptadas</td><td>DiD por grupo y semana</td><td>-0,066 [-0,084; -0,049]</td></tr>
 </tbody></table>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
-<li><a href="analysis_code/06_original_twfe.R.html#L14">text_analysis/code/06_original_twfe.R: 14-30</a></li>
+<li><a href="analysis_code/06_matching_attgt.R.html#L9">text_analysis/code/06_matching_attgt.R: 9-20</a></li>
 <li><a href="analysis_code/index.html#activity-weekly-aa-log">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-15"><h2>15. Comentarios por semana antes del matching</h2>
 <p class="original">Título original: Before matching: weekly changes in comments<br><a href="slides.html#/activity-weekly-c-log">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>La extensión semanal compara la brecha entre tratados y controles de cada semana con la brecha de la última semana previa (-1). En la semana 26 el coeficiente es -0,185 en la escala log(1 + conteo). De los 26 intervalos posteriores, 26 excluyen cero. Son intervalos puntuales del 95 % agrupados por usuario.</p>
-<h3>Procedimiento y lectura</h3><ol><li>Usar la semana -1 como referencia y leer por separado las semanas previas y posteriores.</li></ol>
-<h3>Cómo leer el gráfico</h3><p>Cada punto compara la brecha entre tratados y controles con la de la semana -1. Las barras son intervalos puntuales agrupados por usuario.</p>
+<h3>Guion para explicarla</h3><p>Los 26 estimados posteriores de comentarios son negativos. En la semana 26 el estimado es -0,293 en log(1 + conteo).</p>
+<h3>Procedimiento y lectura</h3><ol><li>Leer las semanas previas como comparaciones consecutivas y las posteriores respecto de la semana -1.</li></ol>
+<h3>Cómo leer el gráfico</h3><p>Antes del anuncio, los puntos comparan semanas consecutivas. Después del anuncio, se usa la semana -1 como base. Las barras muestran intervalos puntuales.</p>
 <h3>Efectos promedio sin matching</h3><table><thead><tr><th>Resultado</th><th>Especificación</th><th>Coeficiente e intervalo del 95%</th></tr></thead><tbody>
-<tr><td>Comentarios</td><td>Efectos fijos de usuario y semana</td><td>-0,155 [-0,173; -0,138]</td></tr>
+<tr><td>Comentarios</td><td>DiD por grupo y semana</td><td>-0,251 [-0,279; -0,222]</td></tr>
 </tbody></table>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
-<li><a href="analysis_code/06_original_twfe.R.html#L14">text_analysis/code/06_original_twfe.R: 14-30</a></li>
+<li><a href="analysis_code/06_matching_attgt.R.html#L9">text_analysis/code/06_matching_attgt.R: 9-20</a></li>
 <li><a href="analysis_code/index.html#activity-weekly-c-log">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-16"><h2>16. Construir controles comparables mediante matching</h2>
 <p class="original">Título original: 2 · Propensity score matching<br><a href="slides.html#/sec-3">Abrir esta diapositiva</a></p>
@@ -615,7 +615,7 @@
 <li><a href="analysis_code/index.html#sec-5">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-48"><h2>48. Cómo se calcula la pérdida relativa de reputación</h2>
 <p class="original">Título original: How we calculate relative reputation loss<br><a href="slides.html#/continuous-dose-construction">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>Reconstruimos la penalización y la reputación previa desde los registros originales para 96.659 usuarios. Ambas coincidieron sin discrepancias. La dosis es la magnitud positiva de la penalización dividida por la reputación registrada antes del anuncio, con el ajuste de una unidad. En el panel de actividad, dosis positiva y tratamiento binario identifican exactamente a los mismos usuarios. Los dos modelos continuos usan esa misma dosis. La diferencia de fechas entre numerador y denominador es una decisión verificable y se prueba en una diapositiva posterior.</p>
+<h3>Guion para explicarla</h3><p>Reconstruimos la penalización y la reputación previa desde los registros originales para 96.659 usuarios. Ambas coincidieron sin discrepancias. La dosis es la magnitud positiva de la penalización dividida por la reputación registrada antes del anuncio, con el ajuste de una unidad. En el panel de actividad, dosis positiva y tratamiento binario identifican exactamente a los mismos usuarios. Los dos modelos continuos usan esa misma dosis. La diferencia de fechas entre numerador y denominador es una decisión verificable y se prueba en una diapositiva posterior. La escala con signo es el negativo de la magnitud de pérdida. El contraste de respuestas con 15 puntos más de pérdida se verificó para los mismos 18.438 usuarios con soporte. Dio +0,0117 en el modelo lineal y +0,0319 en el suave al reflejar los mismos puntos de la base del suavizado. El reajuste automático del suave en la escala con signo dio +0,0316. Estimar 15 puntos menos de pérdida desde la dosis observada implica nuevos valores de destino y requiere verificar el soporte.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Usar la misma referencia de 26 semanas previas para las comparaciones de actividad.</li><li>Leer la muestra y el ajuste de la figura antes de comparar los resultados.</li></ol>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/01_treatment.R.html#L68">text_analysis/code/01_treatment.R: 68-106</a></li>
