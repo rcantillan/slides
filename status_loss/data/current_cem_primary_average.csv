@@ -1,0 +1,13 @@
+design,outcome,specification,reference,task,estimate,std_error,users,rows,draws,control,p_pretrend,ci_low,ci_high
+CEM main,a_log,No activity control,All pre weeks: equal-week weighting,21,-0.0023799682389993,0.0156306361545892,58767,310059,1000,Intercept only,,-0.0330160151019941,0.0282560786239955
+CEM main,a_log,No activity control,Last pre week,22,-0.0341030961824874,0.0276292755990322,58767,310059,1000,Intercept only,,-0.0882564763565905,0.0200502839916157
+CEM main,aa_log,No activity control,All pre weeks: equal-week weighting,27,-0.00499163716354867,0.013138411101522,58767,310059,1000,Intercept only,,-0.0307429229225318,0.0207596485954345
+CEM main,aa_log,No activity control,Last pre week,28,-0.0130813562390062,0.0228762871646687,58767,310059,1000,Intercept only,,-0.0579188790817569,0.0317561666037445
+CEM main,c_log,No activity control,All pre weeks: equal-week weighting,33,-0.00588929937402483,0.019169915531002,58767,310059,1000,Intercept only,,-0.0434623338147888,0.0316837350667391
+CEM main,c_log,No activity control,Last pre week,34,0.0569443053384942,0.0325235089577194,58767,310059,1000,Intercept only,,-0.00680177221863581,0.120690382895624
+CEM empirical volume,a_log,No activity control,All pre weeks: equal-week weighting,3,-0.00647739667120484,0.0157302008930207,66550,353226,1000,Intercept only,,-0.0373085904215254,0.0243537970791158
+CEM empirical volume,a_log,No activity control,Last pre week,4,-0.0375590756870511,0.0246489703506269,66550,353226,1000,Intercept only,,-0.0858710575742799,0.0107529062001777
+CEM empirical volume,aa_log,No activity control,All pre weeks: equal-week weighting,9,-0.0136306400994428,0.0120526398134506,66550,353226,1000,Intercept only,,-0.037253814133806,0.00999253393492049
+CEM empirical volume,aa_log,No activity control,Last pre week,10,-0.0181961548123332,0.0195553506700768,66550,353226,1000,Intercept only,,-0.0565246421256837,0.0201323325010173
+CEM empirical volume,c_log,No activity control,All pre weeks: equal-week weighting,15,-0.0365743912177921,0.0180065906903419,66550,353226,1000,Intercept only,,-0.0718673089708622,-0.00128147346472192
+CEM empirical volume,c_log,No activity control,Last pre week,16,0.0262076027033223,0.028603182881642,66550,353226,1000,Intercept only,,-0.0298546357446959,0.0822698411513405

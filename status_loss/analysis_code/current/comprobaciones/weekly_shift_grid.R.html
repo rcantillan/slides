@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>comprobaciones/weekly_shift_grid.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>comprobaciones/weekly_shift_grid.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Extend the validated 26-week Lundberg &amp; Brand run to three weekly shifts.</span>
+<span id="L2"><a href="#L2">   2</a> # Run from the repository root. Optional arguments are output directory and worker count.</span>
+<span id="L3"><a href="#L3">   3</a> suppressPackageStartupMessages({</span>
+<span id="L4"><a href="#L4">   4</a>   library(data.table)</span>
+<span id="L5"><a href="#L5">   5</a>   library(mgcv)</span>
+<span id="L6"><a href="#L6">   6</a> })</span>
+<span id="L7"><a href="#L7">   7</a> setDTthreads(1L)</span>
+<span id="L8"><a href="#L8">   8</a> args &lt;- commandArgs(trailingOnly = TRUE)</span>
+<span id="L9"><a href="#L9">   9</a> output &lt;- if (length(args) &gt;= 1L) args[[1L]] else &quot;text_analysis/outputs/reviewed/continuous_weekly_shifts&quot;</span>
+<span id="L10"><a href="#L10">  10</a> workers &lt;- if (length(args) &gt;= 2L) as.integer(args[[2L]]) else 4L</span>
+<span id="L11"><a href="#L11">  11</a> stopifnot(!is.na(workers), workers &gt;= 1L)</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> index &lt;- jsonlite::fromJSON(&quot;text_analysis/presentation/data/full26_sources.json&quot;)</span>
+<span id="L14"><a href="#L14">  14</a> validated &lt;- index$shifts</span>
+<span id="L15"><a href="#L15">  15</a> manifest &lt;- readRDS(file.path(validated, &quot;manifest.rds&quot;))</span>
+<span id="L16"><a href="#L16">  16</a> prep &lt;- readRDS(file.path(validated, &quot;prepared.rds&quot;))</span>
+<span id="L17"><a href="#L17">  17</a> tasks &lt;- fread(file.path(validated, &quot;weekly_tasks.csv&quot;))</span>
+<span id="L18"><a href="#L18">  18</a> shifts &lt;- c(0.15, 0.20, 0.25)</span>
+<span id="L19"><a href="#L19">  19</a> stopifnot(file.exists(file.path(validated, &quot;VALIDATED&quot;)), prep$window_weeks == 26L,</span>
+<span id="L20"><a href="#L20">  20</a>           manifest$draws == 200L, manifest$shift == shifts[1L], nrow(tasks) == 156L)</span>
+<span id="L21"><a href="#L21">  21</a> source(&quot;text_analysis/code/comprobaciones/historical_shift_matrix_helpers.R&quot;)</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> # Recreate the saved run&#x27;s shared user-resampling weights in its original user order.</span>
+<span id="L24"><a href="#L24">  24</a> set.seed(manifest$seed)</span>
+<span id="L25"><a href="#L25">  25</a> boot &lt;- replicate(manifest$draws,</span>
+<span id="L26"><a href="#L26">  26</a>   tabulate(sample.int(length(prep$ids), replace = TRUE), nbins = length(prep$ids)))</span>
+<span id="L27"><a href="#L27">  27</a> input &lt;- prep$week_data$activity</span>
+<span id="L28"><a href="#L28">  28</a> dir.create(output, recursive = TRUE, showWarnings = FALSE)</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> estimate_task &lt;- function(i) {</span>
+<span id="L31"><a href="#L31">  31</a>   task &lt;- tasks[i]</span>
+<span id="L32"><a href="#L32">  32</a>   original &lt;- readRDS(file.path(validated, &quot;weekly&quot;, sprintf(&quot;task_%03d.rds&quot;, task$task)))</span>
+<span id="L33"><a href="#L33">  33</a>   set.seed(manifest$seed + task$task)</span>
+<span id="L34"><a href="#L34">  34</a>   data &lt;- input[t_week == task$t_week]</span>
+<span id="L35"><a href="#L35">  35</a>   outcome &lt;- task$outcome</span>
+<span id="L36"><a href="#L36">  36</a>   predictors &lt;- c(prep$covariates, paste0(&quot;base_&quot;, outcome))</span>
+<span id="L37"><a href="#L37">  37</a>   stopifnot(!anyDuplicated(data$user_id),</span>
+<span id="L38"><a href="#L38">  38</a>             all(complete.cases(data[, c(outcome, &quot;rel_loss&quot;, predictors), with = FALSE])),</span>
+<span id="L39"><a href="#L39">  39</a>             nrow(data) == original$est$training_users)</span>
+<span id="L40"><a href="#L40">  40</a>   formula &lt;- reformulate(c(&quot;s(rel_loss, k = 10)&quot;, paste0(&quot;s(&quot;, predictors, &quot;, k = 6)&quot;)), outcome)</span>
+<span id="L41"><a href="#L41">  41</a>   fit &lt;- bam(formula, data = data, method = &quot;fREML&quot;)</span>
+<span id="L42"><a href="#L42">  42</a>   target_rows &lt;- lapply(shifts, function(shift) which(data[[paste0(&quot;supported_&quot;, shift)]] &amp; data$rel_loss &gt; 0))</span>
+<span id="L43"><a href="#L43">  43</a>   stopifnot(all(lengths(target_rows) &gt; 0), length(target_rows[[1]]) == original$est$target_users)</span>
+<span id="L44"><a href="#L44">  44</a>   targets &lt;- lapply(target_rows, function(rows) data[rows])</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a>   basis &lt;- relative_basis(fit, data, targets[[1]], shifts[1])</span>
+<span id="L47"><a href="#L47">  47</a>   x_scale &lt;- sqrt(colMeans(predict(fit, data, type = &quot;lpmatrix&quot;)^2))</span>
+<span id="L48"><a href="#L48">  48</a>   x_scale[x_scale == 0] &lt;- 1</span>
+<span id="L49"><a href="#L49">  49</a>   contrasts &lt;- Map(function(target, shift) {</span>
+<span id="L50"><a href="#L50">  50</a>     shifted &lt;- copy(target)</span>
+<span id="L51"><a href="#L51">  51</a>     shifted[, rel_loss := rel_loss + shift]</span>
+<span id="L52"><a href="#L52">  52</a>     observed &lt;- predict(fit, target, type = &quot;lpmatrix&quot;)</span>
+<span id="L53"><a href="#L53">  53</a>     sweep(predict(fit, shifted, type = &quot;lpmatrix&quot;) - observed, 2, x_scale, &quot;/&quot;)</span>
+<span id="L54"><a href="#L54">  54</a>   }, targets, shifts)</span>
+<span id="L55"><a href="#L55">  55</a>   stopifnot(max(abs(contrasts[[1L]] - basis$K)) &lt; 1e-12)</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a>   # All three contrasts use the same fitted coefficients within each bootstrap draw.</span>
+<span id="L58"><a href="#L58">  58</a>   y &lt;- data[[outcome]]</span>
+<span id="L59"><a href="#L59">  59</a>   weights &lt;- boot[match(data$user_id, prep$ids), , drop = FALSE]</span>
+<span id="L60"><a href="#L60">  60</a>   draws &lt;- vapply(seq_len(manifest$draws), function(b) {</span>
+<span id="L61"><a href="#L61">  61</a>     w &lt;- weights[, b]</span>
+<span id="L62"><a href="#L62">  62</a>     beta &lt;- relative_coefficients(basis, y, w)</span>
+<span id="L63"><a href="#L63">  63</a>     vapply(seq_along(shifts), function(j)</span>
+<span id="L64"><a href="#L64">  64</a>       relative_target_mean(contrasts[[j]], beta, w[target_rows[[j]]]), numeric(1))</span>
+<span id="L65"><a href="#L65">  65</a>   }, numeric(length(shifts)))</span>
+<span id="L66"><a href="#L66">  66</a>   points &lt;- vapply(seq_along(shifts), function(j) {</span>
+<span id="L67"><a href="#L67">  67</a>     shifted &lt;- copy(targets[[j]])</span>
+<span id="L68"><a href="#L68">  68</a>     shifted[, rel_loss := rel_loss + shifts[j]]</span>
+<span id="L69"><a href="#L69">  69</a>     mean(predict(fit, shifted) - predict(fit, targets[[j]]))</span>
+<span id="L70"><a href="#L70">  70</a>   }, numeric(1))</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a>   # Reproduce the published +15 point and all 200 saved draws.</span>
+<span id="L73"><a href="#L73">  73</a>   point_error &lt;- abs(points[1L] - original$est$estimate)</span>
+<span id="L74"><a href="#L74">  74</a>   bootstrap_error &lt;- max(abs(draws[1L, ] - original$bootstrap))</span>
+<span id="L75"><a href="#L75">  75</a>   stopifnot(point_error &lt; 1e-7, bootstrap_error &lt; 1e-7)</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a>   # Check the new contrasts on an independent fixed-basis weighted QR refit.</span>
+<span id="L78"><a href="#L78">  78</a>   penalty &lt;- eigen(basis$P, symmetric = TRUE)</span>
+<span id="L79"><a href="#L79">  79</a>   penalty_root &lt;- diag(sqrt(pmax(penalty$values, 0))) %*% t(penalty$vectors)</span>
+<span id="L80"><a href="#L80">  80</a>   w &lt;- weights[, 1L]</span>
+<span id="L81"><a href="#L81">  81</a>   qr_beta &lt;- qr.solve(rbind(basis$X * sqrt(w), penalty_root),</span>
+<span id="L82"><a href="#L82">  82</a>                      c(y * sqrt(w), rep(0, ncol(basis$X))), tol = 1e-13)</span>
+<span id="L83"><a href="#L83">  83</a>   qr_contrasts &lt;- vapply(seq_along(shifts), function(j)</span>
+<span id="L84"><a href="#L84">  84</a>     relative_target_mean(contrasts[[j]], qr_beta, w[target_rows[[j]]]), numeric(1))</span>
+<span id="L85"><a href="#L85">  85</a>   qr_error &lt;- max(abs(draws[, 1L] - qr_contrasts))</span>
+<span id="L86"><a href="#L86">  86</a>   stopifnot(qr_error &lt; 1e-7)</span>
+<span id="L87"><a href="#L87">  87</a>   se &lt;- apply(draws, 1L, sd)</span>
+<span id="L88"><a href="#L88">  88</a>   result &lt;- copy(original$est[rep(1L, length(shifts))])</span>
+<span id="L89"><a href="#L89">  89</a>   result[, `:=`(shift = shifts, estimate = points, std_error = se,</span>
+<span id="L90"><a href="#L90">  90</a>                 ci_low = points - 1.96 * se, ci_high = points + 1.96 * se,</span>
+<span id="L91"><a href="#L91">  91</a>                 target_users = lengths(target_rows))]</span>
+<span id="L92"><a href="#L92">  92</a>   result[shift == shifts[1L], names(original$est) := as.list(original$est)]</span>
+<span id="L93"><a href="#L93">  93</a>   message(&quot;Validated &quot;, outcome, &quot; week &quot;, task$t_week)</span>
+<span id="L94"><a href="#L94">  94</a>   list(estimates = result, validation = data.table(task, point_error, bootstrap_error, qr_error))</span>
+<span id="L95"><a href="#L95">  95</a> }</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> results &lt;- parallel::mclapply(seq_len(nrow(tasks)), estimate_task, mc.cores = workers, mc.preschedule = FALSE)</span>
+<span id="L98"><a href="#L98">  98</a> if (any(vapply(results, inherits, logical(1), &quot;try-error&quot;))) {</span>
+<span id="L99"><a href="#L99">  99</a>   print(Filter(function(x) inherits(x, &quot;try-error&quot;), results))</span>
+<span id="L100"><a href="#L100"> 100</a>   stop(&quot;Weekly grid did not pass validation.&quot;)</span>
+<span id="L101"><a href="#L101"> 101</a> }</span>
+<span id="L102"><a href="#L102"> 102</a> estimates &lt;- rbindlist(lapply(results, &quot;[[&quot;, &quot;estimates&quot;))</span>
+<span id="L103"><a href="#L103"> 103</a> validation &lt;- rbindlist(lapply(results, &quot;[[&quot;, &quot;validation&quot;))</span>
+<span id="L104"><a href="#L104"> 104</a> setorder(estimates, outcome, shift, t_week)</span>
+<span id="L105"><a href="#L105"> 105</a> stopifnot(nrow(estimates) == 468L, !anyDuplicated(estimates[, .(outcome, shift, t_week)]),</span>
+<span id="L106"><a href="#L106"> 106</a>           all(is.finite(estimates$std_error)))</span>
+<span id="L107"><a href="#L107"> 107</a> fwrite(estimates, file.path(output, &quot;weekly_estimates.csv&quot;))</span>
+<span id="L108"><a href="#L108"> 108</a> fwrite(validation, file.path(output, &quot;weekly_validation.csv&quot;))</span></pre>

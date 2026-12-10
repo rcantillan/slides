@@ -1,0 +1,169 @@
+treated,t_week,panel,value
+0,-5,Valence,0.190133710395886
+0,8,Valence,0.189531070627162
+0,9,Valence,0.162102006771523
+0,11,Valence,0.163885533766001
+0,12,Valence,0.168662560579879
+0,-14,Valence,0.189614400611324
+0,3,Valence,0.176196143851566
+0,7,Valence,0.195825226098839
+0,-1,Valence,0.202928387256953
+0,6,Valence,0.163000940115329
+0,-4,Valence,0.179684699871524
+0,-9,Valence,0.186133543560883
+0,-2,Valence,0.166043837860328
+0,4,Valence,0.181653475577392
+1,-1,Valence,0.224934716648376
+1,1,Valence,0.219826042469722
+0,1,Valence,0.177604260650542
+0,5,Valence,0.166142377612321
+0,-13,Valence,0.168626054883659
+0,13,Valence,0.182702473844264
+1,7,Valence,0.227690370380236
+1,3,Valence,0.211567629839773
+1,11,Valence,0.215408298033132
+1,13,Valence,0.21167599941642
+1,-2,Valence,0.212672182234992
+1,5,Valence,0.212824645595262
+1,14,Valence,0.205045217931056
+1,-9,Valence,0.229674741872442
+1,6,Valence,0.225321657078818
+0,-7,Valence,0.154902992156623
+0,-3,Valence,0.201336499320428
+0,14,Valence,0.175217041483089
+0,-8,Valence,0.177976235148292
+0,-10,Valence,0.188602771856763
+1,-11,Valence,0.213981287529327
+1,-13,Valence,0.239102652868772
+1,2,Valence,0.226767714367636
+0,-6,Valence,0.189912235953862
+1,-14,Valence,0.222273409487835
+1,-3,Valence,0.217215644396487
+0,2,Valence,0.174783871655006
+0,-11,Valence,0.19793948901095
+1,-10,Valence,0.21651696027941
+1,-12,Valence,0.218719442194504
+1,-8,Valence,0.229515687330561
+1,-4,Valence,0.217587748442827
+1,9,Valence,0.229941347972848
+1,12,Valence,0.199410158231973
+1,-5,Valence,0.23066514815759
+0,-12,Valence,0.204895860476684
+1,-7,Valence,0.245351853288567
+1,-6,Valence,0.224325682279713
+1,4,Valence,0.214168957965083
+0,10,Valence,0.186303038716726
+1,8,Valence,0.206010582727579
+1,10,Valence,0.230286787805188
+0,-5,Positive share (pp),53.1987353510491
+0,8,Positive share (pp),52.8716504673776
+0,9,Positive share (pp),51.1670795286029
+0,11,Positive share (pp),50.6978302048539
+0,12,Positive share (pp),50.2559383922363
+0,-14,Positive share (pp),53.5345478588511
+0,3,Positive share (pp),52.5054143684102
+0,7,Positive share (pp),55.1579010276384
+0,-1,Positive share (pp),55.0325326149027
+0,6,Positive share (pp),51.4738288730057
+0,-4,Positive share (pp),52.2300457029908
+0,-9,Positive share (pp),53.1220410640488
+0,-2,Positive share (pp),50.2949998286903
+0,4,Positive share (pp),51.3220387246608
+1,-1,Positive share (pp),57.3241999454395
+1,1,Positive share (pp),57.1995520408738
+0,1,Positive share (pp),53.2536971398663
+0,5,Positive share (pp),49.4651074598573
+0,-13,Positive share (pp),51.7881698773788
+0,13,Positive share (pp),51.9941928496807
+1,7,Positive share (pp),56.9208049670497
+1,3,Positive share (pp),55.6986214002989
+1,11,Positive share (pp),55.7061171993209
+1,13,Positive share (pp),55.9522154497116
+1,-2,Positive share (pp),55.4742157234558
+1,5,Positive share (pp),55.7436729077343
+1,14,Positive share (pp),54.1986565773898
+1,-9,Positive share (pp),58.9660880883542
+1,6,Positive share (pp),56.9855367125258
+0,-7,Positive share (pp),49.621990593574
+0,-3,Positive share (pp),53.825299379159
+0,14,Positive share (pp),51.5656357786055
+0,-8,Positive share (pp),52.3047652478483
+0,-10,Positive share (pp),52.6871214084881
+1,-11,Positive share (pp),57.3805672458022
+1,-13,Positive share (pp),58.3438823632357
+1,2,Positive share (pp),57.5174540716373
+0,-6,Positive share (pp),54.5096397665362
+1,-14,Positive share (pp),56.9292511316307
+1,-3,Positive share (pp),55.4762798994496
+0,2,Positive share (pp),52.6932693307429
+0,-11,Positive share (pp),54.4653699672637
+1,-10,Positive share (pp),56.3678804709088
+1,-12,Positive share (pp),56.7284217512147
+1,-8,Positive share (pp),57.4063642153657
+1,-4,Positive share (pp),57.0194474845951
+1,9,Positive share (pp),56.5377804860929
+1,12,Positive share (pp),55.5352913515764
+1,-5,Positive share (pp),58.0773143599159
+0,-12,Positive share (pp),55.2348453223626
+1,-7,Positive share (pp),59.2291178277707
+1,-6,Positive share (pp),56.923761583407
+1,4,Positive share (pp),55.7121552201741
+0,10,Positive share (pp),53.3593930046727
+1,8,Positive share (pp),54.7491171666538
+1,10,Positive share (pp),57.4396298098421
+0,-5,Negative share (pp),20.9491432359636
+0,8,Negative share (pp),18.6347139365178
+0,9,Negative share (pp),22.0791668735089
+0,11,Negative share (pp),21.257484042665
+0,12,Negative share (pp),20.6427565081493
+0,-14,Negative share (pp),21.2157669247182
+0,3,Negative share (pp),20.9815173931186
+0,7,Negative share (pp),19.2346436169336
+0,-1,Negative share (pp),21.2913395388142
+0,6,Negative share (pp),21.4974300369585
+0,-4,Negative share (pp),19.578528494169
+0,-9,Negative share (pp),19.9073630634327
+0,-2,Negative share (pp),22.7881363743914
+0,4,Negative share (pp),18.7540852941359
+1,-1,Negative share (pp),18.7343464203612
+1,1,Negative share (pp),19.2883845126102
+0,1,Negative share (pp),21.0563807172565
+0,5,Negative share (pp),22.3435099739345
+0,-13,Negative share (pp),22.2692294426363
+0,13,Negative share (pp),20.8772920255862
+1,7,Negative share (pp),18.1628096657617
+1,3,Negative share (pp),19.9419146132482
+1,11,Negative share (pp),18.9957738365175
+1,13,Negative share (pp),20.1184863602543
+1,-2,Negative share (pp),20.805273826937
+1,5,Negative share (pp),20.0463805992037
+1,14,Negative share (pp),20.3147435346305
+1,-9,Negative share (pp),20.1795771224397
+1,6,Negative share (pp),18.9115168040944
+0,-7,Negative share (pp),21.7864958034125
+0,-3,Negative share (pp),18.7593695581418
+0,14,Negative share (pp),19.34612501025
+0,-8,Negative share (pp),21.0040768334087
+0,-10,Negative share (pp),20.1955283368007
+1,-11,Negative share (pp),19.1039986687393
+1,-13,Negative share (pp),17.7906317399962
+1,2,Negative share (pp),19.9106299515383
+0,-6,Negative share (pp),19.9924159967926
+1,-14,Negative share (pp),19.6595744879578
+1,-3,Negative share (pp),19.8727387125984
+0,2,Negative share (pp),20.7737631100644
+0,-11,Negative share (pp),19.4006067471032
+1,-10,Negative share (pp),20.2822504914805
+1,-12,Negative share (pp),19.0453605723966
+1,-8,Negative share (pp),19.6900076550055
+1,-4,Negative share (pp),20.8894512397585
+1,9,Negative share (pp),18.2082177069413
+1,12,Negative share (pp),20.3401451992267
+1,-5,Negative share (pp),20.0411502253656
+0,-12,Negative share (pp),17.3656620838191
+1,-7,Negative share (pp),18.594598319054
+1,-6,Negative share (pp),19.7356713685301
+1,4,Negative share (pp),20.4109624604032
+0,10,Negative share (pp),19.4525476037277
+1,8,Negative share (pp),19.6332815547337
+1,10,Negative share (pp),18.5308790106173

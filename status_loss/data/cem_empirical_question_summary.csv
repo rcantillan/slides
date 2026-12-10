@@ -1,0 +1,2 @@
+design,question_breaks,question_categories,treated_users,control_users,treated_retained_pct,matched_strata,control_effective_n,maximum_control_weight,maximum_absolute_smd
+CEM empirical questions,"-Inf, 2, 3, 5, 10, Inf",1; 2; 3-4; 5-9; 10+,7351,17831,14.8241510042752,575,1989.42607244773,24.2565637328255,0.0282069799041314

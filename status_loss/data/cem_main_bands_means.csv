@@ -1,0 +1,31 @@
+treated,covariate,value,design
+1,pre_comments,10.9264264264264,Previous bands + Herfindahl
+0,pre_comments,10.444291509532,Previous bands + Herfindahl
+1,n_answers_pre,16.9222651222651,Previous bands + Herfindahl
+0,n_answers_pre,17.5825608846368,Previous bands + Herfindahl
+1,reputation_pre,413.656928356928,Previous bands + Herfindahl
+0,reputation_pre,412.67139106898,Previous bands + Herfindahl
+1,tenure,29.1546539566774,Previous bands + Herfindahl
+0,tenure,28.9736623449508,Previous bands + Herfindahl
+1,prior_hhi,0.477354661658365,Previous bands + Herfindahl
+0,prior_hhi,0.481485473359779,Previous bands + Herfindahl
+1,pre_comments,11.5425163524432,Selected quantile bands + Herfindahl
+0,pre_comments,9.08578615325338,Selected quantile bands + Herfindahl
+1,n_answers_pre,16.5724958317302,Selected quantile bands + Herfindahl
+0,n_answers_pre,15.8676514476256,Selected quantile bands + Herfindahl
+1,reputation_pre,423.685552135437,Selected quantile bands + Herfindahl
+0,reputation_pre,378.421541853934,Selected quantile bands + Herfindahl
+1,tenure,27.7654561560717,Selected quantile bands + Herfindahl
+0,tenure,27.4519323668597,Selected quantile bands + Herfindahl
+1,prior_hhi,0.504027845253494,Selected quantile bands + Herfindahl
+0,prior_hhi,0.508518390494388,Selected quantile bands + Herfindahl
+1,pre_comments,11.4131295770438,Cluster-based bands + Herfindahl
+0,pre_comments,10.654400239592,Cluster-based bands + Herfindahl
+1,n_answers_pre,17.7747347182783,Cluster-based bands + Herfindahl
+0,n_answers_pre,17.8524161158473,Cluster-based bands + Herfindahl
+1,reputation_pre,442.566021521447,Cluster-based bands + Herfindahl
+0,reputation_pre,436.241101827397,Cluster-based bands + Herfindahl
+1,tenure,28.4052413178504,Cluster-based bands + Herfindahl
+0,tenure,28.2991337354363,Cluster-based bands + Herfindahl
+1,prior_hhi,0.489612297954582,Cluster-based bands + Herfindahl
+0,prior_hhi,0.493480336733929,Cluster-based bands + Herfindahl

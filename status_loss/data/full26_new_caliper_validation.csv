@@ -1,0 +1,25 @@
+design,outcome,specification,reference,task,direct,error
+PSM 0.10 1:1,a_log,No activity control,Last pre week,175,-0.101664108665379,-1.76247905159244e-15
+PSM 0.10 1:1,a_log,No activity control,All pre weeks: equal-week weighting,176,-0.0784278895372313,-8.24340595784179e-15
+PSM 0.10 1:1,aa_log,No activity control,Last pre week,181,-0.0332433120807024,1.31838984174237e-16
+PSM 0.10 1:1,aa_log,No activity control,All pre weeks: equal-week weighting,182,-0.0353464095676127,-2.94209101525667e-15
+PSM 0.10 1:1,c_log,No activity control,Last pre week,187,-0.0386238305921242,-5.82867087928207e-16
+PSM 0.10 1:1,c_log,No activity control,All pre weeks: equal-week weighting,188,-0.0362930394284769,-6.55031584528842e-15
+PSM 0.10 with replacement,a_log,No activity control,Last pre week,193,-0.0653878550557783,5.73152636462737e-15
+PSM 0.10 with replacement,a_log,No activity control,All pre weeks: equal-week weighting,194,-0.0277186761471963,4.20496970576778e-15
+PSM 0.10 with replacement,aa_log,No activity control,Last pre week,199,-0.0175878650575358,4.85722573273506e-17
+PSM 0.10 with replacement,aa_log,No activity control,All pre weeks: equal-week weighting,200,-0.00612512370264634,1.90819582357449e-15
+PSM 0.10 with replacement,c_log,No activity control,Last pre week,205,0.00941880293530961,9.99027249815043e-15
+PSM 0.10 with replacement,c_log,No activity control,All pre weeks: equal-week weighting,206,0.0159604053577074,4.3159920082303e-15
+PSM 0.15 1:1,a_log,No activity control,Last pre week,211,-0.0858155056242567,1.09634523681734e-15
+PSM 0.15 1:1,a_log,No activity control,All pre weeks: equal-week weighting,212,-0.0693690748398003,1.40859546249317e-14
+PSM 0.15 1:1,aa_log,No activity control,Last pre week,217,-0.0323117701703631,4.85722573273506e-16
+PSM 0.15 1:1,aa_log,No activity control,All pre weeks: equal-week weighting,218,-0.0356701866637301,-6.17561557447743e-15
+PSM 0.15 1:1,c_log,No activity control,Last pre week,223,-0.0439446404232545,3.51801920928097e-15
+PSM 0.15 1:1,c_log,No activity control,All pre weeks: equal-week weighting,224,-0.0486128058477848,5.38458166943201e-15
+PSM 0.15 with replacement,a_log,No activity control,Last pre week,229,-0.0601332326974146,7.02909952465802e-15
+PSM 0.15 with replacement,a_log,No activity control,All pre weeks: equal-week weighting,230,-0.014877197080538,3.82333054105288e-15
+PSM 0.15 with replacement,aa_log,No activity control,Last pre week,235,-0.0217846236356324,-1.14144804719274e-15
+PSM 0.15 with replacement,aa_log,No activity control,All pre weeks: equal-week weighting,236,0.000440682661867337,1.13103970633688e-15
+PSM 0.15 with replacement,c_log,No activity control,Last pre week,241,0.0266344678725267,8.18095591270662e-15
+PSM 0.15 with replacement,c_log,No activity control,All pre weeks: equal-week weighting,242,0.0154787391647274,1.54737334057131e-15

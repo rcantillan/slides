@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><title>texto/02_datos_y_descriptivos.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>texto/02_datos_y_descriptivos.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Ejecutar desde la raíz del repositorio. Archivo directo, sin intermediarios.</span>
+<span id="L2"><a href="#L2">   2</a> # Build text inputs once and describe them over the actual comment window.</span>
+<span id="L3"><a href="#L3">   3</a> # Keep raw text scores, the original control-pre standardization and the fixed Block A labels.</span>
+<span id="L4"><a href="#L4">   4</a> library(data.table)</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> # Set the folders for saved inputs and new descriptive outputs.</span>
+<span id="L7"><a href="#L7">   7</a> ROOT &lt;- normalizePath(&quot;.&quot;, mustWork = TRUE)</span>
+<span id="L8"><a href="#L8">   8</a> DATA_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span id="L9"><a href="#L9">   9</a> OUT_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;outputs&quot;, &quot;reviewed&quot;, &quot;text_descriptives&quot;)</span>
+<span id="L10"><a href="#L10">  10</a> dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> # Verify that scores were produced from the current comments and have not changed.</span>
+<span id="L13"><a href="#L13">  13</a> manifest &lt;- fread(file.path(DATA_DIR, &quot;text_score_manifest.csv&quot;))</span>
+<span id="L14"><a href="#L14">  14</a> for (i in seq_len(nrow(manifest))) {</span>
+<span id="L15"><a href="#L15">  15</a>   path &lt;- file.path(DATA_DIR, manifest$file[i])</span>
+<span id="L16"><a href="#L16">  16</a>   if (!file.exists(path) || unname(tools::md5sum(path)) != manifest$md5[i]) {</span>
+<span id="L17"><a href="#L17">  17</a>     stop(&quot;Text inputs have changed. Run 09_text_scores.py for the current comments before continuing.&quot;)</span>
+<span id="L18"><a href="#L18">  18</a>   }</span>
+<span id="L19"><a href="#L19">  19</a> }</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> # Read sentiment and emotion scores; each comment must occur once in both files.</span>
+<span id="L22"><a href="#L22">  22</a> comments &lt;- fread(file.path(DATA_DIR, &quot;comments_sentiment.csv&quot;))</span>
+<span id="L23"><a href="#L23">  23</a> emotions &lt;- fread(file.path(DATA_DIR, &quot;comments_emotions.csv&quot;))</span>
+<span id="L24"><a href="#L24">  24</a> stopifnot(!anyDuplicated(comments$comment_id), !anyDuplicated(emotions$comment_id),</span>
+<span id="L25"><a href="#L25">  25</a>           setequal(comments$comment_id, emotions$comment_id))</span>
+<span id="L26"><a href="#L26">  26</a> comments &lt;- merge(comments, emotions, by = &quot;comment_id&quot;)</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> # Define the existing VADER prevalence measures on their original scale.</span>
+<span id="L29"><a href="#L29">  29</a> comments[, vader_positive := as.integer(vader_compound &gt;= 0.05)]</span>
+<span id="L30"><a href="#L30">  30</a> comments[, vader_negative := as.integer(vader_compound &lt;= -0.05)]</span>
+<span id="L31"><a href="#L31">  31</a> comments[, vader_emotionality := 1 - vader_neu]</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> # Preserve the original length and non-negative log-score definitions.</span>
+<span id="L34"><a href="#L34">  34</a> comments[, log_body_len := log1p(body_len)]</span>
+<span id="L35"><a href="#L35">  35</a> comments[, log_score := log1p(pmax(score, 0))]</span>
+<span id="L36"><a href="#L36">  36</a> comments[, post := as.integer(period == &quot;post&quot;)]</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> # Define all raw GoEmotions measures and the three existing composites.</span>
+<span id="L39"><a href="#L39">  39</a> labels &lt;- c(&quot;admiration&quot;, &quot;amusement&quot;, &quot;anger&quot;, &quot;annoyance&quot;, &quot;approval&quot;, &quot;caring&quot;, &quot;confusion&quot;, &quot;curiosity&quot;,</span>
+<span id="L40"><a href="#L40">  40</a>             &quot;desire&quot;, &quot;disappointment&quot;, &quot;disapproval&quot;, &quot;disgust&quot;, &quot;embarrassment&quot;, &quot;excitement&quot;, &quot;fear&quot;,</span>
+<span id="L41"><a href="#L41">  41</a>             &quot;gratitude&quot;, &quot;grief&quot;, &quot;joy&quot;, &quot;love&quot;, &quot;nervousness&quot;, &quot;neutral&quot;, &quot;optimism&quot;, &quot;pride&quot;,</span>
+<span id="L42"><a href="#L42">  42</a>             &quot;realization&quot;, &quot;relief&quot;, &quot;remorse&quot;, &quot;sadness&quot;, &quot;surprise&quot;)</span>
+<span id="L43"><a href="#L43">  43</a> comments[, goe_positive_mean := positive_affect / 11]</span>
+<span id="L44"><a href="#L44">  44</a> comments[, goe_negative_mean := negative_affect / 10]</span>
+<span id="L45"><a href="#L45">  45</a> comments[, goe_hostility := (anger + annoyance) / 2]</span>
+<span id="L46"><a href="#L46">  46</a> emotion_variables &lt;- c(labels, &quot;goe_positive_mean&quot;, &quot;goe_negative_mean&quot;, &quot;goe_hostility&quot;)</span>
+<span id="L47"><a href="#L47">  47</a> block_a &lt;- c(&quot;neutral&quot;, &quot;gratitude&quot;, &quot;curiosity&quot;, &quot;confusion&quot;, &quot;approval&quot;, &quot;disapproval&quot;, &quot;admiration&quot;, &quot;disappointment&quot;)</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> # Standardize each emotion against control comments before the announcement.</span>
+<span id="L50"><a href="#L50">  50</a> # Retain the raw score as well; the reference is at comment level, not user-week level.</span>
+<span id="L51"><a href="#L51">  51</a> scaling_rows &lt;- list()</span>
+<span id="L52"><a href="#L52">  52</a> for (variable in emotion_variables) {</span>
+<span id="L53"><a href="#L53">  53</a>   reference_mean &lt;- comments[treated == 0 &amp; period == &quot;pre&quot;, mean(get(variable), na.rm = TRUE)]</span>
+<span id="L54"><a href="#L54">  54</a>   reference_sd &lt;- comments[treated == 0 &amp; period == &quot;pre&quot;, sd(get(variable), na.rm = TRUE)]</span>
+<span id="L55"><a href="#L55">  55</a>   stopifnot(is.finite(reference_sd), reference_sd &gt; 0)</span>
+<span id="L56"><a href="#L56">  56</a>   comments[, (paste0(&quot;z_&quot;, variable)) := (get(variable) - reference_mean) / reference_sd]</span>
+<span id="L57"><a href="#L57">  57</a>   scaling_rows[[length(scaling_rows) + 1L]] &lt;- data.table(variable = variable, reference_mean = reference_mean, reference_sd = reference_sd)</span>
+<span id="L58"><a href="#L58">  58</a> }</span>
+<span id="L59"><a href="#L59">  59</a> fwrite(rbindlist(scaling_rows), file.path(OUT_DIR, &quot;emotion_scaling.csv&quot;))</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> # Keep an explicit outcome dictionary; primary labels are not selected by significance.</span>
+<span id="L62"><a href="#L62">  62</a> dictionary &lt;- rbind(</span>
+<span id="L63"><a href="#L63">  63</a>   data.table(family = &quot;VADER&quot;, variable = c(&quot;vader_compound&quot;, &quot;vader_pos&quot;, &quot;vader_neg&quot;, &quot;vader_neu&quot;,</span>
+<span id="L64"><a href="#L64">  64</a>                                            &quot;vader_emotionality&quot;, &quot;vader_positive&quot;, &quot;vader_negative&quot;),</span>
+<span id="L65"><a href="#L65">  65</a>              primary = c(TRUE, FALSE, FALSE, FALSE, FALSE, TRUE, TRUE), csdid = TRUE),</span>
+<span id="L66"><a href="#L66">  66</a>   data.table(family = &quot;GoEmotions&quot;, variable = paste0(&quot;z_&quot;, emotion_variables),</span>
+<span id="L67"><a href="#L67">  67</a>              primary = emotion_variables %in% block_a, csdid = emotion_variables %in% block_a),</span>
+<span id="L68"><a href="#L68">  68</a>   data.table(family = &quot;NRC&quot;, variable = paste0(&quot;nrc_&quot;, c(&quot;anger&quot;, &quot;fear&quot;, &quot;anticipation&quot;, &quot;trust&quot;, &quot;surprise&quot;, &quot;sadness&quot;, &quot;joy&quot;, &quot;disgust&quot;)),</span>
+<span id="L69"><a href="#L69">  69</a>              primary = FALSE, csdid = FALSE),</span>
+<span id="L70"><a href="#L70">  70</a>   data.table(family = &quot;Quality&quot;, variable = c(&quot;score&quot;, &quot;log_score&quot;, &quot;body_len&quot;, &quot;log_body_len&quot;),</span>
+<span id="L71"><a href="#L71">  71</a>              primary = FALSE, csdid = FALSE))</span>
+<span id="L72"><a href="#L72">  72</a> fwrite(dictionary, file.path(DATA_DIR, &quot;text_outcomes.csv&quot;))</span>
+<span id="L73"><a href="#L73">  73</a> </span>
+<span id="L74"><a href="#L74">  74</a> # Build user-week text means without adding weeks with no observed comments.</span>
+<span id="L75"><a href="#L75">  75</a> text_panel &lt;- unique(comments[, .(user_id, t_week, treated)])</span>
+<span id="L76"><a href="#L76">  76</a> period_rows &lt;- list()</span>
+<span id="L77"><a href="#L77">  77</a> weekly_rows &lt;- list()</span>
+<span id="L78"><a href="#L78">  78</a> for (i in seq_len(nrow(dictionary))) {</span>
+<span id="L79"><a href="#L79">  79</a>   variable &lt;- dictionary$variable[i]</span>
+<span id="L80"><a href="#L80">  80</a>   means &lt;- comments[, .(value = mean(get(variable), na.rm = TRUE)), by = .(user_id, t_week)]</span>
+<span id="L81"><a href="#L81">  81</a>   setnames(means, &quot;value&quot;, variable)</span>
+<span id="L82"><a href="#L82">  82</a>   text_panel &lt;- merge(text_panel, means, by = c(&quot;user_id&quot;, &quot;t_week&quot;))</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a>   # Report both comment counts and author counts for each descriptive mean.</span>
+<span id="L85"><a href="#L85">  85</a>   period_rows[[i]] &lt;- comments[, .(variable = variable, mean = mean(get(variable), na.rm = TRUE),</span>
+<span id="L86"><a href="#L86">  86</a>                                    sd = sd(get(variable), na.rm = TRUE),</span>
+<span id="L87"><a href="#L87">  87</a>                                    n_comments = sum(!is.na(get(variable))), n_users = uniqueN(user_id)),</span>
+<span id="L88"><a href="#L88">  88</a>                                by = .(treated, period)]</span>
+<span id="L89"><a href="#L89">  89</a>   weekly_rows[[i]] &lt;- comments[, .(variable = variable, mean = mean(get(variable), na.rm = TRUE),</span>
+<span id="L90"><a href="#L90">  90</a>                                    n_comments = sum(!is.na(get(variable))), n_users = uniqueN(user_id)),</span>
+<span id="L91"><a href="#L91">  91</a>                                by = .(treated, t_week)]</span>
+<span id="L92"><a href="#L92">  92</a> }</span>
+<span id="L93"><a href="#L93">  93</a> </span>
+<span id="L94"><a href="#L94">  94</a> # Save one comment table and one user-week text panel for later models and context work.</span>
+<span id="L95"><a href="#L95">  95</a> saveRDS(comments, file.path(DATA_DIR, &quot;text_comments.rds&quot;))</span>
+<span id="L96"><a href="#L96">  96</a> saveRDS(text_panel[order(user_id, t_week)], file.path(DATA_DIR, &quot;text_panel.rds&quot;))</span>
+<span id="L97"><a href="#L97">  97</a> fwrite(rbindlist(period_rows), file.path(OUT_DIR, &quot;period.csv&quot;))</span>
+<span id="L98"><a href="#L98">  98</a> fwrite(rbindlist(weekly_rows), file.path(OUT_DIR, &quot;weekly.csv&quot;))</span>
+<span id="L99"><a href="#L99">  99</a> </span>
+<span id="L100"><a href="#L100"> 100</a> # Preserve the observed comment coverage; do not impose the activity window on text.</span>
+<span id="L101"><a href="#L101"> 101</a> coverage &lt;- fread(file.path(DATA_DIR, &quot;comments_window_coverage.csv&quot;))</span>
+<span id="L102"><a href="#L102"> 102</a> fwrite(coverage, file.path(OUT_DIR, &quot;comment_coverage.csv&quot;))</span></pre>

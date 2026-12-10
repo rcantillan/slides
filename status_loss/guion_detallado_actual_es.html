@@ -48,7 +48,7 @@
 <a href="#slide-45">45. Comentarios por semana según regla de emparejamiento</a>
 <a href="#slide-46">46. Por qué cambia el signo en comentarios</a>
 <a href="#slide-47">47. Dos preguntas sobre la magnitud de la pérdida</a>
-<a href="#slide-48">48. Cómo se calcula la pérdida relativa de reputación</a>
+<a href="#slide-48">48. Cómo se calcula el cambio relativo de reputación</a>
 <a href="#slide-49">49. Dónde se concentran las pérdidas observadas</a>
 <a href="#slide-50">50. Cambios observados en respuestas por tramo de pérdida</a>
 <a href="#slide-51">51. Dos intervenciones diferentes</a>
@@ -68,16 +68,16 @@
 <a href="#slide-65">65. Por qué disminuye la población al exigir aumentos mayores</a>
 <a href="#slide-66">66. Procedimiento completo de pérdida adicional</a>
 <a href="#slide-67">67. Ver la pérdida de cobertura al aumentar el incremento</a>
-<a href="#slide-68">68. Comparación principal con +15 puntos</a>
-<a href="#slide-69">69. Sensibilidad a +20 puntos</a>
-<a href="#slide-70">70. Sensibilidad a +25 puntos</a>
-<a href="#slide-71">71. Efectos medios de +15, +20 y +25 puntos</a>
+<a href="#slide-68">68. Comparación principal con -15 puntos</a>
+<a href="#slide-69">69. Sensibilidad a -20 puntos</a>
+<a href="#slide-70">70. Sensibilidad a -25 puntos</a>
+<a href="#slide-71">71. Contrastes medios a -15, -20 y -25 puntos</a>
 <a href="#slide-72">72. Sensibilidad al corte temporal del cálculo de la pérdida</a>
 <a href="#slide-73">73. Por qué difieren la comparación contra cero y el PSM</a>
 <a href="#slide-74">74. Cómo se estiman las trayectorias semanales</a>
-<a href="#slide-75">75. Respuestas por semana con +15, +20 y +25 puntos</a>
-<a href="#slide-76">76. Respuestas aceptadas por semana con +15, +20 y +25 puntos</a>
-<a href="#slide-77">77. Comentarios por semana con +15, +20 y +25 puntos</a>
+<a href="#slide-75">75. Respuestas por semana con -15, -20 y -25 puntos</a>
+<a href="#slide-76">76. Respuestas aceptadas por semana con -15, -20 y -25 puntos</a>
+<a href="#slide-77">77. Comentarios por semana con -15, -20 y -25 puntos</a>
 <a href="#slide-78">78. Comparar pérdida observada con pérdida cero</a>
 <a href="#slide-79">79. Cómo llamamos al procedimiento continuo</a>
 <a href="#slide-80">80. Cambio promedio respecto del grupo sin pérdida</a>
@@ -130,17 +130,19 @@
 <a href="#slide-127">127. Conteos semanales observados con pesos anteriores</a>
 <a href="#slide-128">128. Conteos semanales observados con pesos anteriores</a>
 <a href="#slide-129">129. Sensibilidades del tratamiento continuo</a>
-<a href="#slide-130">130. Comparación de los modelos para +15, +20 y +25 puntos</a>
-<a href="#slide-131">131. Cómo varía la curva por punto de pérdida</a>
-</nav><main id="inicio"><h1>Guion detallado en español</h1><p>Presentación actual: 131 diapositivas, 91 principales y 40 de suplemento.</p>
+<a href="#slide-130">130. Comparación de los modelos para -15, -20 y -25 puntos</a>
+<a href="#slide-131">131. Cómo varía la curva por punto de cambio de reputación</a>
+<a href="#slide-132">132. ¿Qué habría pasado con una pérdida menor?</a>
+</nav><main id="inicio"><h1>Guion detallado en español</h1><p>Presentación actual: 132 diapositivas, 91 principales y 41 de suplemento.</p>
 <p>Explicación oral, procedimiento, cifras de comprobación y fuentes. Los intervalos se muestran como estimación [límite inferior; límite superior]. Las cifras usan coma decimal y punto de miles.</p>
-<h3>Cómo usar este guion</h3><p>Este documento acompaña exactamente las 131 diapositivas actuales: 91 del cuerpo principal y 40 del suplemento. Cada entrada conserva el número, el título original y el enlace a la diapositiva. El párrafo de guion se puede decir en voz alta; los pasos amplían el procedimiento y las cifras permiten comprobar la lectura. No está pensado para leerlo íntegro en una exposición breve. El suplemento se prepara para responder preguntas, no para recitarlo completo.</p>
+<h3>Cómo usar este guion</h3><p>Este documento acompaña exactamente las 132 diapositivas actuales: 91 del cuerpo principal y 41 del suplemento. Cada entrada conserva el número, el título original y el enlace a la diapositiva. El párrafo de guion se puede decir en voz alta; los pasos amplían el procedimiento y las cifras permiten comprobar la lectura. No está pensado para leerlo íntegro en una exposición breve. El suplemento se prepara para responder preguntas, no para recitarlo completo.</p>
 <h3>Qué hemos estimado</h3><p>La primera figura describe las preguntas. Los modelos estiman respuestas, respuestas aceptadas y comentarios. El primer modelo estima diferencias por grupo y semana sin emparejar. El matching sin reutilización usa el Herfindahl previo y presenta siete calipers de 0,20 a 0,50.</p>
 <h3>Referencias y controles</h3><p>El DiD inicial, el PSM y el CEM usan el mismo ajuste de grupo y semana. El promedio agrega las 26 semanas posteriores. Las curvas usan la semana -1 después del anuncio y bases consecutivas antes del anuncio. El Herfindahl es fijo por usuario y entra al formar los pares por probabilidad.</p>
 <h3>Qué hace el matching y qué no garantiza</h3><p>El PSM usa cinco resúmenes previos, incluido el Herfindahl. El emparejamiento por rangos conserva sus cuatro variables. La comparación por probabilidad busca cercanía conjunta dentro de límites; la comparación por rangos exige compartir cuatro categorías. No iguala automáticamente toda la trayectoria de actividad, ni características no medidas, ni la evolución que habría ocurrido sin política. Diferentes reglas conservan personas diferentes y pueden apuntar a efectos sobre poblaciones diferentes.</p>
 <h3>Personas, registros y actividad observada</h3><p>Hay 96.659 elegibles: 49.588 tratados y 47.071 controles. De ellos, 85.605 aportan al menos una semana activa y generan 452.116 registros semanales. Una semana con alguna contribución tiene una fila por persona; varias contribuciones no multiplican esa fila. Una semana sin ninguna contribución no se añade automáticamente. Los modelos continuos promedio requieren actividad observada antes y después, de modo que sus 34.450 usuarios no son el mismo conjunto que el panel semanal completo.</p>
 <h3>Qué significa la escala del resultado</h3><p>Los modelos principales explican el logaritmo de uno más el conteo semanal. No es el conteo bruto, ni el logaritmo del promedio de conteos, ni un porcentaje directo. En el caso de respuestas aceptadas, el código preserva el conteo original y usa como mínimo cero al transformarlo. Para explicar un efecto empiezo por el cambio de tratados menos el de controles en esa escala. No digo que un coeficiente de menos 0,069 sea una caída de 0,069 comentarios ni una reducción directa del 6,9 por ciento.</p>
 <h3>Un resultado relativo no dice si los tratados subieron o bajaron</h3><p>El signo sale de restar dos cambios. Tratados que suben 0,082 y controles que suben 0,151 producen menos 0,069. Tratados que bajan 0,058 y controles que bajan 0,103 producen aproximadamente más 0,045. En ambos ejemplos, la interpretación depende de la referencia y de los usuarios comparados. Por eso el guion abre la resta en lugar de identificar negativo con caída absoluta o positivo con aumento absoluto.</p>
+<h3>Escala del tratamiento continuo</h3><p>Los gráficos muestran cambio relativo de reputación: -15 puntos porcentuales equivale a 15 puntos adicionales de pérdida. La pendiente se lee por punto porcentual de cambio de reputación.</p>
 <h3>Qué significan las barras y los colores</h3><p>El significado del color depende de la figura. Puede distinguir grupos, referencias anteriores, formas de modelo o períodos; hay que leer la leyenda de cada gráfico. Un intervalo que incluye cero no demuestra igualdad exacta, y uno que lo excluye no prueba causalidad. Las curvas semanales antes del matching, del PSM y del CEM muestran intervalos analíticos puntuales. Los incrementos continuos usan intervalos puntuales; el procedimiento continuo frente a cero distingue bandas de curvas e intervalos de promedios.</p>
 <h3>Por qué no añadimos actividad semanal al resultado principal tras matching</h3><p>El matching usa mediciones anteriores al anuncio. El volumen de contribuciones y los días activos del modelo de resultados son de la misma semana que el resultado: también pueden responder a la reforma. El volumen contiene además preguntas, respuestas y comentarios. Condicionar por estas variables puede absorber parte del cambio que estudiamos y no conserva automáticamente la misma pregunta causal. Los modelos principales actuales posteriores al matching no las incluyen; las variantes adicionales están identificadas en el suplemento.</p>
 <h3>Cómo se decide la distancia y cómo se deciden los rangos</h3><p>La distancia original de 0,20 se compara con 0,25, 0,30, 0,35, 0,40, 0,45 y 0,50. La motivación bibliográfica sobre 0,20 corresponde al puntaje transformado y no establece un óptimo de nuestra regla conjunta. Los rangos actuales usan hasta cinco o diez grupos por característica, calculados sobre todos los elegibles mediante cuantiles de valores observados. Repeticiones se fusionan. Son sensibilidades del diseño: no se elige una configuración porque produzca el signo preferido.</p>
@@ -613,8 +615,8 @@
 <li><a href="analysis_code/08_continuous_did.R.html#L48">text_analysis/code/08_continuous_did.R: 48-103</a></li>
 <li><a href="analysis_code/06_activity_models.R.html#L2202">text_analysis/code/06_activity_models.R: 2202-2282</a></li>
 <li><a href="analysis_code/index.html#sec-5">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-48"><h2>48. Cómo se calcula la pérdida relativa de reputación</h2>
-<p class="original">Título original: How we calculate relative reputation loss<br><a href="slides.html#/continuous-dose-construction">Abrir esta diapositiva</a></p>
+<article id="slide-48"><h2>48. Cómo se calcula el cambio relativo de reputación</h2>
+<p class="original">Título original: How we calculate relative reputation change<br><a href="slides.html#/continuous-dose-construction">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Reconstruimos la penalización y la reputación previa desde los registros originales para 96.659 usuarios. Ambas coincidieron sin discrepancias. La dosis es la magnitud positiva de la penalización dividida por la reputación registrada antes del anuncio, con el ajuste de una unidad. En el panel de actividad, dosis positiva y tratamiento binario identifican exactamente a los mismos usuarios. Los dos modelos continuos usan esa misma dosis. La diferencia de fechas entre numerador y denominador es una decisión verificable y se prueba en una diapositiva posterior. La escala con signo es el negativo de la magnitud de pérdida. El contraste de respuestas con 15 puntos más de pérdida se verificó para los mismos 18.438 usuarios con soporte. Dio +0,0117 en el modelo lineal y +0,0319 en el suave al reflejar los mismos puntos de la base del suavizado. El reajuste automático del suave en la escala con signo dio +0,0316. Estimar 15 puntos menos de pérdida desde la dosis observada implica nuevos valores de destino y requiere verificar el soporte.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Usar la misma referencia de 26 semanas previas para las comparaciones de actividad.</li><li>Leer la muestra y el ajuste de la figura antes de comparar los resultados.</li></ol>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
@@ -777,12 +779,12 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> Las barras son conteos de cobertura, sin estimaciones de actividad.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#continuous-support-grid">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-68"><h2>68. Comparación principal con +15 puntos</h2>
-<p class="original">Título original: Main estimate at +15 points of loss<br><a href="slides.html#/rel-actividad">Abrir esta diapositiva</a></p>
+<article id="slide-68"><h2>68. Comparación principal con -15 puntos</h2>
+<p class="original">Título original: Main estimate at -15 points of additional reputation change<br><a href="slides.html#/rel-actividad">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>El +15 indica que aumentamos la magnitud de la pérdida. Con 100 puntos de referencia, pasar de perder 10 a perder 25 se escribe de 0,10 a 0,25 en el modelo. Los puntos del gráfico tienen otro signo: muestran la predicción del cambio de actividad con mayor pérdida menos la predicción con la pérdida observada. Por ejemplo, si el cambio pronosticado pasa de -0,10 a -0,07, el contraste es +0,03 y la actividad cae en ambos escenarios. Entre los 18.438 usuarios con soporte, ambos intervalos de respuestas quedan por encima de cero. Para respuestas aceptadas, solo el intervalo del modelo suave queda por encima de cero. En comentarios, el suave queda cerca de cero y el lineal estima -0,055. La escala es log(1 + conteo semanal).</p>
 <h3>Procedimiento y lectura</h3><ol><li>Comparar ambos símbolos dentro de cada resultado. Ver si cada intervalo incluye cero.</li></ol>
 <h3>Cómo leer el gráfico</h3><p>Cada punto mide cuánto cambia la predicción del cambio pre/post al sumar el incremento indicado a la pérdida observada.</p>
-<h3>+15 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
+<h3>-15 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,032 [+0,023; +0,041]</td><td>+0,012 [+0,002; +0,021]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,013 [+0,008; +0,017]</td><td>+0,005 [-0,000; +0,010]</td></tr>
 <tr><td>Comentarios</td><td>+0,000 [-0,013; +0,013]</td><td>-0,055 [-0,067; -0,043]</td></tr>
@@ -790,12 +792,12 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> El contraste se refiere a pérdida adicional desde la pérdida observada de cada usuario.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-actividad">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-69"><h2>69. Sensibilidad a +20 puntos</h2>
-<p class="original">Título original: Both models at +20 points of loss<br><a href="slides.html#/rel-sensibilidad-20">Abrir esta diapositiva</a></p>
+<article id="slide-69"><h2>69. Sensibilidad a -20 puntos</h2>
+<p class="original">Título original: Both models at -20 points of additional reputation change<br><a href="slides.html#/rel-sensibilidad-20">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>El contraste de +20 puntos representa a 15.302 usuarios con soporte en ambos modelos. El suave estima contrastes positivos en respuestas y aceptadas. En el lineal, ambos intervalos incluyen cero. En comentarios, el suave queda cerca de cero y el lineal estima -0,076. Las cifras están en log(1 + conteo semanal).</p>
 <h3>Procedimiento y lectura</h3><ol><li>Comparar ambos símbolos dentro de cada resultado. Ver si cada intervalo incluye cero.</li></ol>
 <h3>Cómo leer el gráfico</h3><p>Cada punto mide cuánto cambia la predicción del cambio pre/post al sumar el incremento indicado a la pérdida observada.</p>
-<h3>+20 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
+<h3>-20 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,050 [+0,039; +0,061]</td><td>+0,009 [-0,005; +0,023]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,019 [+0,014; +0,025]</td><td>+0,005 [-0,003; +0,013]</td></tr>
 <tr><td>Comentarios</td><td>-0,001 [-0,017; +0,015]</td><td>-0,076 [-0,093; -0,059]</td></tr>
@@ -803,12 +805,12 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> El contraste se refiere a pérdida adicional desde la pérdida observada de cada usuario.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-sensibilidad-20">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-70"><h2>70. Sensibilidad a +25 puntos</h2>
-<p class="original">Título original: Both models at +25 points of loss<br><a href="slides.html#/rel-propio-25">Abrir esta diapositiva</a></p>
+<article id="slide-70"><h2>70. Sensibilidad a -25 puntos</h2>
+<p class="original">Título original: Both models at -25 points of additional reputation change<br><a href="slides.html#/rel-propio-25">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>El contraste de +25 puntos representa a 12.333 usuarios con soporte en ambos modelos. El suave estima +0,075 en respuestas y +0,028 en aceptadas, con intervalos positivos. En el lineal, los dos intervalos incluyen cero. Para comentarios, el suave estima -0,003, con un intervalo que incluye cero. El lineal estima -0,099, con un intervalo del 95 % de -0,122 a -0,076. Las cifras están en log(1 + conteo semanal).</p>
 <h3>Procedimiento y lectura</h3><ol><li>Comparar ambos símbolos dentro de cada resultado. Ver si cada intervalo incluye cero.</li></ol>
 <h3>Cómo leer el gráfico</h3><p>Cada punto mide cuánto cambia la predicción del cambio pre/post al sumar el incremento indicado a la pérdida observada.</p>
-<h3>+25 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
+<h3>-25 puntos porcentuales e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>Suave aditivo</th><th>Lineal con interacciones</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,075 [+0,063; +0,087]</td><td>+0,003 [-0,016; +0,022]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,028 [+0,021; +0,035]</td><td>+0,004 [-0,006; +0,014]</td></tr>
 <tr><td>Comentarios</td><td>-0,003 [-0,022; +0,015]</td><td>-0,099 [-0,122; -0,076]</td></tr>
@@ -816,12 +818,12 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> El contraste se refiere a pérdida adicional desde la pérdida observada de cada usuario.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-propio-25">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-71"><h2>71. Efectos medios de +15, +20 y +25 puntos</h2>
+<article id="slide-71"><h2>71. Contrastes medios a -15, -20 y -25 puntos</h2>
 <p class="original">Título original: Two models with the same four prior variables<br><a href="slides.html#/continuous-shift-grid">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>En respuestas, el modelo suave predice una caída de -0,0725 con la pérdida observada y de -0,0406 con 15 puntos más de pérdida para los mismos perfiles. La segunda caída es menor y la resta da +0,0319. En el PSM 0,30, respecto de la semana -1, el grupo con pérdida sube +0,0721 y sus controles sin pérdida suben +0,1367. El aumento es menor entre los tratados y la resta da -0,0646. El contraste continuo es sensible a las covariables. La reestimación cambió los controles y el grupo que entra en cada promedio. Para aislarlos cruzamos ambos ajustes con ambos grupos de soporte, sobre los mismos 34.450 usuarios de ajuste. En +15, el soporte pasó de 9.066 a 18.438 usuarios, con 9.372 incorporaciones. En respuestas, con el ajuste anterior, cambiar solo el grupo mantiene negativos ambos modelos. Con el grupo original, pasar a las cuatro variables compartidas con el PSM mueve las respuestas de -0,016 a +0,045 en el suave y de -0,019 a +0,053 en el lineal. El grupo ampliado modera esas cifras a +0,032 y +0,012. En comentarios, el lineal pasa de +0,005 a -0,041 al cambiar solo el ajuste, y a -0,055 con el grupo ampliado. El suave pasa de +0,009 a +0,006 al cambiar solo el ajuste, y queda cerca de cero con el grupo ampliado. Este cruce compara estimaciones puntuales y muestra sensibilidad a la especificación y a la composición de la muestra.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Leer la tabla de +15 manteniendo fija una columna de soporte para ver el cambio de controles. Después comparar las dos poblaciones para el mismo ajuste.</li></ol>
 <h3>Cómo leer el gráfico</h3><p>Cada punto mide cuánto cambia la predicción del cambio pre/post al sumar el incremento indicado a la pérdida observada.</p>
-<h3>Qué cambió a +15 puntos · estimaciones puntuales</h3><table><thead><tr><th>Resultado y modelo</th><th>Versión anterior</th><th>Solo cambiar ajuste</th><th>Solo cambiar soporte</th><th>Versión actual</th></tr></thead><tbody>
+<h3>Qué cambió a -15 puntos · estimaciones puntuales</h3><table><thead><tr><th>Resultado y modelo</th><th>Versión anterior</th><th>Solo cambiar ajuste</th><th>Solo cambiar soporte</th><th>Versión actual</th></tr></thead><tbody>
 <tr><td>Respuestas · Modelo suave</td><td>-0,016</td><td>+0,045</td><td>-0,018</td><td>+0,032</td></tr>
 <tr><td>Respuestas · Modelo con interacciones</td><td>-0,019</td><td>+0,053</td><td>-0,015</td><td>+0,012</td></tr>
 <tr><td>Respuestas aceptadas · Modelo suave</td><td>-0,005</td><td>+0,017</td><td>-0,005</td><td>+0,013</td></tr>
@@ -829,12 +831,12 @@
 <tr><td>Comentarios · Modelo suave</td><td>+0,009</td><td>+0,006</td><td>+0,011</td><td>+0,000</td></tr>
 <tr><td>Comentarios · Modelo con interacciones</td><td>+0,005</td><td>-0,041</td><td>+0,011</td><td>-0,055</td></tr>
 </tbody></table>
-<h3>Modelo suave</h3><table><thead><tr><th>Resultado</th><th>+15 pp</th><th>+20 pp</th><th>+25 pp</th></tr></thead><tbody>
+<h3>Modelo suave</h3><table><thead><tr><th>Resultado</th><th>-15 pp</th><th>-20 pp</th><th>-25 pp</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,032 [+0,023; +0,041]</td><td>+0,050 [+0,039; +0,061]</td><td>+0,075 [+0,063; +0,087]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,013 [+0,008; +0,017]</td><td>+0,019 [+0,014; +0,025]</td><td>+0,028 [+0,021; +0,035]</td></tr>
 <tr><td>Comentarios</td><td>+0,000 [-0,013; +0,013]</td><td>-0,001 [-0,017; +0,015]</td><td>-0,003 [-0,022; +0,015]</td></tr>
 </tbody></table>
-<h3>Modelo con interacciones</h3><table><thead><tr><th>Resultado</th><th>+15 pp</th><th>+20 pp</th><th>+25 pp</th></tr></thead><tbody>
+<h3>Modelo con interacciones</h3><table><thead><tr><th>Resultado</th><th>-15 pp</th><th>-20 pp</th><th>-25 pp</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,012 [+0,002; +0,021]</td><td>+0,009 [-0,005; +0,023]</td><td>+0,003 [-0,016; +0,022]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,005 [-0,000; +0,010]</td><td>+0,005 [-0,003; +0,013]</td><td>+0,004 [-0,006; +0,014]</td></tr>
 <tr><td>Comentarios</td><td>-0,055 [-0,067; -0,043]</td><td>-0,076 [-0,093; -0,059]</td><td>-0,099 [-0,122; -0,076]</td></tr>
@@ -844,7 +846,7 @@
 <li><a href="analysis_code/07_continuous_shift_decomposition.R.html#L10">text_analysis/code/07_continuous_shift_decomposition.R: 10-67</a></li>
 <li><a href="analysis_code/index.html#continuous-shift-grid">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-72"><h2>72. Sensibilidad al corte temporal del cálculo de la pérdida</h2>
-<p class="original">Título original: Does the date convention change the +15 estimate?<br><a href="slides.html#/continuous-dose-timing">Abrir esta diapositiva</a></p>
+<p class="original">Título original: Does the date convention change the -15 estimate?<br><a href="slides.html#/continuous-dose-timing">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Alinear el numerador con el anuncio cambia la dosis de 1.377 de los 34.450 usuarios de ajuste, y cambia la clasificación binaria de 37. Se estima el contraste de sumar 15 puntos solo en quienes tienen soporte en ambas definiciones de cada par. También se prueba penalty_prop, la proporción histórica basada en reputación acumulada hasta la implementación. Los resultados suavizados para respuestas se mantienen positivos bajo las dos alternativas. Los lineales quedan cerca de cero en las muestras comunes. Esto prueba esas convenciones de construcción y no valida el supuesto causal del modelo.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Usar la misma referencia de 26 semanas previas para las comparaciones de actividad.</li><li>Leer la muestra y el ajuste de la figura antes de comparar los resultados.</li></ol>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
@@ -853,7 +855,7 @@
 <li><a href="analysis_code/index.html#continuous-dose-timing">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 <article id="slide-73"><h2>73. Por qué difieren la comparación contra cero y el PSM</h2>
 <p class="original">Título original: Why the zero-loss comparison differs from matching<br><a href="slides.html#/continuous-dose-bridge">Abrir esta diapositiva</a></p>
-<h3>Guion para explicarla</h3><p>Estos cálculos comparan pérdida positiva con cero, en cinco pasos. Restringir a los usuarios comunes con el PSM lleva de +0,045 a +0,038 manteniendo los cambios por usuario. Cambiar a brechas semanales equiponderadas lleva a -0,006 sobre esos mismos usuarios. Cambiar la base a la semana -1 lleva a -0,013. Usar toda la muestra emparejada lleva a -0,065, reproduciendo el promedio del PSM. La secuencia es un diagnóstico descriptivo, con el orden de cambios indicado. El contraste de +15 puntos responde a otra pregunta, la diferencia entre dos predicciones para un perfil con pérdida positiva.</p>
+<h3>Guion para explicarla</h3><p>Estos cálculos comparan pérdida positiva con cero, en cinco pasos. Restringir a los usuarios comunes con el PSM lleva de +0,045 a +0,038 manteniendo los cambios por usuario. Cambiar a brechas semanales equiponderadas lleva a -0,006 sobre esos mismos usuarios. Cambiar la base a la semana -1 lleva a -0,013. Usar toda la muestra emparejada lleva a -0,065, reproduciendo el promedio del PSM. La secuencia es un diagnóstico descriptivo, con el orden de cambios indicado. El contraste de -15 puntos responde a otra pregunta, la diferencia entre dos predicciones para un perfil con pérdida positiva.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Usar la misma referencia de 26 semanas previas para las comparaciones de actividad.</li><li>Leer la muestra y el ajuste de la figura antes de comparar los resultados.</li></ol>
 <p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_dose_audit.R.html#L138">text_analysis/code/07_continuous_dose_audit.R: 138-169</a></li>
@@ -866,7 +868,7 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> Cada intervalo es puntual para una semana. El promedio pre/post se ajusta por separado.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-weekly-method">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-75"><h2>75. Respuestas por semana con +15, +20 y +25 puntos</h2>
+<article id="slide-75"><h2>75. Respuestas por semana con -15, -20 y -25 puntos</h2>
 <p class="original">Título original: Weekly additional-loss estimates for answers<br><a href="slides.html#/rel-weekly-answers">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Cada punto es la diferencia entre dos predicciones de la desviación semanal respecto de la media previa del usuario. En la semana 26 y con +15 puntos, el modelo suave predice -0,076 con la pérdida observada y -0,036 con la pérdida aumentada. Las dos predicciones están por debajo de la media previa y el contraste es +0,040. Con +20 y +25 los contrastes de esa semana son +0,062 y +0,085, sobre poblaciones de 3.131 y 2.525 usuarios, frente a 3.701 para +15. Como comprobación en esa semana, los 2.414 usuarios con soporte para los tres incrementos dan +0,038, +0,063 y +0,088 en el mismo modelo. Esto describe las predicciones de la semana 26. Antes del anuncio, 16 de 26 intervalos puntuales excluyen cero en cada panel, por lo que ya había diferencias asociadas con la pérdida antes de la reforma. El PSM compara pérdida positiva con cero entre usuarios emparejados. Las figuras descriptivas muestran niveles observados por grupo. Todas estas cifras están en log(1 + conteo semanal).</p>
 <h3>Procedimiento y lectura</h3><ol><li>En +15, señalar la semana 26 y hacer la resta -0,036 menos -0,076. Después mirar el tramo anterior al anuncio.</li></ol>
@@ -874,7 +876,7 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> La curva muestra contrastes entre predicciones del modelo suave. El PSM resta cambios observados entre pares con y sin pérdida.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-weekly-answers">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-76"><h2>76. Respuestas aceptadas por semana con +15, +20 y +25 puntos</h2>
+<article id="slide-76"><h2>76. Respuestas aceptadas por semana con -15, -20 y -25 puntos</h2>
 <p class="original">Título original: Weekly additional-loss estimates for accepted answers<br><a href="slides.html#/rel-weekly-accepted-answers">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Respuestas aceptadas. En +15, +20 y +25, 0, 0, 0 intervalos puntuales de las 26 semanas posteriores quedan debajo de cero y 9, 10, 14 quedan encima, respectivamente. En la semana 26, los tres contrastes son +0,008 [-0,002, +0,018], +0,012 [-0,001, +0,025], +0,016 [-0,000, +0,032]. Los puntos previos sirven de diagnóstico.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Leer primero el punto final y luego cuántas semanas tienen intervalos por encima de cero.</li></ol>
@@ -882,7 +884,7 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> Estas cifras corresponden al resultado de respuestas aceptadas, estimado por separado.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-weekly-accepted-answers">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-77"><h2>77. Comentarios por semana con +15, +20 y +25 puntos</h2>
+<article id="slide-77"><h2>77. Comentarios por semana con -15, -20 y -25 puntos</h2>
 <p class="original">Título original: Weekly additional-loss estimates for comments<br><a href="slides.html#/rel-weekly-comments">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Comentarios. En +15, +20 y +25, 25, 24, 24 intervalos puntuales de las 26 semanas posteriores quedan debajo de cero y 0, 0, 0 quedan encima, respectivamente. En la semana 26, los tres contrastes son -0,052 [-0,077, -0,028], -0,065 [-0,096, -0,034], -0,076 [-0,115, -0,037]. Los puntos previos sirven de diagnóstico.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Señalar que la mayoría de los intervalos semanales son negativos y que los promedios del modelo suave pre/post incluyen cero.</li></ol>
@@ -966,7 +968,7 @@
 <h3>Guion para explicarla</h3><p>La fila inferior compara el cambio del grupo con pérdida con el del grupo sin pérdida. Las filas superiores predicen dos cambios para el mismo usuario, a pérdida observada y a una mayor. Para +20 en el modelo suave y para Callaway, respectivamente: Respuestas +0,050 [+0,039, +0,061] y +0,045 [+0,034, +0,056]. Respuestas aceptadas +0,019 [+0,014, +0,025] y -0,004 [-0,011, +0,004]. Comentarios -0,001 [-0,017, +0,015] y -0,184 [-0,196, -0,171].</p>
 <h3>Procedimiento y lectura</h3><ol><li>Leer por separado las tres filas de pérdida adicional y la fila de pérdida observada frente a cero. Luego comparar el signo y el intervalo de cada panel.</li></ol>
 <h3>Cómo leer el gráfico</h3><p>Las tres primeras filas comparan dos pérdidas para el mismo perfil, con un incremento distinto en cada fila. La fila inferior compara el grupo con pérdida positiva con la trayectoria de pérdida cero.</p>
-<h3>Comparaciones e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>+20 puntos frente a pérdida observada</th><th>Pérdida positiva frente a cero</th></tr></thead><tbody>
+<h3>Comparaciones e intervalos puntuales del 95 %</h3><table><thead><tr><th>Resultado</th><th>-20 puntos frente a pérdida observada</th><th>Pérdida positiva frente a cero</th></tr></thead><tbody>
 <tr><td>Respuestas</td><td>+0,050 [+0,039; +0,061]</td><td>+0,045 [+0,034; +0,056]</td></tr>
 <tr><td>Respuestas aceptadas</td><td>+0,019 [+0,014; +0,025]</td><td>-0,004 [-0,011; +0,004]</td></tr>
 <tr><td>Comentarios</td><td>-0,001 [-0,017; +0,015]</td><td>-0,184 [-0,196; -0,171]</td></tr>
@@ -1436,7 +1438,7 @@
 <li><a href="analysis_code/14_presentation_outputs.R.html#L20">text_analysis/code/14_presentation_outputs.R: 20-42</a></li>
 <li><a href="analysis_code/03_build_activity_panel.R.html#L19">text_analysis/code/03_build_activity_panel.R: 19-35</a></li>
 <li><a href="analysis_code/index.html#appendix-continuous">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-130"><h2>130. Comparación de los modelos para +15, +20 y +25 puntos</h2>
+<article id="slide-130"><h2>130. Comparación de los modelos para -15, -20 y -25 puntos</h2>
 <p class="original">Título original: How model form changes the contrasts<br><a href="slides.html#/rel-raw-models-activity">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>Comparación a usuarios fijos dentro de cada incremento. Para +25 el suave obtiene -0,003 [-0,022, +0,015] en comentarios; el lineal obtiene -0,099 [-0,122, -0,076]. La especificación suave permite curvatura por pérdida inicial y la lineal permite pendientes distintas por historial.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Comparar los dos símbolos dentro del mismo panel y resultado.</li></ol>
@@ -1444,7 +1446,7 @@
 <p class="warn"><strong>Evitar esta confusión:</strong> La comparación no permite atribuir la diferencia por separado a la curvatura o a las interacciones.</p><div class="refs"><strong>Fuentes principales</strong><ul>
 <li><a href="analysis_code/07_continuous_shared_history.R.html#L10">text_analysis/code/07_continuous_shared_history.R: 10-108</a></li>
 <li><a href="analysis_code/index.html#rel-raw-models-activity">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
-<article id="slide-131"><h2>131. Cómo varía la curva por punto de pérdida</h2>
+<article id="slide-131"><h2>131. Cómo varía la curva por punto de cambio de reputación</h2>
 <p class="original">Título original: How quickly the estimated loss curve changes<br><a href="slides.html#/contdid-activity-slope">Abrir esta diapositiva</a></p>
 <h3>Guion para explicarla</h3><p>La altura de la curva compara cada nivel de pérdida con cero. La pendiente mide cuánto cambia esa altura por un punto porcentual adicional. Cada nivel puede corresponder a un grupo distinto, por lo que la pendiente puede reflejar diferencias en quién recibió cada pérdida.</p>
 <h3>Procedimiento y lectura</h3><ol><li>Distinguir la altura de la curva frente a cero de su variación local al moverse por el eje de pérdida.</li></ol>
@@ -1454,4 +1456,12 @@
 <li><a href="analysis_code/08_continuous_did.R.html#L7">text_analysis/code/08_continuous_did.R: 7-39</a></li>
 <li><a href="analysis_code/08_continuous_did.R.html#L107">text_analysis/code/08_continuous_did.R: 107-164</a></li>
 <li><a href="analysis_code/index.html#contdid-activity-slope">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
+<article id="slide-132"><h2>132. ¿Qué habría pasado con una pérdida menor?</h2>
+<p class="original">Título original: What if the same user had lost less reputation?<br><a href="slides.html#/continuous-less-loss">Abrir esta diapositiva</a></p>
+<h3>Guion para explicarla</h3><p>El panel izquierdo estima más pérdida y es el resultado principal. El derecho muestra la comparación complementaria con menos pérdida desde la dosis observada. Para el panel derecho, se resta 0,15, 0,20 o 0,25 a la magnitud de pérdida individual y se conserva el destino si es no negativo y hay al menos cinco usuarios en su intervalo de 2,5 puntos dentro del mismo grupo de historial. Cero tiene un intervalo separado. Se mantienen las cuatro covariables, los modelos y 200 remuestreos de usuarios de la comparación principal. Los conjuntos con soporte pueden cambiar entre direcciones. Para +15 puntos de cambio de reputación, los contrastes de respuestas son -0,100 en el modelo suave y -0,052 en el lineal.</p>
+<h3>Procedimiento y lectura</h3><ol><li>Identificar el incremento y la población con soporte antes de leer la estimación.</li><li>Leer el estimado en unidades de log(1 + conteo) y comprobar si su intervalo incluye cero.</li></ol>
+<h3>Cómo leer el gráfico</h3><p>Cada punto mide cuánto cambia la predicción del cambio pre/post al sumar el incremento indicado a la pérdida observada.</p>
+<p class="warn"><strong>Evitar esta confusión:</strong> Las semanas de resultados corresponden a registros activos observados.</p><div class="refs"><strong>Fuentes principales</strong><ul>
+<li><a href="analysis_code/07_continuous_shared_history.R.html#L54">text_analysis/code/07_continuous_shared_history.R: 54-99</a></li>
+<li><a href="analysis_code/index.html#continuous-less-loss">Detalle completo de fuentes y modelos de esta diapositiva</a></li></ul></div></article>
 </main></html>

@@ -1,0 +1,8 @@
+check,value
+Raw users checked,96659
+Raw penalty discrepancies,0
+Raw reputation discrepancies,0
+Penalty changes between announcement and implementation,1685
+Binary reclassifications if votes stop at announcement,133
+Training doses that change,1377
+Training binary reclassifications if votes stop at announcement,37

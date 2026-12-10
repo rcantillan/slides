@@ -1,0 +1,31 @@
+family,outcome,kind,t_week,model,shift,estimate,std_error,ci_low,ci_high,training_users,target_users,target_no_loss,target_definition,draws
+activity,answers,average,,Linear dose with interactions,0.05,-0.00423069010013138,0.00123222765913312,-0.0066458563120323,-0.00181552388823046,34450,16791,0,supported AND observed loss > 0,200
+activity,answers,average,,Linear dose with interactions,0.1,-0.0097402880742627,0.00197217263447332,-0.0136057464378304,-0.00587482971069499,34450,13007,0,supported AND observed loss > 0,200
+activity,answers,average,,Linear dose with interactions,0.15,-0.0191391492151473,0.00221313100284189,-0.0234768859807174,-0.0148014124495772,34450,9066,0,supported AND observed loss > 0,200
+activity,answers,average,,Linear dose with interactions,0.2,-0.0254432181664883,0.00278143285015891,-0.0308948265527997,-0.0199916097801768,34450,5930,0,supported AND observed loss > 0,200
+activity,answers,average,,Linear dose with interactions,0.25,-0.0368487417219658,0.00352991529137918,-0.043767375693069,-0.0299301077508626,34450,3522,0,supported AND observed loss > 0,200
+activity,answers,average,,Nonlinear additive GAM,0.05,-0.00715659391097145,0.000958437021444261,-0.0090351304730022,-0.0052780573489407,34450,16791,0,supported AND observed loss > 0,200
+activity,answers,average,,Nonlinear additive GAM,0.1,-0.0125651112684769,0.00197594392182618,-0.0164379613552562,-0.00869226118169757,34450,13007,0,supported AND observed loss > 0,200
+activity,answers,average,,Nonlinear additive GAM,0.15,-0.0163514422707129,0.00305471279533162,-0.0223386793495629,-0.010364205191863,34450,9066,0,supported AND observed loss > 0,200
+activity,answers,average,,Nonlinear additive GAM,0.2,-0.0206677592446923,0.00426210750087548,-0.0290214899464083,-0.0123140285429764,34450,5930,0,supported AND observed loss > 0,200
+activity,answers,average,,Nonlinear additive GAM,0.25,-0.021256347345969,0.00491458879541506,-0.0308889413849825,-0.0116237533069555,34450,3522,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Linear dose with interactions,0.05,-0.00460140870225241,0.000697497064851795,-0.00596850294936193,-0.00323431445514289,34450,16791,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Linear dose with interactions,0.1,-0.00784136595173483,0.00108817983693661,-0.00997419843213059,-0.00570853347133907,34450,13007,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Linear dose with interactions,0.15,-0.00980095168852739,0.0012257542734265,-0.0122034300644433,-0.00739847331261145,34450,9066,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Linear dose with interactions,0.2,-0.0117010632334673,0.00153632841814115,-0.0147122669330239,-0.00868985953391064,34450,5930,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Linear dose with interactions,0.25,-0.016483872132846,0.00201653604288866,-0.0204362827769078,-0.0125314614887843,34450,3522,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Nonlinear additive GAM,0.05,-0.00167547390083071,0.000352465768260617,-0.00236630680662152,-0.000984640995039897,34450,16791,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Nonlinear additive GAM,0.1,-0.00335091345376779,0.000704924900315676,-0.00473256625838652,-0.00196926064914906,34450,13007,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Nonlinear additive GAM,0.15,-0.00502632169613919,0.00105738001816467,-0.00709878653174195,-0.00295385686053643,34450,9066,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Nonlinear additive GAM,0.2,-0.00670171919126755,0.00140983107525331,-0.00946498809876404,-0.00393845028377106,34450,5930,0,supported AND observed loss > 0,200
+activity,accepted_answers,average,,Nonlinear additive GAM,0.25,-0.00837713624520934,0.00176230219566454,-0.0118312485487118,-0.00492302394170684,34450,3522,0,supported AND observed loss > 0,200
+activity,comments,average,,Linear dose with interactions,0.05,0.00324197778998309,0.00170726891926807,-0.00010426929178232,0.0065882248717485,34450,16791,0,supported AND observed loss > 0,200
+activity,comments,average,,Linear dose with interactions,0.1,0.00568806953807735,0.00267653113901685,0.000442068505604334,0.0109340705705504,34450,13007,0,supported AND observed loss > 0,200
+activity,comments,average,,Linear dose with interactions,0.15,0.00530690958440557,0.00280972280608433,-0.000200147115519714,0.0108139662843309,34450,9066,0,supported AND observed loss > 0,200
+activity,comments,average,,Linear dose with interactions,0.2,0.00892620764251973,0.00346263264625081,0.00213944765586814,0.0157129676291713,34450,5930,0,supported AND observed loss > 0,200
+activity,comments,average,,Linear dose with interactions,0.25,0.0155944089179361,0.00426423153261143,0.00723651511401767,0.0239523027218545,34450,3522,0,supported AND observed loss > 0,200
+activity,comments,average,,Nonlinear additive GAM,0.05,0.00228709887069922,0.00158062801992529,-0.000810932048354349,0.00538512978975279,34450,16791,0,supported AND observed loss > 0,200
+activity,comments,average,,Nonlinear additive GAM,0.1,0.00484918874605068,0.00325298672077931,-0.00152666522667677,0.0112250427187781,34450,13007,0,supported AND observed loss > 0,200
+activity,comments,average,,Nonlinear additive GAM,0.15,0.00941351855544064,0.00491690246366428,-0.000223610273341356,0.0190506473842226,34450,9066,0,supported AND observed loss > 0,200
+activity,comments,average,,Nonlinear additive GAM,0.2,0.0164564834535891,0.00692364467968768,0.00288613988140122,0.0300268270257769,34450,5930,0,supported AND observed loss > 0,200
+activity,comments,average,,Nonlinear additive GAM,0.25,0.0165431071529308,0.00743727744302754,0.00196604336459681,0.0311201709412648,34450,3522,0,supported AND observed loss > 0,200

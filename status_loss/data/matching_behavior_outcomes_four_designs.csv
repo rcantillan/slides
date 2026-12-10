@@ -1,0 +1,13 @@
+design,outcome,variable,estimate,std_error,ci_low,ci_high,p_value,p_pretrend,n_observations,n_users,outcome_conditioning,design_order
+PSM/Mahalanobis,Accepted answers,aa_log,-0.0667590902158053,0.0292074118267712,-0.124005617396277,-0.00951256303533376,0.022272398537141,0.04283,22057,5121,"User-weeks with at least one question, answer, or comment",1
+PSM/Mahalanobis,Answers,a_log,-0.134051664256869,0.0476361839906647,-0.227418584878571,-0.0406847436351657,0.00489182298932469,0.5979,22057,5121,"User-weeks with at least one question, answer, or comment",1
+PSM/Mahalanobis,Comments,c_log,0.00604277718191536,0.0500107882088808,-0.0919783677074909,0.104063922071322,0.903826105078229,0.52244,22057,5121,"User-weeks with at least one question, answer, or comment",1
+CEM main,Accepted answers,aa_log,-0.0286010880486805,0.0346186548563181,-0.096453651567064,0.039251475469703,0.408704485697525,0.03629,46549,16472,"User-weeks with at least one question, answer, or comment",2
+CEM main,Answers,a_log,-0.107008309774797,0.0474786756597174,-0.200066514067843,-0.0139501054817508,0.024207598801408,0.31058,46549,16472,"User-weeks with at least one question, answer, or comment",2
+CEM main,Comments,c_log,0.0108502979036717,0.0502110535735185,-0.0875633671004245,0.109263962907768,0.82891462412651,0.1772,46549,16472,"User-weeks with at least one question, answer, or comment",2
+CEM empirical questions,Accepted answers,aa_log,-0.0305333578243846,0.0327606152288608,-0.0947441636729518,0.0336774480241826,0.351329199090962,0.11924,46577,16479,"User-weeks with at least one question, answer, or comment",3
+CEM empirical questions,Answers,a_log,-0.123200891387391,0.0472273306270675,-0.215766459416443,-0.0306353233583387,0.0090892765445697,0.41821,46577,16479,"User-weeks with at least one question, answer, or comment",3
+CEM empirical questions,Comments,c_log,0.0166334976261069,0.0535537982477889,-0.0883319469395593,0.121598942191773,0.756109158258918,0.10455,46577,16479,"User-weeks with at least one question, answer, or comment",3
+PSM/Super Learner,Accepted answers,aa_log,-0.0284830583898725,0.0299041635035496,-0.0870952188568297,0.0301291020770846,0.340854608873061,0.12935,21998,5049,"User-weeks with at least one question, answer, or comment",4
+PSM/Super Learner,Answers,a_log,-0.10115946477813,0.0455098056423047,-0.190358683837047,-0.0119602457192128,0.0262288906552079,0.52541,21998,5049,"User-weeks with at least one question, answer, or comment",4
+PSM/Super Learner,Comments,c_log,0.0538009130357891,0.0457395375241387,-0.0358485805115227,0.143450406583101,0.239496893363599,0.15424,21998,5049,"User-weeks with at least one question, answer, or comment",4

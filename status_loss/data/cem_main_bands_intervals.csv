@@ -1,0 +1,70 @@
+design,variable,band,lower,upper
+Previous bands + Herfindahl,pre_comments,1,-Inf,0
+Previous bands + Herfindahl,pre_comments,2,0,1
+Previous bands + Herfindahl,pre_comments,3,1,4
+Previous bands + Herfindahl,pre_comments,4,4,10
+Previous bands + Herfindahl,pre_comments,5,10,25
+Previous bands + Herfindahl,pre_comments,6,25,Inf
+Previous bands + Herfindahl,n_answers_pre,1,-Inf,0
+Previous bands + Herfindahl,n_answers_pre,2,0,1
+Previous bands + Herfindahl,n_answers_pre,3,1,4
+Previous bands + Herfindahl,n_answers_pre,4,4,12
+Previous bands + Herfindahl,n_answers_pre,5,12,30
+Previous bands + Herfindahl,n_answers_pre,6,30,Inf
+Previous bands + Herfindahl,reputation_pre,1,-Inf,0
+Previous bands + Herfindahl,reputation_pre,2,0,10
+Previous bands + Herfindahl,reputation_pre,3,10,25
+Previous bands + Herfindahl,reputation_pre,4,25,75
+Previous bands + Herfindahl,reputation_pre,5,75,250
+Previous bands + Herfindahl,reputation_pre,6,250,1000
+Previous bands + Herfindahl,reputation_pre,7,1000,Inf
+Previous bands + Herfindahl,tenure,1,-Inf,7
+Previous bands + Herfindahl,tenure,2,7,14
+Previous bands + Herfindahl,tenure,3,14,26
+Previous bands + Herfindahl,tenure,4,26,39
+Previous bands + Herfindahl,tenure,5,39,52
+Previous bands + Herfindahl,tenure,6,52,Inf
+Selected quantile bands + Herfindahl,pre_comments,1,-Inf,0
+Selected quantile bands + Herfindahl,pre_comments,2,0,1
+Selected quantile bands + Herfindahl,pre_comments,3,1,5
+Selected quantile bands + Herfindahl,pre_comments,4,5,Inf
+Selected quantile bands + Herfindahl,n_answers_pre,1,-Inf,0
+Selected quantile bands + Herfindahl,n_answers_pre,2,0,1
+Selected quantile bands + Herfindahl,n_answers_pre,3,1,3
+Selected quantile bands + Herfindahl,n_answers_pre,4,3,10
+Selected quantile bands + Herfindahl,n_answers_pre,5,10,Inf
+Selected quantile bands + Herfindahl,reputation_pre,1,-Inf,0
+Selected quantile bands + Herfindahl,reputation_pre,2,0,20
+Selected quantile bands + Herfindahl,reputation_pre,3,20,79
+Selected quantile bands + Herfindahl,reputation_pre,4,79,Inf
+Selected quantile bands + Herfindahl,tenure,1,-Inf,5.89428736772487
+Selected quantile bands + Herfindahl,tenure,2,5.89428736772487,12.3159986772487
+Selected quantile bands + Herfindahl,tenure,3,12.3159986772487,18.8433482142857
+Selected quantile bands + Herfindahl,tenure,4,18.8433482142857,28.931982473545
+Selected quantile bands + Herfindahl,tenure,5,28.931982473545,43.4312681878307
+Selected quantile bands + Herfindahl,tenure,6,43.4312681878307,Inf
+Cluster-based bands + Herfindahl,pre_comments,1,-Inf,0
+Cluster-based bands + Herfindahl,pre_comments,2,0,1
+Cluster-based bands + Herfindahl,pre_comments,3,1,5
+Cluster-based bands + Herfindahl,pre_comments,4,5,16
+Cluster-based bands + Herfindahl,pre_comments,5,16,58
+Cluster-based bands + Herfindahl,pre_comments,6,58,Inf
+Cluster-based bands + Herfindahl,n_answers_pre,1,-Inf,0
+Cluster-based bands + Herfindahl,n_answers_pre,2,0,1
+Cluster-based bands + Herfindahl,n_answers_pre,3,1,5
+Cluster-based bands + Herfindahl,n_answers_pre,4,5,17
+Cluster-based bands + Herfindahl,n_answers_pre,5,17,65
+Cluster-based bands + Herfindahl,n_answers_pre,6,65,Inf
+Cluster-based bands + Herfindahl,reputation_pre,1,-Inf,0
+Cluster-based bands + Herfindahl,reputation_pre,2,0,14
+Cluster-based bands + Herfindahl,reputation_pre,3,14,42
+Cluster-based bands + Herfindahl,reputation_pre,4,42,108
+Cluster-based bands + Herfindahl,reputation_pre,5,108,316
+Cluster-based bands + Herfindahl,reputation_pre,6,316,1258
+Cluster-based bands + Herfindahl,reputation_pre,7,1258,Inf
+Cluster-based bands + Herfindahl,tenure,1,-Inf,7.77130787037037
+Cluster-based bands + Herfindahl,tenure,2,7.77130787037037,15.9749007936508
+Cluster-based bands + Herfindahl,tenure,3,15.9749007936508,26.0365691137566
+Cluster-based bands + Herfindahl,tenure,4,26.0365691137566,37.5983399470899
+Cluster-based bands + Herfindahl,tenure,5,37.5983399470899,49.7621593915344
+Cluster-based bands + Herfindahl,tenure,6,49.7621593915344,Inf

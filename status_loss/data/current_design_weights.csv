@@ -1,0 +1,6 @@
+design,treated,controls,min_weight,max_weight
+PSM/Mahalanobis,1207,1207,1,1
+PSM/Super Learner,1195,1195,1,1
+CEM main,2525,1156,0.0120479416362689,4.57821782178218
+CEM empirical questions,2513,1126,0.0117913167319413,4.48070035813768
+DR,4244,1440,1,1

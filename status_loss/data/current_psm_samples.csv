@@ -1,0 +1,7 @@
+design,treated,eligible_users,sum_weights,effective_n,max_weight,frame_users,retained_pct,observed_users,user_weeks,design_label,group
+No matching,0,47071,47071,47071,1,47071,100,41699,121492,No matching,Controls
+No matching,1,49588,49588,49588,1,49588,100,43906,330624,No matching,Treated
+PSM raw 1:1,0,34216,34216,34216,1,47071,72.6901914129719,28855,91785,PSM 1:1,Controls
+PSM raw 1:1,1,34216,34216,34216,1,49588,69.0005646527386,30601,138287,PSM 1:1,Treated
+PSM raw with replacement,0,10410,10410,1685.86015859124,37.6464317070112,47071,22.1155276072316,8092,46986,PSM with replacement,Controls
+PSM raw with replacement,1,47838,47838,47838,1,49588,96.4709203839639,42160,275129,PSM with replacement,Treated

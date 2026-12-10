@@ -1,0 +1,13 @@
+comment_id,user_id,group,period,body,body_clean,gratitude,thank_marker
+2430466,293595,treated,pre,"Hi Vlad, wow that was quick! Thanks so much for the solution.  I&#39;ll try it out now and let you know if it works ok. Thanks!  :)","Hi Vlad, wow that was quick! Thanks so much for the solution. I'll try it out now and let you know if it works ok. Thanks! :)",0.995465338230133,TRUE
+2432727,228653,treated,pre,"Thanks Alex, no I&#39;m not familar with itertools, but I will be soon. Thanks once again, really appreciate your time","Thanks Alex, no I'm not familar with itertools, but I will be soon. Thanks once again, really appreciate your time",0.995441794395447,TRUE
+2485780,260594,treated,post,Great. Thanks a lot. It turns out that apart from this problem i also downloaded wrong version of Spring Security so it&#39;s xsd doesn&#39;t match. I will download v3.0 as per their pdf and will post more if any problem. Thanks again.,Great. Thanks a lot. It turns out that apart from this problem i also downloaded wrong version of Spring Security so it's xsd doesn't match. I will download v3.0 as per their pdf and will post more if any problem. Thanks again.,0.995306074619293,TRUE
+2402784,217294,treated,pre,"Thank you for replying sir. I am your big fan.  Actually Ray I finally decided to use cfpop only, but will try your link sometime in this weekend. Thanks again :)","Thank you for replying sir. I am your big fan. Actually Ray I finally decided to use cfpop only, but will try your link sometime in this weekend. Thanks again :)",0.995196998119354,TRUE
+2678646,249593,treated,post,Thankyou all for your comments and help. I will give a try and let you know.,Thankyou all for your comments and help. I will give a try and let you know.,0.993295013904572,FALSE
+2749014,108234,treated,post,"Omg, that&#39;s so useful O_O  Thankyou!","Omg, that's so useful O_O Thankyou!",0.992719531059265,FALSE
+2458648,295983,treated,pre,Thankyou for your time. I will take a look at this tonight.,Thankyou for your time. I will take a look at this tonight.,0.992033898830414,FALSE
+2014177,189469,treated,pre,"Thankyou, that&#39;d be really helpful.","Thankyou, that'd be really helpful.",0.991897344589233,FALSE
+1802324,7586,treated,pre,"<code>string name = Regex.Replace(&quot;John Doe&quot;, @&quot;(\w+)\s+(\w+)&quot;, &quot;$2, $1&quot;);</code>","",0.00137057225219905,FALSE
+1817318,135346,control,pre,"<code>&lt;%= link_to nil, @news_post.link %&gt;</code>","",0.00137057225219905,FALSE
+1825917,76217,treated,pre,<code>if (serverStream == null) { ... } else { ... }</code>,"",0.00137057225219905,FALSE
+1827714,109302,treated,pre,"<code>$stripped = substr($fullpath, strlen($basedir));</code>","",0.00137057225219905,FALSE

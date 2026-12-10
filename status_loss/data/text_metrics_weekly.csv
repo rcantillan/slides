@@ -1,0 +1,617 @@
+group,t_week,mean,n_comments,family,outcome,unit,block,significant
+control,-14,0.17367586962476,3651,VADER,Valence,Valence points,,FALSE
+treated,-14,0.200900337277156,18679,VADER,Valence,Valence points,,FALSE
+treated,-13,0.198609295462929,16266,VADER,Valence,Valence points,,FALSE
+control,-13,0.167544699418229,3094,VADER,Valence,Valence points,,FALSE
+treated,-12,0.200823030681552,12809,VADER,Valence,Valence points,,FALSE
+control,-12,0.195717897196262,2140,VADER,Valence,Valence points,,FALSE
+treated,-11,0.197732281246407,17394,VADER,Valence,Valence points,,FALSE
+control,-11,0.181329103535354,3168,VADER,Valence,Valence points,,FALSE
+treated,-10,0.204229785521519,21121,VADER,Valence,Valence points,,FALSE
+control,-10,0.175319632070291,3642,VADER,Valence,Valence points,,FALSE
+treated,-9,0.193147427422957,22390,VADER,Valence,Valence points,,FALSE
+control,-9,0.174816880283611,3667,VADER,Valence,Valence points,,FALSE
+treated,-8,0.205111975062776,23098,VADER,Valence,Valence points,,FALSE
+control,-8,0.168947309197652,4088,VADER,Valence,Valence points,,FALSE
+treated,-7,0.199224128986091,22359,VADER,Valence,Valence points,,FALSE
+control,-7,0.166051250651381,3838,VADER,Valence,Valence points,,FALSE
+treated,-6,0.203171281082506,22762,VADER,Valence,Valence points,,FALSE
+control,-6,0.164052325285896,3935,VADER,Valence,Valence points,,FALSE
+treated,-5,0.200066440144014,22220,VADER,Valence,Valence points,,FALSE
+control,-5,0.172560276834683,3829,VADER,Valence,Valence points,,FALSE
+treated,-4,0.202770698215324,22357,VADER,Valence,Valence points,,FALSE
+control,-4,0.174100383693046,4170,VADER,Valence,Valence points,,FALSE
+control,-3,0.175434397918145,4227,VADER,Valence,Valence points,,FALSE
+treated,-3,0.199082114525394,21934,VADER,Valence,Valence points,,FALSE
+treated,-2,0.200741401952085,22540,VADER,Valence,Valence points,,FALSE
+control,-2,0.168235782529572,4396,VADER,Valence,Valence points,,FALSE
+control,-1,0.191815712520593,4856,VADER,Valence,Valence points,,FALSE
+treated,-1,0.198092357458692,21485,VADER,Valence,Valence points,,FALSE
+treated,1,0.19014510355922,19892,VADER,Valence,Valence points,,FALSE
+control,1,0.180937614678899,4469,VADER,Valence,Valence points,,FALSE
+treated,2,0.191350152412722,17387,VADER,Valence,Valence points,,FALSE
+control,2,0.174004684095861,4590,VADER,Valence,Valence points,,FALSE
+treated,3,0.184961908471276,15405,VADER,Valence,Valence points,,FALSE
+control,3,0.164656479837687,3943,VADER,Valence,Valence points,,FALSE
+treated,4,0.181717328767123,17520,VADER,Valence,Valence points,,FALSE
+control,4,0.169173289473684,4560,VADER,Valence,Valence points,,FALSE
+treated,5,0.185765139512887,16916,VADER,Valence,Valence points,,FALSE
+control,5,0.166197290759555,4134,VADER,Valence,Valence points,,FALSE
+control,6,0.168732335992908,4512,VADER,Valence,Valence points,,FALSE
+treated,6,0.185121196145125,17640,VADER,Valence,Valence points,,FALSE
+treated,7,0.186305197719554,16488,VADER,Valence,Valence points,,FALSE
+control,7,0.172243031055901,4025,VADER,Valence,Valence points,,FALSE
+control,8,0.179112224108659,4123,VADER,Valence,Valence points,,FALSE
+treated,8,0.185129738582288,16181,VADER,Valence,Valence points,,FALSE
+treated,9,0.188377622681308,16119,VADER,Valence,Valence points,,FALSE
+control,9,0.16120453748356,4562,VADER,Valence,Valence points,,FALSE
+treated,10,0.188259672750157,15890,VADER,Valence,Valence points,,FALSE
+control,10,0.167419038502446,4701,VADER,Valence,Valence points,,FALSE
+treated,11,0.180736022027859,15435,VADER,Valence,Valence points,,FALSE
+control,11,0.171112344843151,4431,VADER,Valence,Valence points,,FALSE
+treated,12,0.177048654668031,16613,VADER,Valence,Valence points,,FALSE
+control,12,0.172560931041984,4597,VADER,Valence,Valence points,,FALSE
+treated,13,0.179524998441105,16037,VADER,Valence,Valence points,,FALSE
+control,13,0.175390545203589,4347,VADER,Valence,Valence points,,FALSE
+treated,14,0.188356942683236,15772,VADER,Valence,Valence points,,FALSE
+control,14,0.164012353206865,4428,VADER,Valence,Valence points,,FALSE
+control,-14,52.1227061079156,3651,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-14,54.853043524814,18679,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-13,54.0022132054592,16266,VADER,Positive prevalence,Percentage points,,FALSE
+control,-13,51.6483516483517,3094,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-12,54.7505660082754,12809,VADER,Positive prevalence,Percentage points,,FALSE
+control,-12,54.7196261682243,2140,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-11,54.1278601816718,17394,VADER,Positive prevalence,Percentage points,,FALSE
+control,-11,53.0618686868687,3168,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-10,54.5712797689503,21121,VADER,Positive prevalence,Percentage points,,FALSE
+control,-10,51.5101592531576,3642,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-9,54.1357748995087,22390,VADER,Positive prevalence,Percentage points,,FALSE
+control,-9,52.6315789473684,3667,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-8,55.195255000433,23098,VADER,Positive prevalence,Percentage points,,FALSE
+control,-8,51.247553816047,4088,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-7,54.4836531150767,22359,VADER,Positive prevalence,Percentage points,,FALSE
+control,-7,51.7717561229807,3838,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-6,54.9819875230648,22762,VADER,Positive prevalence,Percentage points,,FALSE
+control,-6,51.6645489199492,3935,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-5,54.5769576957696,22220,VADER,Positive prevalence,Percentage points,,FALSE
+control,-5,52.1023765996344,3829,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-4,55.096837679474,22357,VADER,Positive prevalence,Percentage points,,FALSE
+control,-4,51.7026378896883,4170,VADER,Positive prevalence,Percentage points,,FALSE
+control,-3,52.235628105039,4227,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-3,54.6411963162214,21934,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-2,54.5385980479148,22540,VADER,Positive prevalence,Percentage points,,FALSE
+control,-2,51.1828935395814,4396,VADER,Positive prevalence,Percentage points,,FALSE
+control,-1,54.0980230642504,4856,VADER,Positive prevalence,Percentage points,,FALSE
+treated,-1,54.1354433325576,21485,VADER,Positive prevalence,Percentage points,,FALSE
+treated,1,53.6597627186809,19892,VADER,Positive prevalence,Percentage points,,FALSE
+control,1,52.539718057731,4469,VADER,Positive prevalence,Percentage points,,FALSE
+treated,2,54.06338068672,17387,VADER,Positive prevalence,Percentage points,,FALSE
+control,2,52.9193899782135,4590,VADER,Positive prevalence,Percentage points,,FALSE
+treated,3,52.878935410581,15405,VADER,Positive prevalence,Percentage points,,FALSE
+control,3,51.5597260968806,3943,VADER,Positive prevalence,Percentage points,,FALSE
+treated,4,52.3915525114155,17520,VADER,Positive prevalence,Percentage points,,FALSE
+control,4,51.8640350877193,4560,VADER,Positive prevalence,Percentage points,,FALSE
+treated,5,53.0562780799243,16916,VADER,Positive prevalence,Percentage points,,FALSE
+control,5,50,4134,VADER,Positive prevalence,Percentage points,,FALSE
+control,6,51.8173758865248,4512,VADER,Positive prevalence,Percentage points,,FALSE
+treated,6,52.9308390022676,17640,VADER,Positive prevalence,Percentage points,,FALSE
+treated,7,53.0143134400776,16488,VADER,Positive prevalence,Percentage points,,FALSE
+control,7,52.4472049689441,4025,VADER,Positive prevalence,Percentage points,,FALSE
+control,8,53.0196458889158,4123,VADER,Positive prevalence,Percentage points,,FALSE
+treated,8,52.8026697979111,16181,VADER,Positive prevalence,Percentage points,,FALSE
+treated,9,53.4090204106955,16119,VADER,Positive prevalence,Percentage points,,FALSE
+control,9,50,4562,VADER,Positive prevalence,Percentage points,,FALSE
+treated,10,52.9830081812461,15890,VADER,Positive prevalence,Percentage points,,FALSE
+control,10,50.9466071048713,4701,VADER,Positive prevalence,Percentage points,,FALSE
+treated,11,52.3874311629414,15435,VADER,Positive prevalence,Percentage points,,FALSE
+control,11,51.4330850823742,4431,VADER,Positive prevalence,Percentage points,,FALSE
+treated,12,52.2000842713538,16613,VADER,Positive prevalence,Percentage points,,FALSE
+control,12,51.6206221448771,4597,VADER,Positive prevalence,Percentage points,,FALSE
+treated,13,51.6804888694893,16037,VADER,Positive prevalence,Percentage points,,FALSE
+control,13,52.311939268461,4347,VADER,Positive prevalence,Percentage points,,FALSE
+treated,14,52.9165609941669,15772,VADER,Positive prevalence,Percentage points,,FALSE
+control,14,50.6323396567299,4428,VADER,Positive prevalence,Percentage points,,FALSE
+control,-14,22.9252259654889,3651,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-14,20.0492531720114,18679,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-13,19.8512234107955,16266,VADER,Negative prevalence,Percentage points,,FALSE
+control,-13,22.6890756302521,3094,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-12,19.6970879850105,12809,VADER,Negative prevalence,Percentage points,,FALSE
+control,-12,20.1869158878505,2140,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-11,20.6048062550305,17394,VADER,Negative prevalence,Percentage points,,FALSE
+control,-11,20.864898989899,3168,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-10,20.1079494342124,21121,VADER,Negative prevalence,Percentage points,,FALSE
+control,-10,21.004942339374,3642,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-9,21.0808396605628,22390,VADER,Negative prevalence,Percentage points,,FALSE
+control,-9,21.1344423234251,3667,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-8,19.9108147891592,23098,VADER,Negative prevalence,Percentage points,,FALSE
+control,-8,21.6487279843444,4088,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-7,20.3721096650119,22359,VADER,Negative prevalence,Percentage points,,FALSE
+control,-7,21.1829077644607,3838,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-6,20.2969862050786,22762,VADER,Negative prevalence,Percentage points,,FALSE
+control,-6,22.4904701397713,3935,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-5,20.2610261026103,22220,VADER,Negative prevalence,Percentage points,,FALSE
+control,-5,21.8594933402977,3829,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-4,20.3247305094601,22357,VADER,Negative prevalence,Percentage points,,FALSE
+control,-4,21.1510791366907,4170,VADER,Negative prevalence,Percentage points,,FALSE
+control,-3,21.315353678732,4227,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-3,20.3793197775144,21934,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-2,20.0621118012422,22540,VADER,Negative prevalence,Percentage points,,FALSE
+control,-2,23.1574158325751,4396,VADER,Negative prevalence,Percentage points,,FALSE
+control,-1,21.0461285008237,4856,VADER,Negative prevalence,Percentage points,,FALSE
+treated,-1,19.9301838491971,21485,VADER,Negative prevalence,Percentage points,,FALSE
+treated,1,20.7369796903278,19892,VADER,Negative prevalence,Percentage points,,FALSE
+control,1,21.5260684716939,4469,VADER,Negative prevalence,Percentage points,,FALSE
+treated,2,20.4290561914074,17387,VADER,Negative prevalence,Percentage points,,FALSE
+control,2,21.9389978213508,4590,VADER,Negative prevalence,Percentage points,,FALSE
+treated,3,20.8049334631613,15405,VADER,Negative prevalence,Percentage points,,FALSE
+control,3,22.4702003550596,3943,VADER,Negative prevalence,Percentage points,,FALSE
+treated,4,20.662100456621,17520,VADER,Negative prevalence,Percentage points,,FALSE
+control,4,20.9649122807018,4560,VADER,Negative prevalence,Percentage points,,FALSE
+treated,5,20.7968786947269,16916,VADER,Negative prevalence,Percentage points,,FALSE
+control,5,22.3996129656507,4134,VADER,Negative prevalence,Percentage points,,FALSE
+control,6,20.8998226950355,4512,VADER,Negative prevalence,Percentage points,,FALSE
+treated,6,20.5215419501134,17640,VADER,Negative prevalence,Percentage points,,FALSE
+treated,7,20.8090732654051,16488,VADER,Negative prevalence,Percentage points,,FALSE
+control,7,21.0434782608696,4025,VADER,Negative prevalence,Percentage points,,FALSE
+control,8,20.6645646374,4123,VADER,Negative prevalence,Percentage points,,FALSE
+treated,8,21.0740992522094,16181,VADER,Negative prevalence,Percentage points,,FALSE
+treated,9,20.6154227929772,16119,VADER,Negative prevalence,Percentage points,,FALSE
+control,9,22.0517316966243,4562,VADER,Negative prevalence,Percentage points,,FALSE
+treated,10,20.3587161736942,15890,VADER,Negative prevalence,Percentage points,,FALSE
+control,10,21.7400553073814,4701,VADER,Negative prevalence,Percentage points,,FALSE
+treated,11,20.5830903790087,15435,VADER,Negative prevalence,Percentage points,,FALSE
+control,11,21.1013315278718,4431,VADER,Negative prevalence,Percentage points,,FALSE
+treated,12,21.1701679407693,16613,VADER,Negative prevalence,Percentage points,,FALSE
+control,12,21.3835109854253,4597,VADER,Negative prevalence,Percentage points,,FALSE
+treated,13,20.3217559393902,16037,VADER,Negative prevalence,Percentage points,,FALSE
+control,13,21.555095468139,4347,VADER,Negative prevalence,Percentage points,,FALSE
+treated,14,20.3271620593457,15772,VADER,Negative prevalence,Percentage points,,FALSE
+control,14,21.7931345980127,4428,VADER,Negative prevalence,Percentage points,,FALSE
+control,-14,-0.00508046729016305,3651,GoEmotions,Admiration,SD units,A,FALSE
+treated,-14,0.10363479952341,18679,GoEmotions,Admiration,SD units,A,FALSE
+treated,-13,0.102720296890906,16266,GoEmotions,Admiration,SD units,A,FALSE
+control,-13,-0.0237722197393777,3094,GoEmotions,Admiration,SD units,A,FALSE
+treated,-12,0.083092561024797,12809,GoEmotions,Admiration,SD units,A,FALSE
+control,-12,-0.00999088685434091,2140,GoEmotions,Admiration,SD units,A,FALSE
+treated,-11,0.0932188321371685,17394,GoEmotions,Admiration,SD units,A,FALSE
+control,-11,0.0337885970400909,3168,GoEmotions,Admiration,SD units,A,FALSE
+treated,-10,0.11197044604009,21121,GoEmotions,Admiration,SD units,A,FALSE
+control,-10,-0.0149682099827215,3642,GoEmotions,Admiration,SD units,A,FALSE
+treated,-9,0.0888721527214953,22390,GoEmotions,Admiration,SD units,A,FALSE
+control,-9,-0.00878343264469012,3667,GoEmotions,Admiration,SD units,A,FALSE
+treated,-8,0.0926202540889229,23098,GoEmotions,Admiration,SD units,A,FALSE
+control,-8,0.0166757255582631,4088,GoEmotions,Admiration,SD units,A,FALSE
+treated,-7,0.0903597718463949,22359,GoEmotions,Admiration,SD units,A,FALSE
+control,-7,-0.0330864892339575,3838,GoEmotions,Admiration,SD units,A,FALSE
+treated,-6,0.109147506343019,22762,GoEmotions,Admiration,SD units,A,FALSE
+control,-6,-0.0233649396726466,3935,GoEmotions,Admiration,SD units,A,FALSE
+treated,-5,0.0947948949015195,22220,GoEmotions,Admiration,SD units,A,FALSE
+control,-5,0.0378024598966379,3829,GoEmotions,Admiration,SD units,A,FALSE
+treated,-4,0.103523797169693,22357,GoEmotions,Admiration,SD units,A,FALSE
+control,-4,0.000689503492986331,4170,GoEmotions,Admiration,SD units,A,FALSE
+control,-3,-0.0177914912075411,4227,GoEmotions,Admiration,SD units,A,FALSE
+treated,-3,0.0976119762570311,21934,GoEmotions,Admiration,SD units,A,FALSE
+treated,-2,0.0848442332688244,22540,GoEmotions,Admiration,SD units,A,FALSE
+control,-2,0.0098255186267433,4396,GoEmotions,Admiration,SD units,A,FALSE
+control,-1,0.0264227238079073,4856,GoEmotions,Admiration,SD units,A,FALSE
+treated,-1,0.0795488143960755,21485,GoEmotions,Admiration,SD units,A,FALSE
+treated,1,0.0986518965174306,19892,GoEmotions,Admiration,SD units,A,FALSE
+control,1,0.0106737176450271,4469,GoEmotions,Admiration,SD units,A,FALSE
+treated,2,0.0790412778444548,17387,GoEmotions,Admiration,SD units,A,FALSE
+control,2,0.00739389560172489,4590,GoEmotions,Admiration,SD units,A,FALSE
+treated,3,0.0791536035816359,15405,GoEmotions,Admiration,SD units,A,FALSE
+control,3,0.0072037330960903,3943,GoEmotions,Admiration,SD units,A,FALSE
+treated,4,0.0708138878713814,17520,GoEmotions,Admiration,SD units,A,FALSE
+control,4,-0.0277849335619385,4560,GoEmotions,Admiration,SD units,A,FALSE
+treated,5,0.0692919280935376,16916,GoEmotions,Admiration,SD units,A,FALSE
+control,5,0.00445063292291405,4134,GoEmotions,Admiration,SD units,A,FALSE
+control,6,0.0114900560523966,4512,GoEmotions,Admiration,SD units,A,FALSE
+treated,6,0.0855794529359484,17640,GoEmotions,Admiration,SD units,A,FALSE
+treated,7,0.0771020748621636,16488,GoEmotions,Admiration,SD units,A,FALSE
+control,7,0.0253959146429815,4025,GoEmotions,Admiration,SD units,A,FALSE
+control,8,0.0413590942981079,4123,GoEmotions,Admiration,SD units,A,FALSE
+treated,8,0.0902560328624323,16181,GoEmotions,Admiration,SD units,A,FALSE
+treated,9,0.0923113588787161,16119,GoEmotions,Admiration,SD units,A,FALSE
+control,9,0.0204843579434332,4562,GoEmotions,Admiration,SD units,A,FALSE
+treated,10,0.0923570266098694,15890,GoEmotions,Admiration,SD units,A,FALSE
+control,10,0.0389077123675263,4701,GoEmotions,Admiration,SD units,A,FALSE
+treated,11,0.0818086480604706,15435,GoEmotions,Admiration,SD units,A,FALSE
+control,11,0.011931175292534,4431,GoEmotions,Admiration,SD units,A,FALSE
+treated,12,0.0637176836770052,16613,GoEmotions,Admiration,SD units,A,FALSE
+control,12,0.0183652595538173,4597,GoEmotions,Admiration,SD units,A,FALSE
+treated,13,0.0834399988366603,16037,GoEmotions,Admiration,SD units,A,FALSE
+control,13,0.0423631098714346,4347,GoEmotions,Admiration,SD units,A,FALSE
+treated,14,0.0680352532833833,15772,GoEmotions,Admiration,SD units,A,FALSE
+control,14,0.0180263067871588,4428,GoEmotions,Admiration,SD units,A,FALSE
+control,-14,0.00594224368423337,3651,GoEmotions,Approval,SD units,A,FALSE
+treated,-14,-0.0162524857264855,18679,GoEmotions,Approval,SD units,A,FALSE
+treated,-13,-0.0244990799241667,16266,GoEmotions,Approval,SD units,A,FALSE
+control,-13,-0.0348234595117951,3094,GoEmotions,Approval,SD units,A,FALSE
+treated,-12,-0.0199934886333233,12809,GoEmotions,Approval,SD units,A,FALSE
+control,-12,-0.00139392022261099,2140,GoEmotions,Approval,SD units,A,FALSE
+treated,-11,-0.0200859046806112,17394,GoEmotions,Approval,SD units,A,FALSE
+control,-11,0.00659659352559081,3168,GoEmotions,Approval,SD units,A,FALSE
+treated,-10,-0.00218276823717517,21121,GoEmotions,Approval,SD units,A,FALSE
+control,-10,0.0338874465290869,3642,GoEmotions,Approval,SD units,A,FALSE
+treated,-9,-0.0289389746196723,22390,GoEmotions,Approval,SD units,A,FALSE
+control,-9,0.0144139568239879,3667,GoEmotions,Approval,SD units,A,FALSE
+treated,-8,-0.0331896234542867,23098,GoEmotions,Approval,SD units,A,FALSE
+control,-8,0.0225377014242948,4088,GoEmotions,Approval,SD units,A,FALSE
+treated,-7,-0.0346272215866021,22359,GoEmotions,Approval,SD units,A,FALSE
+control,-7,-0.0256386534263474,3838,GoEmotions,Approval,SD units,A,FALSE
+treated,-6,-0.033732453494178,22762,GoEmotions,Approval,SD units,A,FALSE
+control,-6,-0.0200546258987887,3935,GoEmotions,Approval,SD units,A,FALSE
+treated,-5,-0.0527602039909005,22220,GoEmotions,Approval,SD units,A,FALSE
+control,-5,0.00181985365232184,3829,GoEmotions,Approval,SD units,A,FALSE
+treated,-4,-0.0467345419461974,22357,GoEmotions,Approval,SD units,A,FALSE
+control,-4,-0.00722410088116404,4170,GoEmotions,Approval,SD units,A,FALSE
+control,-3,0.014247781904163,4227,GoEmotions,Approval,SD units,A,FALSE
+treated,-3,-0.0446372783586947,21934,GoEmotions,Approval,SD units,A,FALSE
+treated,-2,-0.0489980180367877,22540,GoEmotions,Approval,SD units,A,FALSE
+control,-2,-0.00423845762175573,4396,GoEmotions,Approval,SD units,A,FALSE
+control,-1,-0.00852456320659633,4856,GoEmotions,Approval,SD units,A,FALSE
+treated,-1,-0.0563835646045971,21485,GoEmotions,Approval,SD units,A,FALSE
+treated,1,-0.0433813088854332,19892,GoEmotions,Approval,SD units,A,FALSE
+control,1,-0.00209424323974644,4469,GoEmotions,Approval,SD units,A,FALSE
+treated,2,-0.0608154671849147,17387,GoEmotions,Approval,SD units,A,FALSE
+control,2,-0.0043655190179935,4590,GoEmotions,Approval,SD units,A,FALSE
+treated,3,-0.0451558491323896,15405,GoEmotions,Approval,SD units,A,FALSE
+control,3,-0.0654107801910761,3943,GoEmotions,Approval,SD units,A,FALSE
+treated,4,-0.056180822751598,17520,GoEmotions,Approval,SD units,A,FALSE
+control,4,-0.0393506374433563,4560,GoEmotions,Approval,SD units,A,FALSE
+treated,5,-0.0459998243653601,16916,GoEmotions,Approval,SD units,A,FALSE
+control,5,-0.0627356905152322,4134,GoEmotions,Approval,SD units,A,FALSE
+control,6,-0.0398721539869948,4512,GoEmotions,Approval,SD units,A,FALSE
+treated,6,-0.0478045834374692,17640,GoEmotions,Approval,SD units,A,FALSE
+treated,7,-0.041301389084719,16488,GoEmotions,Approval,SD units,A,FALSE
+control,7,-0.022020728653579,4025,GoEmotions,Approval,SD units,A,FALSE
+control,8,-0.013176043371823,4123,GoEmotions,Approval,SD units,A,FALSE
+treated,8,-0.0471579608263591,16181,GoEmotions,Approval,SD units,A,FALSE
+treated,9,-0.0281125286735928,16119,GoEmotions,Approval,SD units,A,FALSE
+control,9,-0.0173810572649157,4562,GoEmotions,Approval,SD units,A,FALSE
+treated,10,-0.0492777603346061,15890,GoEmotions,Approval,SD units,A,FALSE
+control,10,-0.0347356507187413,4701,GoEmotions,Approval,SD units,A,FALSE
+treated,11,-0.0616482707396782,15435,GoEmotions,Approval,SD units,A,FALSE
+control,11,-0.0328131768323578,4431,GoEmotions,Approval,SD units,A,FALSE
+treated,12,-0.0440767827127189,16613,GoEmotions,Approval,SD units,A,FALSE
+control,12,-0.0109280273220638,4597,GoEmotions,Approval,SD units,A,FALSE
+treated,13,-0.0547287718083694,16037,GoEmotions,Approval,SD units,A,FALSE
+control,13,0.00291592597968571,4347,GoEmotions,Approval,SD units,A,FALSE
+treated,14,-0.0332962341830055,15772,GoEmotions,Approval,SD units,A,FALSE
+control,14,-0.0319438441671324,4428,GoEmotions,Approval,SD units,A,FALSE
+control,-14,0.0116153888617959,3651,GoEmotions,Confusion,SD units,A,FALSE
+treated,-14,0.031114266764579,18679,GoEmotions,Confusion,SD units,A,FALSE
+treated,-13,0.0305625954726323,16266,GoEmotions,Confusion,SD units,A,FALSE
+control,-13,-0.00455581714732851,3094,GoEmotions,Confusion,SD units,A,FALSE
+treated,-12,0.0335544698596525,12809,GoEmotions,Confusion,SD units,A,FALSE
+control,-12,-0.00779443610025615,2140,GoEmotions,Confusion,SD units,A,FALSE
+treated,-11,0.0341529952778668,17394,GoEmotions,Confusion,SD units,A,FALSE
+control,-11,0.00953160520934546,3168,GoEmotions,Confusion,SD units,A,FALSE
+treated,-10,0.0318219960834144,21121,GoEmotions,Confusion,SD units,A,FALSE
+control,-10,0.00355221693656158,3642,GoEmotions,Confusion,SD units,A,FALSE
+treated,-9,0.0554183802418682,22390,GoEmotions,Confusion,SD units,A,FALSE
+control,-9,-0.000118954952215743,3667,GoEmotions,Confusion,SD units,A,FALSE
+treated,-8,0.0394935840524202,23098,GoEmotions,Confusion,SD units,A,FALSE
+control,-8,-0.0204499094428011,4088,GoEmotions,Confusion,SD units,A,FALSE
+treated,-7,0.0365556878581051,22359,GoEmotions,Confusion,SD units,A,FALSE
+control,-7,0.0114633387136963,3838,GoEmotions,Confusion,SD units,A,FALSE
+treated,-6,0.0390669801923812,22762,GoEmotions,Confusion,SD units,A,FALSE
+control,-6,0.0235953725887253,3935,GoEmotions,Confusion,SD units,A,FALSE
+treated,-5,0.0451958362731569,22220,GoEmotions,Confusion,SD units,A,FALSE
+control,-5,-0.00913478830731633,3829,GoEmotions,Confusion,SD units,A,FALSE
+treated,-4,0.045249052394109,22357,GoEmotions,Confusion,SD units,A,FALSE
+control,-4,-0.0040728611977951,4170,GoEmotions,Confusion,SD units,A,FALSE
+control,-3,-0.0267675453995698,4227,GoEmotions,Confusion,SD units,A,FALSE
+treated,-3,0.0459676211771353,21934,GoEmotions,Confusion,SD units,A,FALSE
+treated,-2,0.0426631189580205,22540,GoEmotions,Confusion,SD units,A,FALSE
+control,-2,0.0118877102841909,4396,GoEmotions,Confusion,SD units,A,FALSE
+control,-1,0.00108629231839911,4856,GoEmotions,Confusion,SD units,A,FALSE
+treated,-1,0.063873723888803,21485,GoEmotions,Confusion,SD units,A,FALSE
+treated,1,0.0369534757949057,19892,GoEmotions,Confusion,SD units,A,FALSE
+control,1,-0.0175799577880867,4469,GoEmotions,Confusion,SD units,A,FALSE
+treated,2,0.058033308820967,17387,GoEmotions,Confusion,SD units,A,FALSE
+control,2,-0.00387002220508135,4590,GoEmotions,Confusion,SD units,A,FALSE
+treated,3,0.0400338117277348,15405,GoEmotions,Confusion,SD units,A,FALSE
+control,3,0.0159231884671305,3943,GoEmotions,Confusion,SD units,A,FALSE
+treated,4,0.0375502246294404,17520,GoEmotions,Confusion,SD units,A,FALSE
+control,4,0.0503381321066017,4560,GoEmotions,Confusion,SD units,A,FALSE
+treated,5,0.0413822807109937,16916,GoEmotions,Confusion,SD units,A,FALSE
+control,5,0.044215783450133,4134,GoEmotions,Confusion,SD units,A,FALSE
+control,6,0.0227685600290156,4512,GoEmotions,Confusion,SD units,A,FALSE
+treated,6,0.0605216952298672,17640,GoEmotions,Confusion,SD units,A,FALSE
+treated,7,0.0419696798396661,16488,GoEmotions,Confusion,SD units,A,FALSE
+control,7,0.0207813433384568,4025,GoEmotions,Confusion,SD units,A,FALSE
+control,8,0.0279491158578834,4123,GoEmotions,Confusion,SD units,A,FALSE
+treated,8,0.0438755435461051,16181,GoEmotions,Confusion,SD units,A,FALSE
+treated,9,0.0430419295849675,16119,GoEmotions,Confusion,SD units,A,FALSE
+control,9,0.0245179616306867,4562,GoEmotions,Confusion,SD units,A,FALSE
+treated,10,0.0480454805257891,15890,GoEmotions,Confusion,SD units,A,FALSE
+control,10,0.0307696315694368,4701,GoEmotions,Confusion,SD units,A,FALSE
+treated,11,0.0539233032194327,15435,GoEmotions,Confusion,SD units,A,FALSE
+control,11,0.0341228033829652,4431,GoEmotions,Confusion,SD units,A,FALSE
+treated,12,0.0469815732778928,16613,GoEmotions,Confusion,SD units,A,FALSE
+control,12,0.0119438219871254,4597,GoEmotions,Confusion,SD units,A,FALSE
+treated,13,0.0473135780632364,16037,GoEmotions,Confusion,SD units,A,FALSE
+control,13,0.00935073623646545,4347,GoEmotions,Confusion,SD units,A,FALSE
+treated,14,0.0559568928821415,15772,GoEmotions,Confusion,SD units,A,FALSE
+control,14,0.0204475776924684,4428,GoEmotions,Confusion,SD units,A,FALSE
+control,-14,-0.00628214787416699,3651,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-14,0.00692747488216268,18679,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-13,0.0203320877736589,16266,GoEmotions,Curiosity,SD units,A,FALSE
+control,-13,-0.0183236851087785,3094,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-12,0.0466262292980063,12809,GoEmotions,Curiosity,SD units,A,FALSE
+control,-12,-0.0263615472561454,2140,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-11,0.0384447061580712,17394,GoEmotions,Curiosity,SD units,A,FALSE
+control,-11,0.00533056656888703,3168,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-10,0.0234748392173647,21121,GoEmotions,Curiosity,SD units,A,FALSE
+control,-10,0.00848224885312725,3642,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-9,0.0396876084252552,22390,GoEmotions,Curiosity,SD units,A,FALSE
+control,-9,0.0167539228811645,3667,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-8,0.0330674687098096,23098,GoEmotions,Curiosity,SD units,A,FALSE
+control,-8,0.00508172105214964,4088,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-7,0.0270361948355263,22359,GoEmotions,Curiosity,SD units,A,FALSE
+control,-7,0.003428032559443,3838,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-6,0.0213026274397805,22762,GoEmotions,Curiosity,SD units,A,FALSE
+control,-6,0.0106368230701749,3935,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-5,0.0473671339274857,22220,GoEmotions,Curiosity,SD units,A,FALSE
+control,-5,0.000816070354638261,3829,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-4,0.0422675078632315,22357,GoEmotions,Curiosity,SD units,A,FALSE
+control,-4,0.0236620353767667,4170,GoEmotions,Curiosity,SD units,A,FALSE
+control,-3,-0.0160284589483898,4227,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-3,0.0362449283165515,21934,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-2,0.0282390163165381,22540,GoEmotions,Curiosity,SD units,A,FALSE
+control,-2,-0.0151677843819619,4396,GoEmotions,Curiosity,SD units,A,FALSE
+control,-1,-0.00336186447112996,4856,GoEmotions,Curiosity,SD units,A,FALSE
+treated,-1,0.0384038993115141,21485,GoEmotions,Curiosity,SD units,A,FALSE
+treated,1,0.0510589617426743,19892,GoEmotions,Curiosity,SD units,A,FALSE
+control,1,-0.0110159977784614,4469,GoEmotions,Curiosity,SD units,A,FALSE
+treated,2,0.0546273947031886,17387,GoEmotions,Curiosity,SD units,A,FALSE
+control,2,0.00417526547938723,4590,GoEmotions,Curiosity,SD units,A,FALSE
+treated,3,0.0450226306419974,15405,GoEmotions,Curiosity,SD units,A,FALSE
+control,3,0.0395957722190045,3943,GoEmotions,Curiosity,SD units,A,FALSE
+treated,4,0.046481679655414,17520,GoEmotions,Curiosity,SD units,A,FALSE
+control,4,0.0704116079119396,4560,GoEmotions,Curiosity,SD units,A,FALSE
+treated,5,0.0373155423488763,16916,GoEmotions,Curiosity,SD units,A,FALSE
+control,5,0.0123255734290551,4134,GoEmotions,Curiosity,SD units,A,FALSE
+control,6,0.0275582503071987,4512,GoEmotions,Curiosity,SD units,A,FALSE
+treated,6,0.0459908655376295,17640,GoEmotions,Curiosity,SD units,A,FALSE
+treated,7,0.0282291380899724,16488,GoEmotions,Curiosity,SD units,A,FALSE
+control,7,0.0199519683651052,4025,GoEmotions,Curiosity,SD units,A,FALSE
+control,8,0.0403504439374327,4123,GoEmotions,Curiosity,SD units,A,FALSE
+treated,8,0.046960113588416,16181,GoEmotions,Curiosity,SD units,A,FALSE
+treated,9,0.0203978076356703,16119,GoEmotions,Curiosity,SD units,A,FALSE
+control,9,0.0259569111611156,4562,GoEmotions,Curiosity,SD units,A,FALSE
+treated,10,0.0494146436921805,15890,GoEmotions,Curiosity,SD units,A,FALSE
+control,10,0.0411071170160996,4701,GoEmotions,Curiosity,SD units,A,FALSE
+treated,11,0.0553835417627233,15435,GoEmotions,Curiosity,SD units,A,FALSE
+control,11,0.050010134066189,4431,GoEmotions,Curiosity,SD units,A,FALSE
+treated,12,0.0440586925700235,16613,GoEmotions,Curiosity,SD units,A,FALSE
+control,12,-0.0107866266979759,4597,GoEmotions,Curiosity,SD units,A,FALSE
+treated,13,0.0419917957210677,16037,GoEmotions,Curiosity,SD units,A,FALSE
+control,13,0.00791421398041048,4347,GoEmotions,Curiosity,SD units,A,FALSE
+treated,14,0.0511284504357134,15772,GoEmotions,Curiosity,SD units,A,FALSE
+control,14,0.00538172038281032,4428,GoEmotions,Curiosity,SD units,A,FALSE
+control,-14,-0.0120593362789499,3651,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-14,0.0627661758635017,18679,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-13,0.057705590117485,16266,GoEmotions,Disappointment,SD units,A,FALSE
+control,-13,0.0284782592292923,3094,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-12,0.0729431425452194,12809,GoEmotions,Disappointment,SD units,A,FALSE
+control,-12,0.0395987917460212,2140,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-11,0.0600862215010602,17394,GoEmotions,Disappointment,SD units,A,FALSE
+control,-11,-0.000730768978146539,3168,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-10,0.0618760645221586,21121,GoEmotions,Disappointment,SD units,A,FALSE
+control,-10,-0.0117308381398015,3642,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-9,0.0649462052701078,22390,GoEmotions,Disappointment,SD units,A,FALSE
+control,-9,-0.0237800827576562,3667,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-8,0.0478124938550173,23098,GoEmotions,Disappointment,SD units,A,FALSE
+control,-8,-0.00669050868233062,4088,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-7,0.0622316818540067,22359,GoEmotions,Disappointment,SD units,A,FALSE
+control,-7,-0.00380284475939086,3838,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-6,0.045249758636298,22762,GoEmotions,Disappointment,SD units,A,FALSE
+control,-6,0.00975358138032565,3935,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-5,0.0548536571115959,22220,GoEmotions,Disappointment,SD units,A,FALSE
+control,-5,-0.0192897944515388,3829,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-4,0.0553546358450451,22357,GoEmotions,Disappointment,SD units,A,FALSE
+control,-4,-0.0207430629605991,4170,GoEmotions,Disappointment,SD units,A,FALSE
+control,-3,-3.90146769639449e-05,4227,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-3,0.0557958058716652,21934,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-2,0.0704613118661723,22540,GoEmotions,Disappointment,SD units,A,FALSE
+control,-2,0.0219828491604604,4396,GoEmotions,Disappointment,SD units,A,FALSE
+control,-1,0.0145941353051672,4856,GoEmotions,Disappointment,SD units,A,FALSE
+treated,-1,0.0717742371844416,21485,GoEmotions,Disappointment,SD units,A,FALSE
+treated,1,0.0699282022839849,19892,GoEmotions,Disappointment,SD units,A,FALSE
+control,1,-0.0201144880150756,4469,GoEmotions,Disappointment,SD units,A,FALSE
+treated,2,0.0669464232825162,17387,GoEmotions,Disappointment,SD units,A,FALSE
+control,2,0.0202517086616323,4590,GoEmotions,Disappointment,SD units,A,FALSE
+treated,3,0.0497829486777363,15405,GoEmotions,Disappointment,SD units,A,FALSE
+control,3,-0.00557688763595896,3943,GoEmotions,Disappointment,SD units,A,FALSE
+treated,4,0.0435483858880319,17520,GoEmotions,Disappointment,SD units,A,FALSE
+control,4,-0.0350335878147761,4560,GoEmotions,Disappointment,SD units,A,FALSE
+treated,5,0.06394992686218,16916,GoEmotions,Disappointment,SD units,A,FALSE
+control,5,-0.0191357466013505,4134,GoEmotions,Disappointment,SD units,A,FALSE
+control,6,-0.0133181870782401,4512,GoEmotions,Disappointment,SD units,A,FALSE
+treated,6,0.0543613030199608,17640,GoEmotions,Disappointment,SD units,A,FALSE
+treated,7,0.0551697659722012,16488,GoEmotions,Disappointment,SD units,A,FALSE
+control,7,-0.028670357499568,4025,GoEmotions,Disappointment,SD units,A,FALSE
+control,8,-0.0225081232457541,4123,GoEmotions,Disappointment,SD units,A,FALSE
+treated,8,0.0537202673914384,16181,GoEmotions,Disappointment,SD units,A,FALSE
+treated,9,0.0486903730277727,16119,GoEmotions,Disappointment,SD units,A,FALSE
+control,9,-0.0265930647049029,4562,GoEmotions,Disappointment,SD units,A,FALSE
+treated,10,0.0430803267996997,15890,GoEmotions,Disappointment,SD units,A,FALSE
+control,10,0.00105042399021241,4701,GoEmotions,Disappointment,SD units,A,FALSE
+treated,11,0.0631298552845412,15435,GoEmotions,Disappointment,SD units,A,FALSE
+control,11,-0.0197990020725338,4431,GoEmotions,Disappointment,SD units,A,FALSE
+treated,12,0.0591538753461447,16613,GoEmotions,Disappointment,SD units,A,FALSE
+control,12,-0.0177007488555737,4597,GoEmotions,Disappointment,SD units,A,FALSE
+treated,13,0.036580092860244,16037,GoEmotions,Disappointment,SD units,A,FALSE
+control,13,-0.0151305338057646,4347,GoEmotions,Disappointment,SD units,A,FALSE
+treated,14,0.0484598474347422,15772,GoEmotions,Disappointment,SD units,A,FALSE
+control,14,-0.0135345446457809,4428,GoEmotions,Disappointment,SD units,A,FALSE
+control,-14,0.0251235480858213,3651,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-14,-0.00998565410759522,18679,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-13,-0.0106333418887027,16266,GoEmotions,Disapproval,SD units,A,FALSE
+control,-13,0.014561664125372,3094,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-12,-0.0193872746478628,12809,GoEmotions,Disapproval,SD units,A,FALSE
+control,-12,-0.0124525793911356,2140,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-11,-0.0120821023481655,17394,GoEmotions,Disapproval,SD units,A,FALSE
+control,-11,0.0442165069160964,3168,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-10,-0.0183423416065742,21121,GoEmotions,Disapproval,SD units,A,FALSE
+control,-10,0.0180003780325022,3642,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-9,-0.0190001073938411,22390,GoEmotions,Disapproval,SD units,A,FALSE
+control,-9,-0.0439135268930903,3667,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-8,-0.0298960462719545,23098,GoEmotions,Disapproval,SD units,A,FALSE
+control,-8,-0.0061963069001829,4088,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-7,-0.0276738099975858,22359,GoEmotions,Disapproval,SD units,A,FALSE
+control,-7,0.0108677356023219,3838,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-6,-0.024623933339956,22762,GoEmotions,Disapproval,SD units,A,FALSE
+control,-6,-0.023108713143704,3935,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-5,-0.0392671205000116,22220,GoEmotions,Disapproval,SD units,A,FALSE
+control,-5,-0.00639551742828816,3829,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-4,-0.0322849807217375,22357,GoEmotions,Disapproval,SD units,A,FALSE
+control,-4,-0.0157649238832281,4170,GoEmotions,Disapproval,SD units,A,FALSE
+control,-3,0.0205565331009317,4227,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-3,-0.0280426074091816,21934,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-2,-0.0182930354494447,22540,GoEmotions,Disapproval,SD units,A,FALSE
+control,-2,-0.0131469093444132,4396,GoEmotions,Disapproval,SD units,A,FALSE
+control,-1,-0.00392365611258609,4856,GoEmotions,Disapproval,SD units,A,FALSE
+treated,-1,-0.0464912266537386,21485,GoEmotions,Disapproval,SD units,A,FALSE
+treated,1,-0.0227493807255977,19892,GoEmotions,Disapproval,SD units,A,FALSE
+control,1,-0.00735868967459336,4469,GoEmotions,Disapproval,SD units,A,FALSE
+treated,2,-0.0201400603927849,17387,GoEmotions,Disapproval,SD units,A,FALSE
+control,2,0.00233762041592902,4590,GoEmotions,Disapproval,SD units,A,FALSE
+treated,3,-0.0113545706914046,15405,GoEmotions,Disapproval,SD units,A,FALSE
+control,3,-0.0142210301962233,3943,GoEmotions,Disapproval,SD units,A,FALSE
+treated,4,-0.0247113155440282,17520,GoEmotions,Disapproval,SD units,A,FALSE
+control,4,-0.0126892447800573,4560,GoEmotions,Disapproval,SD units,A,FALSE
+treated,5,-0.0279891377798411,16916,GoEmotions,Disapproval,SD units,A,FALSE
+control,5,0.0164006652173327,4134,GoEmotions,Disapproval,SD units,A,FALSE
+control,6,-0.0150999221959181,4512,GoEmotions,Disapproval,SD units,A,FALSE
+treated,6,-0.0271743020719253,17640,GoEmotions,Disapproval,SD units,A,FALSE
+treated,7,-0.0175328972216327,16488,GoEmotions,Disapproval,SD units,A,FALSE
+control,7,0.00976682946885078,4025,GoEmotions,Disapproval,SD units,A,FALSE
+control,8,-0.00846963499365685,4123,GoEmotions,Disapproval,SD units,A,FALSE
+treated,8,0.00212466086993375,16181,GoEmotions,Disapproval,SD units,A,FALSE
+treated,9,-0.00223258406553573,16119,GoEmotions,Disapproval,SD units,A,FALSE
+control,9,0.0206858010836525,4562,GoEmotions,Disapproval,SD units,A,FALSE
+treated,10,-0.0276562052613542,15890,GoEmotions,Disapproval,SD units,A,FALSE
+control,10,0.00665608713569467,4701,GoEmotions,Disapproval,SD units,A,FALSE
+treated,11,-0.01565031773186,15435,GoEmotions,Disapproval,SD units,A,FALSE
+control,11,-0.00279280342445022,4431,GoEmotions,Disapproval,SD units,A,FALSE
+treated,12,-0.00423952704835919,16613,GoEmotions,Disapproval,SD units,A,FALSE
+control,12,0.000403690236421897,4597,GoEmotions,Disapproval,SD units,A,FALSE
+treated,13,-0.0289116682470371,16037,GoEmotions,Disapproval,SD units,A,FALSE
+control,13,0.020866295823992,4347,GoEmotions,Disapproval,SD units,A,FALSE
+treated,14,-0.0102851222568298,15772,GoEmotions,Disapproval,SD units,A,FALSE
+control,14,0.00294669825077429,4428,GoEmotions,Disapproval,SD units,A,FALSE
+control,-14,0.0139367272048575,3651,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-14,0.191992212161821,18679,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-13,0.179968790144542,16266,GoEmotions,Gratitude,SD units,A,FALSE
+control,-13,0.0347353454820774,3094,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-12,0.192099863081436,12809,GoEmotions,Gratitude,SD units,A,FALSE
+control,-12,-0.0241107963062391,2140,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-11,0.193885228293008,17394,GoEmotions,Gratitude,SD units,A,FALSE
+control,-11,0.0155821096755169,3168,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-10,0.190176696446059,21121,GoEmotions,Gratitude,SD units,A,FALSE
+control,-10,-0.00319047046089926,3642,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-9,0.188632510052053,22390,GoEmotions,Gratitude,SD units,A,FALSE
+control,-9,-0.0321629210199236,3667,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-8,0.222252774015269,23098,GoEmotions,Gratitude,SD units,A,FALSE
+control,-8,-0.0129345685188279,4088,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-7,0.213560145889507,22359,GoEmotions,Gratitude,SD units,A,FALSE
+control,-7,0.0159816408093838,3838,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-6,0.21089897661226,22762,GoEmotions,Gratitude,SD units,A,FALSE
+control,-6,-0.0186398399637573,3935,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-5,0.217712730842048,22220,GoEmotions,Gratitude,SD units,A,FALSE
+control,-5,-0.015433622429186,3829,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-4,0.226812805874746,22357,GoEmotions,Gratitude,SD units,A,FALSE
+control,-4,-0.0132544961680757,4170,GoEmotions,Gratitude,SD units,A,FALSE
+control,-3,-0.0191554759527634,4227,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-3,0.211593143231273,21934,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-2,0.214391123358611,22540,GoEmotions,Gratitude,SD units,A,FALSE
+control,-2,0.00626778227246477,4396,GoEmotions,Gratitude,SD units,A,FALSE
+control,-1,0.0424444645214645,4856,GoEmotions,Gratitude,SD units,A,FALSE
+treated,-1,0.211596953193326,21485,GoEmotions,Gratitude,SD units,A,FALSE
+treated,1,0.172727805003871,19892,GoEmotions,Gratitude,SD units,A,FALSE
+control,1,-0.0526478173984313,4469,GoEmotions,Gratitude,SD units,A,FALSE
+treated,2,0.155121298070233,17387,GoEmotions,Gratitude,SD units,A,FALSE
+control,2,0.00287968038916963,4590,GoEmotions,Gratitude,SD units,A,FALSE
+treated,3,0.136353475964698,15405,GoEmotions,Gratitude,SD units,A,FALSE
+control,3,-0.0458424181442983,3943,GoEmotions,Gratitude,SD units,A,FALSE
+treated,4,0.136289810157251,17520,GoEmotions,Gratitude,SD units,A,FALSE
+control,4,-0.0490984425195801,4560,GoEmotions,Gratitude,SD units,A,FALSE
+treated,5,0.153379540100363,16916,GoEmotions,Gratitude,SD units,A,FALSE
+control,5,-0.0387603510698211,4134,GoEmotions,Gratitude,SD units,A,FALSE
+control,6,-0.0259565939752489,4512,GoEmotions,Gratitude,SD units,A,FALSE
+treated,6,0.122227672166002,17640,GoEmotions,Gratitude,SD units,A,FALSE
+treated,7,0.114302626957196,16488,GoEmotions,Gratitude,SD units,A,FALSE
+control,7,-0.0320717381939284,4025,GoEmotions,Gratitude,SD units,A,FALSE
+control,8,-0.0356610744543224,4123,GoEmotions,Gratitude,SD units,A,FALSE
+treated,8,0.118199948310852,16181,GoEmotions,Gratitude,SD units,A,FALSE
+treated,9,0.118555811789313,16119,GoEmotions,Gratitude,SD units,A,FALSE
+control,9,-0.0343647174877525,4562,GoEmotions,Gratitude,SD units,A,FALSE
+treated,10,0.116150452749902,15890,GoEmotions,Gratitude,SD units,A,FALSE
+control,10,-0.0252289636034938,4701,GoEmotions,Gratitude,SD units,A,FALSE
+treated,11,0.10872372271199,15435,GoEmotions,Gratitude,SD units,A,FALSE
+control,11,-0.0361381189506722,4431,GoEmotions,Gratitude,SD units,A,FALSE
+treated,12,0.100744387927591,16613,GoEmotions,Gratitude,SD units,A,FALSE
+control,12,-0.0210784696717292,4597,GoEmotions,Gratitude,SD units,A,FALSE
+treated,13,0.0924224613552714,16037,GoEmotions,Gratitude,SD units,A,FALSE
+control,13,-0.0398314107149721,4347,GoEmotions,Gratitude,SD units,A,FALSE
+treated,14,0.0942237193705816,15772,GoEmotions,Gratitude,SD units,A,FALSE
+control,14,-0.0170675517342842,4428,GoEmotions,Gratitude,SD units,A,FALSE
+control,-14,-0.0309806043412591,3651,GoEmotions,Neutral,SD units,A,TRUE
+treated,-14,-0.206709452434481,18679,GoEmotions,Neutral,SD units,A,TRUE
+treated,-13,-0.19204013435401,16266,GoEmotions,Neutral,SD units,A,TRUE
+control,-13,-0.0112601022163704,3094,GoEmotions,Neutral,SD units,A,TRUE
+treated,-12,-0.20116976502079,12809,GoEmotions,Neutral,SD units,A,TRUE
+control,-12,0.0237935895893495,2140,GoEmotions,Neutral,SD units,A,TRUE
+treated,-11,-0.216211444880756,17394,GoEmotions,Neutral,SD units,A,TRUE
+control,-11,-0.0314448421478893,3168,GoEmotions,Neutral,SD units,A,TRUE
+treated,-10,-0.213020932269989,21121,GoEmotions,Neutral,SD units,A,TRUE
+control,-10,-0.00582414906678841,3642,GoEmotions,Neutral,SD units,A,TRUE
+treated,-9,-0.204946478024762,22390,GoEmotions,Neutral,SD units,A,TRUE
+control,-9,0.00942421480366269,3667,GoEmotions,Neutral,SD units,A,TRUE
+treated,-8,-0.217214967324225,23098,GoEmotions,Neutral,SD units,A,TRUE
+control,-8,0.00991818326259055,4088,GoEmotions,Neutral,SD units,A,TRUE
+treated,-7,-0.201370806015318,22359,GoEmotions,Neutral,SD units,A,TRUE
+control,-7,0.0157971459375468,3838,GoEmotions,Neutral,SD units,A,TRUE
+treated,-6,-0.207684252200453,22762,GoEmotions,Neutral,SD units,A,TRUE
+control,-6,0.0166641362999556,3935,GoEmotions,Neutral,SD units,A,TRUE
+treated,-5,-0.208662955828805,22220,GoEmotions,Neutral,SD units,A,TRUE
+control,-5,0.0053758997656876,3829,GoEmotions,Neutral,SD units,A,TRUE
+treated,-4,-0.219768982598824,22357,GoEmotions,Neutral,SD units,A,TRUE
+control,-4,0.0254144982564091,4170,GoEmotions,Neutral,SD units,A,TRUE
+control,-3,0.0152407210919158,4227,GoEmotions,Neutral,SD units,A,TRUE
+treated,-3,-0.209647877124797,21934,GoEmotions,Neutral,SD units,A,TRUE
+treated,-2,-0.201033281253257,22540,GoEmotions,Neutral,SD units,A,TRUE
+control,-2,-0.00700865810840076,4396,GoEmotions,Neutral,SD units,A,TRUE
+control,-1,-0.0295763435836577,4856,GoEmotions,Neutral,SD units,A,TRUE
+treated,-1,-0.192174342850865,21485,GoEmotions,Neutral,SD units,A,TRUE
+treated,1,-0.17799912057289,19892,GoEmotions,Neutral,SD units,A,TRUE
+control,1,0.0543792571329625,4469,GoEmotions,Neutral,SD units,A,TRUE
+treated,2,-0.171791929243273,17387,GoEmotions,Neutral,SD units,A,TRUE
+control,2,-0.00743357830141146,4590,GoEmotions,Neutral,SD units,A,TRUE
+treated,3,-0.150006986394831,15405,GoEmotions,Neutral,SD units,A,TRUE
+control,3,0.0381653535401801,3943,GoEmotions,Neutral,SD units,A,TRUE
+treated,4,-0.138243773160051,17520,GoEmotions,Neutral,SD units,A,TRUE
+control,4,0.0239982586751115,4560,GoEmotions,Neutral,SD units,A,TRUE
+treated,5,-0.159892255093977,16916,GoEmotions,Neutral,SD units,A,TRUE
+control,5,0.0110859636678833,4134,GoEmotions,Neutral,SD units,A,TRUE
+control,6,0.025136777404596,4512,GoEmotions,Neutral,SD units,A,TRUE
+treated,6,-0.133744353472974,17640,GoEmotions,Neutral,SD units,A,TRUE
+treated,7,-0.129652937897709,16488,GoEmotions,Neutral,SD units,A,TRUE
+control,7,0.0168553903447397,4025,GoEmotions,Neutral,SD units,A,TRUE
+control,8,0.00524553373713206,4123,GoEmotions,Neutral,SD units,A,TRUE
+treated,8,-0.146831818546104,16181,GoEmotions,Neutral,SD units,A,TRUE
+treated,9,-0.141761833849084,16119,GoEmotions,Neutral,SD units,A,TRUE
+control,9,0.00285569205985964,4562,GoEmotions,Neutral,SD units,A,TRUE
+treated,10,-0.139819777027023,15890,GoEmotions,Neutral,SD units,A,TRUE
+control,10,-0.00424401681110959,4701,GoEmotions,Neutral,SD units,A,TRUE
+treated,11,-0.128909931754807,15435,GoEmotions,Neutral,SD units,A,TRUE
+control,11,0.00836641529514389,4431,GoEmotions,Neutral,SD units,A,TRUE
+treated,12,-0.122095909235324,16613,GoEmotions,Neutral,SD units,A,TRUE
+control,12,0.0136476812595097,4597,GoEmotions,Neutral,SD units,A,TRUE
+treated,13,-0.101319039085378,16037,GoEmotions,Neutral,SD units,A,TRUE
+control,13,0.0153626792778506,4347,GoEmotions,Neutral,SD units,A,TRUE
+treated,14,-0.123729968265623,15772,GoEmotions,Neutral,SD units,A,TRUE
+control,14,0.0174125301825601,4428,GoEmotions,Neutral,SD units,A,TRUE

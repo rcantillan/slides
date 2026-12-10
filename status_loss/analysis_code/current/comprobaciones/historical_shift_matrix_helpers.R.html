@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>comprobaciones/historical_shift_matrix_helpers.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>comprobaciones/historical_shift_matrix_helpers.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Implementación histórica; la ruta actual usa regresiones directas.</span>
+<span id="L2"><a href="#L2">   2</a> # Gaussian fits: retain ALL training rows; average prediction changes over S_delta.</span>
+<span id="L3"><a href="#L3">   3</a> # Bootstrap penalties/bases and empirical support membership are held fixed.</span>
+<span id="L4"><a href="#L4">   4</a> relative_basis &lt;- function(fit, training, targets, shift) {</span>
+<span id="L5"><a href="#L5">   5</a>   shifted &lt;- data.table::copy(targets)</span>
+<span id="L6"><a href="#L6">   6</a>   shifted$rel_loss &lt;- shifted$rel_loss + shift</span>
+<span id="L7"><a href="#L7">   7</a>   if (inherits(fit, &#x27;gam&#x27;)) {</span>
+<span id="L8"><a href="#L8">   8</a>     X &lt;- predict(fit, training, type=&#x27;lpmatrix&#x27;)</span>
+<span id="L9"><a href="#L9">   9</a>     K &lt;- predict(fit, shifted, type=&#x27;lpmatrix&#x27;) - predict(fit, targets, type=&#x27;lpmatrix&#x27;)</span>
+<span id="L10"><a href="#L10">  10</a>     P &lt;- matrix(0, ncol(X), ncol(X)); j &lt;- 0L</span>
+<span id="L11"><a href="#L11">  11</a>     for (sm in fit$smooth) for (S in sm$S) {</span>
+<span id="L12"><a href="#L12">  12</a>       j &lt;- j + 1L; cols &lt;- sm$first.para:sm$last.para</span>
+<span id="L13"><a href="#L13">  13</a>       P[cols, cols] &lt;- P[cols, cols] + fit$sp[j] * S</span>
+<span id="L14"><a href="#L14">  14</a>     }</span>
+<span id="L15"><a href="#L15">  15</a>   } else {</span>
+<span id="L16"><a href="#L16">  16</a>     keep &lt;- !is.na(coef(fit)); tt &lt;- delete.response(terms(fit))</span>
+<span id="L17"><a href="#L17">  17</a>     X &lt;- model.matrix(fit)[,keep,drop=FALSE]</span>
+<span id="L18"><a href="#L18">  18</a>     K &lt;- (model.matrix(tt, shifted) - model.matrix(tt, targets))[,keep,drop=FALSE]</span>
+<span id="L19"><a href="#L19">  19</a>     P &lt;- matrix(0, ncol(X), ncol(X))</span>
+<span id="L20"><a href="#L20">  20</a>   }</span>
+<span id="L21"><a href="#L21">  21</a>   scale &lt;- sqrt(colMeans(X^2)); scale[scale == 0] &lt;- 1</span>
+<span id="L22"><a href="#L22">  22</a>   list(X=sweep(X,2,scale,&#x27;/&#x27;), K=sweep(K,2,scale,&#x27;/&#x27;), P=P/outer(scale,scale))</span>
+<span id="L23"><a href="#L23">  23</a> }</span>
+<span id="L24"><a href="#L24">  24</a> relative_coefficients &lt;- function(basis, y, training_weights) {</span>
+<span id="L25"><a href="#L25">  25</a>   stopifnot(length(y)==nrow(basis$X), length(training_weights)==length(y))</span>
+<span id="L26"><a href="#L26">  26</a>   solve(crossprod(basis$X, basis$X * training_weights) + basis$P,</span>
+<span id="L27"><a href="#L27">  27</a>         crossprod(basis$X, y * training_weights), tol=1e-20)</span>
+<span id="L28"><a href="#L28">  28</a> }</span>
+<span id="L29"><a href="#L29">  29</a> relative_target_mean &lt;- function(K, beta, target_weights) {</span>
+<span id="L30"><a href="#L30">  30</a>   if (sum(target_weights)==0) stop(&#x27;Empty resampled target population.&#x27;)</span>
+<span id="L31"><a href="#L31">  31</a>   weighted.mean(drop(K %*% beta), target_weights)</span>
+<span id="L32"><a href="#L32">  32</a> }</span></pre>

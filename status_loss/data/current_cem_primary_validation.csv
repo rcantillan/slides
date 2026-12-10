@@ -1,0 +1,13 @@
+design,outcome,specification,reference,task,direct,error
+CEM main,a_log,No activity control,Last pre week,22,-0.0341030961824259,-6.14716610947141e-14
+CEM main,a_log,No activity control,All pre weeks: equal-week weighting,21,-0.00237996823892961,-6.96942503708442e-14
+CEM main,aa_log,No activity control,Last pre week,28,-0.0130813562389956,-1.0548853457415e-14
+CEM main,aa_log,No activity control,All pre weeks: equal-week weighting,27,-0.00499163716352868,-1.99874838902048e-14
+CEM main,c_log,No activity control,Last pre week,34,0.0569443053385006,-6.34908792207511e-15
+CEM main,c_log,No activity control,All pre weeks: equal-week weighting,33,-0.00588929937399718,-2.76514922070703e-14
+CEM empirical volume,a_log,No activity control,Last pre week,4,-0.0375590756870333,-1.77774461818103e-14
+CEM empirical volume,a_log,No activity control,All pre weeks: equal-week weighting,3,-0.00647739667121872,1.38777878078145e-14
+CEM empirical volume,aa_log,No activity control,Last pre week,10,-0.0181961548123136,-1.95503335742586e-14
+CEM empirical volume,aa_log,No activity control,All pre weeks: equal-week weighting,9,-0.0136306400994541,1.13242748511766e-14
+CEM empirical volume,c_log,No activity control,Last pre week,16,0.0262076027033519,-2.95631574775967e-14
+CEM empirical volume,c_log,No activity control,All pre weeks: equal-week weighting,15,-0.0365743912178111,1.90819582357449e-14

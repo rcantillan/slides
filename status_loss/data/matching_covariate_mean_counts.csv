@@ -1,0 +1,9 @@
+design,treated,users,effective_users,before_users
+PSM raw 1:1,1,34216,34216,49588
+PSM raw 1:1,0,34216,34216,47071
+PSM raw with replacement,1,47838,47838,49588
+PSM raw with replacement,0,10410,1685.86015859124,47071
+CEM main,1,21200,21200,49588
+CEM main,0,46101,7550.21214255229,47071
+CEM empirical volume,1,21304,21304,49588
+CEM empirical volume,0,45978,7637.32851390534,47071

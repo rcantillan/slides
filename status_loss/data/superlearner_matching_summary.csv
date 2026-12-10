@@ -1,0 +1,2 @@
+design,learners,eligible_treated_users,eligible_control_users,matched_treated_users,matched_control_users,treated_retained_pct,control_effective_n,maximum_absolute_smd
+PSM/Mahalanobis with cross-fitted Super Learner propensity,SL.mean; SL.glm; SL.glmnet; SL.gam; SL.ranger,49568,19396,3649,3649,7.36160426081343,3649,0.0340443457029377

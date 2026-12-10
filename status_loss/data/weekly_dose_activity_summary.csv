@@ -1,0 +1,7 @@
+outcome,period,weeks,negative_intervals,positive_intervals,min_estimate,max_estimate,training_min,training_max,target_min,target_max
+accepted_answers,Pre-policy diagnostic,14,1,1,-0.00546557223662449,0.00494898261847679,6929,12149,1972,3567
+accepted_answers,Post-policy shift contrast,14,6,0,-0.0261216254141089,0.0088101614866463,6505,8790,1821,2470
+answers,Pre-policy diagnostic,14,0,2,-0.00574303613525216,0.00860925566250402,6929,12149,1972,3567
+answers,Post-policy shift contrast,14,3,0,-0.0298274482804752,0.0030082782053011,6505,8790,1821,2470
+comments,Pre-policy diagnostic,14,1,1,-0.0128586861174681,0.012132804876471,6929,12149,1972,3567
+comments,Post-policy shift contrast,14,0,0,-0.0261794371115096,0.0146528955997646,6505,8790,1821,2470

@@ -1,0 +1,13 @@
+design,variable,smd,design_label,variable_label
+No matching,pre_comments,0.214437928406648,No matching,Prior comments
+No matching,tenure,0.470306790916228,No matching,Tenure
+No matching,reputation_pre,0.217815003309833,No matching,Prior reputation
+No matching,n_answers_pre,0.169745028964135,No matching,Prior answers
+PSM raw 1:1,pre_comments,0.0221636178970256,PSM 1:1,Prior comments
+PSM raw 1:1,tenure,-0.00358508898919507,PSM 1:1,Tenure
+PSM raw 1:1,reputation_pre,0.0167128089452851,PSM 1:1,Prior reputation
+PSM raw 1:1,n_answers_pre,-0.0010615982375086,PSM 1:1,Prior answers
+PSM raw with replacement,pre_comments,0.00884068869407152,PSM with replacement,Prior comments
+PSM raw with replacement,tenure,0.00127898223424721,PSM with replacement,Tenure
+PSM raw with replacement,reputation_pre,0.00286178853940116,PSM with replacement,Prior reputation
+PSM raw with replacement,n_answers_pre,-0.00129810135610436,PSM with replacement,Prior answers

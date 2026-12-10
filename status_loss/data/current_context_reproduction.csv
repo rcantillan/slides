@@ -1,0 +1,17 @@
+unit,design,outcome,saved,reproduced,estimator_panel,users_input,controls_input,users_all_periods,controls_all_periods,dynamic_n,dynamic_max_difference,difference,pass
+1 Own question: on an answer,CEM main,gratitude,-0.0893438822397371,-0.0893438822397371,FALSE,1124,332,193,43,0,,0,TRUE
+3 Others' question: on own answer,CEM main,gratitude,0.0208456273765444,0.0208456273765444,FALSE,891,294,266,74,0,,4.16333634234434e-17,TRUE
+First comment on own answer,CEM main,gratitude,0.0167847408529992,0.0167847408529992,FALSE,891,294,264,74,0,,-1.38777878078145e-17,TRUE
+First reaction to an answer received,CEM main,gratitude,-0.111394058983297,-0.111394058983297,FALSE,1124,332,189,42,0,,4.02455846426619e-16,TRUE
+1 Own question: on an answer,PSM/Mahalanobis,gratitude,-0.0577483862703856,-0.0577483862703856,FALSE,748,369,115,50,0,,-3.46944695195361e-17,TRUE
+3 Others' question: on own answer,PSM/Mahalanobis,gratitude,0.00886518986921323,0.00886518986921323,FALSE,611,314,179,83,0,,3.46944695195361e-18,TRUE
+First comment on own answer,PSM/Mahalanobis,gratitude,0.00125026313531574,0.00125026313531574,FALSE,611,314,178,83,0,,-3.90312782094782e-18,TRUE
+First reaction to an answer received,PSM/Mahalanobis,gratitude,-0.0755584792551192,-0.0755584792551192,FALSE,748,369,114,49,0,,2.77555756156289e-17,TRUE
+1 Own question: on an answer,CEM main,thanks,-0.0791426673671482,-0.0791426673671482,FALSE,1124,332,193,43,0,,5.55111512312578e-17,TRUE
+3 Others' question: on own answer,CEM main,thanks,0.0251364716598606,0.0251364716598606,FALSE,891,294,266,74,0,,4.16333634234434e-17,TRUE
+First comment on own answer,CEM main,thanks,0.0217039818728002,0.0217039818728002,FALSE,891,294,264,74,0,,-3.81639164714898e-17,TRUE
+First reaction to an answer received,CEM main,thanks,-0.100902405837307,-0.100902405837307,FALSE,1124,332,189,42,0,,-4.71844785465692e-16,TRUE
+1 Own question: on an answer,PSM/Mahalanobis,thanks,-0.0676113609757578,-0.0676113609757578,FALSE,748,369,115,50,0,,4.16333634234434e-17,TRUE
+3 Others' question: on own answer,PSM/Mahalanobis,thanks,0.0256183868408404,0.0256183868408404,FALSE,611,314,179,83,0,,-3.46944695195361e-17,TRUE
+First comment on own answer,PSM/Mahalanobis,thanks,0.0158438003562573,0.0158438003562573,FALSE,611,314,178,83,0,,-2.77555756156289e-17,TRUE
+First reaction to an answer received,PSM/Mahalanobis,thanks,-0.0876495188480239,-0.0876495188480239,FALSE,748,369,114,49,0,,-1.38777878078145e-17,TRUE

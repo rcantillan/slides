@@ -1,0 +1,82 @@
+<!doctype html><meta charset="utf-8"><title>contexto/01_datos.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>contexto/01_datos.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Ejecutar desde la raíz del repositorio. Archivo directo, sin intermediarios.</span>
+<span id="L2"><a href="#L2">   2</a> # Build comment contexts once from the saved text and publication lookups.</span>
+<span id="L3"><a href="#L3">   3</a> # Keep unknown ownership/type as missing rather than guessing the context.</span>
+<span id="L4"><a href="#L4">   4</a> library(data.table)</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> # Set the folder containing the inputs already constructed by 01, 03 and 10.</span>
+<span id="L7"><a href="#L7">   7</a> ROOT &lt;- normalizePath(&quot;.&quot;, mustWork = TRUE)</span>
+<span id="L8"><a href="#L8">   8</a> DATA_DIR &lt;- file.path(ROOT, &quot;text_analysis&quot;, &quot;data&quot;)</span>
+<span id="L9"><a href="#L9">   9</a> comments &lt;- readRDS(file.path(DATA_DIR, &quot;text_comments.rds&quot;))</span>
+<span id="L10"><a href="#L10">  10</a> posts &lt;- readRDS(file.path(DATA_DIR, &quot;post_context_lookup.rds&quot;))</span>
+<span id="L11"><a href="#L11">  11</a> post_map &lt;- as.data.table(readRDS(file.path(DATA_DIR, &quot;post_type_map.rds&quot;)))</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> # Identify the parent publication&#x27;s type using the saved post_id lookup.</span>
+<span id="L14"><a href="#L14">  14</a> post_map &lt;- unique(post_map, by = &quot;post_id&quot;)</span>
+<span id="L15"><a href="#L15">  15</a> setnames(post_map, &quot;post_type_status&quot;, &quot;parent_type&quot;)</span>
+<span id="L16"><a href="#L16">  16</a> comments &lt;- merge(comments, post_map, by = &quot;post_id&quot;, all.x = TRUE)</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> # Link each comment to its question thread using the original comment record.</span>
+<span id="L19"><a href="#L19">  19</a> comment_threads &lt;- unique(posts[post_type == &quot;comment&quot;, .(comment_id = post_id, thread)], by = &quot;comment_id&quot;)</span>
+<span id="L20"><a href="#L20">  20</a> comments &lt;- merge(comments, comment_threads, by = &quot;comment_id&quot;, all.x = TRUE)</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> # Link the question owner and the parent answer&#x27;s author, time and recorded acceptance.</span>
+<span id="L23"><a href="#L23">  23</a> questions &lt;- unique(posts[post_type == &quot;question&quot;, .(thread = post_id, question_author = user_id)], by = &quot;thread&quot;)</span>
+<span id="L24"><a href="#L24">  24</a> answers &lt;- unique(posts[post_type == &quot;answer&quot;, .(post_id, answer_author = user_id,</span>
+<span id="L25"><a href="#L25">  25</a>                     answer_time = creation_date, answer_accepted = is_accepted)], by = &quot;post_id&quot;)</span>
+<span id="L26"><a href="#L26">  26</a> comments &lt;- merge(comments, questions, by = &quot;thread&quot;, all.x = TRUE)</span>
+<span id="L27"><a href="#L27">  27</a> comments &lt;- merge(comments, answers, by = &quot;post_id&quot;, all.x = TRUE)</span>
+<span id="L28"><a href="#L28">  28</a> </span>
+<span id="L29"><a href="#L29">  29</a> # Identify users who posted an answer in a given question thread.</span>
+<span id="L30"><a href="#L30">  30</a> answered &lt;- unique(posts[post_type == &quot;answer&quot;, .(user_id, thread)])</span>
+<span id="L31"><a href="#L31">  31</a> answered[, also_answered := TRUE]</span>
+<span id="L32"><a href="#L32">  32</a> comments &lt;- merge(comments, answered, by = c(&quot;user_id&quot;, &quot;thread&quot;), all.x = TRUE)</span>
+<span id="L33"><a href="#L33">  33</a> comments[is.na(also_answered), also_answered := FALSE]</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> # Record simple parent-post context and each user&#x27;s ownership relationship.</span>
+<span id="L36"><a href="#L36">  36</a> comments[, parent_context := fifelse(parent_type == &quot;question&quot;, &quot;Q-thread&quot;,</span>
+<span id="L37"><a href="#L37">  37</a>                                       fifelse(parent_type == &quot;answer&quot;, &quot;A-thread&quot;, NA_character_))]</span>
+<span id="L38"><a href="#L38">  38</a> comments[, own_question := !is.na(question_author) &amp; question_author == user_id]</span>
+<span id="L39"><a href="#L39">  39</a> comments[, own_answer := !is.na(answer_author) &amp; answer_author == user_id]</span>
+<span id="L40"><a href="#L40">  40</a> </span>
+<span id="L41"><a href="#L41">  41</a> # Assign the seven existing participation contexts only when the thread and parent type are known.</span>
+<span id="L42"><a href="#L42">  42</a> comments[, context := NA_character_]</span>
+<span id="L43"><a href="#L43">  43</a> comments[!is.na(thread) &amp; !is.na(parent_context) &amp; !is.na(question_author) &amp;</span>
+<span id="L44"><a href="#L44">  44</a>            (parent_type == &quot;question&quot; | !is.na(answer_author)), context := fcase(</span>
+<span id="L45"><a href="#L45">  45</a>   own_question &amp; parent_type == &quot;answer&quot;, &quot;1 Own question: on an answer&quot;,</span>
+<span id="L46"><a href="#L46">  46</a>   own_question, &quot;2 Own question: on the question&quot;,</span>
+<span id="L47"><a href="#L47">  47</a>   own_answer, &quot;3 Others&#x27; question: on own answer&quot;,</span>
+<span id="L48"><a href="#L48">  48</a>   also_answered &amp; parent_type == &quot;answer&quot;, &quot;4 Others&#x27; question, also answered: on another answer&quot;,</span>
+<span id="L49"><a href="#L49">  49</a>   also_answered, &quot;5 Others&#x27; question, also answered: on the question&quot;,</span>
+<span id="L50"><a href="#L50">  50</a>   parent_type == &quot;answer&quot;, &quot;6 Others&#x27; question, did not answer: on an answer&quot;,</span>
+<span id="L51"><a href="#L51">  51</a>   default = &quot;7 Others&#x27; question, did not answer: on the question&quot;)]</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> # Keep the four broader contexts used in the earlier gratitude decomposition.</span>
+<span id="L54"><a href="#L54">  54</a> comments[, broad_context := fcase(</span>
+<span id="L55"><a href="#L55">  55</a>   context == &quot;1 Own question: on an answer&quot;, &quot;Own question: on answer&quot;,</span>
+<span id="L56"><a href="#L56">  56</a>   context == &quot;2 Own question: on the question&quot;, &quot;Own question: on question&quot;,</span>
+<span id="L57"><a href="#L57">  57</a>   context == &quot;3 Others&#x27; question: on own answer&quot;, &quot;Own answer&quot;,</span>
+<span id="L58"><a href="#L58">  58</a>   !is.na(context), &quot;Others&#x27; thread&quot;, default = NA_character_)]</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> # Define explicit thanks and the existing high-gratitude threshold.</span>
+<span id="L61"><a href="#L61">  61</a> comments[, thanks := as.integer(grepl(&quot;\\b(thank|thanks|thx|ty)\\b&quot;, body, ignore.case = TRUE, perl = TRUE))]</span>
+<span id="L62"><a href="#L62">  62</a> comments[, high_gratitude := as.integer(gratitude &gt;= 0.5)]</span>
+<span id="L63"><a href="#L63">  63</a> </span>
+<span id="L64"><a href="#L64">  64</a> # Identify the first observed comment on each parent post within the available text window.</span>
+<span id="L65"><a href="#L65">  65</a> # This does not establish that it was the user&#x27;s first-ever response on that post.</span>
+<span id="L66"><a href="#L66">  66</a> comments &lt;- comments[order(user_id, post_id, creation_date, comment_id)]</span>
+<span id="L67"><a href="#L67">  67</a> comments[, first_on_post := seq_len(.N) == 1L, by = .(user_id, post_id)]</span>
+<span id="L68"><a href="#L68">  68</a> comments[, event := fcase(</span>
+<span id="L69"><a href="#L69">  69</a>   first_on_post &amp; context == &quot;1 Own question: on an answer&quot;, &quot;First reaction to an answer received&quot;,</span>
+<span id="L70"><a href="#L70">  70</a>   first_on_post &amp; context == &quot;3 Others&#x27; question: on own answer&quot;, &quot;First comment on own answer&quot;,</span>
+<span id="L71"><a href="#L71">  71</a>   default = NA_character_)]</span>
+<span id="L72"><a href="#L72">  72</a> </span>
+<span id="L73"><a href="#L73">  73</a> # Calculate response delays for descriptives; recorded acceptance is not acceptance at response time.</span>
+<span id="L74"><a href="#L74">  74</a> events &lt;- comments[!is.na(event)]</span>
+<span id="L75"><a href="#L75">  75</a> events[, hours_to_reaction := (creation_date - answer_time) / 3600]</span>
+<span id="L76"><a href="#L76">  76</a> events[, hours_bin := as.character(cut(hours_to_reaction, c(0, 1, 24, Inf), include.lowest = TRUE,</span>
+<span id="L77"><a href="#L77">  77</a>                                        labels = c(&quot;&lt; 1 h&quot;, &quot;1-24 h&quot;, &quot;&gt; 24 h&quot;)))]</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> # Save context inputs for all later descriptives and models.</span>
+<span id="L80"><a href="#L80">  80</a> stopifnot(!anyDuplicated(comments$comment_id))</span>
+<span id="L81"><a href="#L81">  81</a> saveRDS(comments, file.path(DATA_DIR, &quot;context_comments.rds&quot;))</span>
+<span id="L82"><a href="#L82">  82</a> saveRDS(events, file.path(DATA_DIR, &quot;context_events.rds&quot;))</span></pre>

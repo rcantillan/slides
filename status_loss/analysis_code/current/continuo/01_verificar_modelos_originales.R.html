@@ -1,0 +1,137 @@
+<!doctype html><meta charset="utf-8"><title>continuo/01_verificar_modelos_originales.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>continuo/01_verificar_modelos_originales.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Ejecutar desde la raíz del repositorio. Archivo directo, sin intermediarios.</span>
+<span id="L2"><a href="#L2">   2</a> # Verificar la especificación continua anterior, sin crear tipos de usuario.</span>
+<span id="L3"><a href="#L3">   3</a> # Conserva cuatro covariables continuas, los usuarios, el soporte y los contrastes originales.</span>
+<span id="L4"><a href="#L4">   4</a> # Lee los insumos históricos identificados en full26_sources.json; no cambia CEM.</span>
+<span id="L5"><a href="#L5">   5</a> # Se comprueban el signo, los puntos estimados y el bootstrap lineal contra las tablas guardadas.</span>
+<span id="L6"><a href="#L6">   6</a> library(data.table)</span>
+<span id="L7"><a href="#L7">   7</a> library(mgcv)</span>
+<span id="L8"><a href="#L8">   8</a> library(jsonlite)</span>
+<span id="L9"><a href="#L9">   9</a> setDTthreads(1L)</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> OUT &lt;- &quot;text_analysis/outputs/reviewed/continuous_procedure_check&quot;</span>
+<span id="L12"><a href="#L12">  12</a> dir.create(OUT, recursive = TRUE, showWarnings = FALSE)</span>
+<span id="L13"><a href="#L13">  13</a> unlink(file.path(OUT, &quot;VERIFIED&quot;))</span>
+<span id="L14"><a href="#L14">  14</a> index &lt;- fromJSON(&quot;text_analysis/presentation/data/full26_sources.json&quot;)</span>
+<span id="L15"><a href="#L15">  15</a> prepared_file &lt;- file.path(index$shifts, &quot;prepared.rds&quot;)</span>
+<span id="L16"><a href="#L16">  16</a> manifest_file &lt;- file.path(index$shifts, &quot;manifest.rds&quot;)</span>
+<span id="L17"><a href="#L17">  17</a> frame_file &lt;- file.path(index$matching_frame, &quot;matching_frame.csv&quot;)</span>
+<span id="L18"><a href="#L18">  18</a> reference_file &lt;- &quot;text_analysis/presentation/data/shared_history_shift_average.csv&quot;</span>
+<span id="L19"><a href="#L19">  19</a> input_files &lt;- c(prepared_file, manifest_file, frame_file, reference_file,</span>
+<span id="L20"><a href="#L20">  20</a>                  &quot;text_analysis/data/user_treatment_r.csv&quot;)</span>
+<span id="L21"><a href="#L21">  21</a> stopifnot(all(file.exists(input_files)), file.exists(file.path(index$shifts, &quot;VALIDATED&quot;)))</span>
+<span id="L22"><a href="#L22">  22</a> input_md5 &lt;- tools::md5sum(input_files)</span>
+<span id="L23"><a href="#L23">  23</a> prep &lt;- readRDS(prepared_file)</span>
+<span id="L24"><a href="#L24">  24</a> manifest &lt;- readRDS(manifest_file)</span>
+<span id="L25"><a href="#L25">  25</a> reference &lt;- fread(reference_file)</span>
+<span id="L26"><a href="#L26">  26</a> stopifnot(prep$window_weeks == 26L, manifest$draws == 200L)</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> frame &lt;- fread(frame_file, select = c(&quot;user_id&quot;, &quot;pre_comments&quot;, &quot;n_answers_pre&quot;, &quot;reputation_pre&quot;, &quot;tenure&quot;))</span>
+<span id="L29"><a href="#L29">  29</a> frame &lt;- frame[match(prep$ids, user_id)]</span>
+<span id="L30"><a href="#L30">  30</a> loss &lt;- fread(&quot;text_analysis/data/user_treatment_r.csv&quot;, select = c(&quot;user_id&quot;, &quot;status_penalty&quot;))</span>
+<span id="L31"><a href="#L31">  31</a> frame[loss, rel_loss := pmax(-i.status_penalty, 0) / pmax(reputation_pre + 1, 1), on = &quot;user_id&quot;]</span>
+<span id="L32"><a href="#L32">  32</a> stopifnot(identical(frame$user_id, prep$ids), all(frame$rel_loss &gt;= 0 &amp; frame$rel_loss &lt;= 1))</span>
+<span id="L33"><a href="#L33">  33</a> frame[, reputation_change := -rel_loss]</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> # El soporte original usa las mismas cuatro variables. Estos rangos no son nuevos tipos de usuario.</span>
+<span id="L36"><a href="#L36">  36</a> frame[, history := interaction(</span>
+<span id="L37"><a href="#L37">  37</a>   cut(pre_comments, c(-Inf, 1, 6, 21, Inf), include.lowest = TRUE, right = FALSE),</span>
+<span id="L38"><a href="#L38">  38</a>   cut(n_answers_pre, c(-Inf, 1, 6, 21, Inf), include.lowest = TRUE, right = FALSE),</span>
+<span id="L39"><a href="#L39">  39</a>   cut(reputation_pre, c(-Inf, 10, 100, 1000, 10000, Inf), include.lowest = TRUE, right = FALSE),</span>
+<span id="L40"><a href="#L40">  40</a>   cut(tenure, c(-Inf, 52, 104, 208, Inf), include.lowest = TRUE, right = FALSE), drop = TRUE)]</span>
+<span id="L41"><a href="#L41">  41</a> counts &lt;- frame[, .N, by = .(history, bin = floor(rel_loss / .025 + 1e-9))]</span>
+<span id="L42"><a href="#L42">  42</a> for (shift_size in c(.15, .20, .25)) {</span>
+<span id="L43"><a href="#L43">  43</a>   proposed &lt;- frame[, .(history, bin = floor((rel_loss + shift_size) / .025 + 1e-9))]</span>
+<span id="L44"><a href="#L44">  44</a>   neighbors &lt;- counts[proposed, on = .(history, bin), N]</span>
+<span id="L45"><a href="#L45">  45</a>   frame[, (paste0(&quot;supported_&quot;, shift_size)) := rel_loss &gt; 0 &amp; rel_loss + shift_size &lt;= 1 &amp; !is.na(neighbors) &amp; neighbors &gt;= 5L]</span>
+<span id="L46"><a href="#L46">  46</a> }</span>
+<span id="L47"><a href="#L47">  47</a> d &lt;- copy(as.data.table(prep$data$activity))</span>
+<span id="L48"><a href="#L48">  48</a> stopifnot(nrow(d) == 34450L, !anyDuplicated(d$user_id))</span>
+<span id="L49"><a href="#L49">  49</a> user_rows &lt;- match(d$user_id, frame$user_id)</span>
+<span id="L50"><a href="#L50">  50</a> stopifnot(!anyNA(user_rows), max(abs(d$rel_loss - frame$rel_loss[user_rows])) &lt; 1e-10)</span>
+<span id="L51"><a href="#L51">  51</a> d[, reputation_change := -rel_loss]</span>
+<span id="L52"><a href="#L52">  52</a> # El GAM conserva exactamente el argumento positivo y la base originales.</span>
+<span id="L53"><a href="#L53">  53</a> # Este argumento se deriva de la pérdida negativa; no se refleja ni se vuelve a elegir una nueva base.</span>
+<span id="L54"><a href="#L54">  54</a> d[, smooth_loss_argument := -reputation_change]</span>
+<span id="L55"><a href="#L55">  55</a> for (shift_size in c(.15, .20, .25)) {</span>
+<span id="L56"><a href="#L56">  56</a>   d[, (paste0(&quot;target_&quot;, shift_size)) := frame[[paste0(&quot;supported_&quot;, shift_size)]][user_rows]]</span>
+<span id="L57"><a href="#L57">  57</a> }</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> # Mismos remuestreos de usuarios que la estimación anterior, sin clasificaciones nuevas.</span>
+<span id="L60"><a href="#L60">  60</a> set.seed(manifest$seed)</span>
+<span id="L61"><a href="#L61">  61</a> bootstrap &lt;- matrix(0L, nrow(frame), manifest$draws)</span>
+<span id="L62"><a href="#L62">  62</a> for (b in seq_len(manifest$draws)) bootstrap[, b] &lt;- tabulate(sample.int(nrow(frame), replace = TRUE), nrow(frame))</span>
+<span id="L63"><a href="#L63">  63</a> checks &lt;- list()</span>
+<span id="L64"><a href="#L64">  64</a> for (outcome_name in c(&quot;answers&quot;, &quot;accepted_answers&quot;, &quot;comments&quot;)) {</span>
+<span id="L65"><a href="#L65">  65</a>   # Fórmulas anteriores: pérdida y sus interacciones con las cuatro variables continuas.</span>
+<span id="L66"><a href="#L66">  66</a>   if (outcome_name == &quot;answers&quot;) {</span>
+<span id="L67"><a href="#L67">  67</a>     linear_formula &lt;- answers ~ reputation_change * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L68"><a href="#L68">  68</a>     positive_formula &lt;- answers ~ rel_loss * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L69"><a href="#L69">  69</a>     smooth_formula &lt;- answers ~ s(smooth_loss_argument, k = 10) + s(pre_comments, k = 6) + s(n_answers_pre, k = 6) + s(reputation_pre, k = 6) + s(tenure, k = 6)</span>
+<span id="L70"><a href="#L70">  70</a>   }</span>
+<span id="L71"><a href="#L71">  71</a>   if (outcome_name == &quot;accepted_answers&quot;) {</span>
+<span id="L72"><a href="#L72">  72</a>     linear_formula &lt;- accepted_answers ~ reputation_change * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L73"><a href="#L73">  73</a>     positive_formula &lt;- accepted_answers ~ rel_loss * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L74"><a href="#L74">  74</a>     smooth_formula &lt;- accepted_answers ~ s(smooth_loss_argument, k = 10) + s(pre_comments, k = 6) + s(n_answers_pre, k = 6) + s(reputation_pre, k = 6) + s(tenure, k = 6)</span>
+<span id="L75"><a href="#L75">  75</a>   }</span>
+<span id="L76"><a href="#L76">  76</a>   if (outcome_name == &quot;comments&quot;) {</span>
+<span id="L77"><a href="#L77">  77</a>     linear_formula &lt;- comments ~ reputation_change * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L78"><a href="#L78">  78</a>     positive_formula &lt;- comments ~ rel_loss * (pre_comments + n_answers_pre + reputation_pre + tenure)</span>
+<span id="L79"><a href="#L79">  79</a>     smooth_formula &lt;- comments ~ s(smooth_loss_argument, k = 10) + s(pre_comments, k = 6) + s(n_answers_pre, k = 6) + s(reputation_pre, k = 6) + s(tenure, k = 6)</span>
+<span id="L80"><a href="#L80">  80</a>   }</span>
+<span id="L81"><a href="#L81">  81</a>   signed_fit &lt;- lm(linear_formula, data = d)</span>
+<span id="L82"><a href="#L82">  82</a>   positive_fit &lt;- lm(positive_formula, data = d)</span>
+<span id="L83"><a href="#L83">  83</a>   beta_signed &lt;- coef(signed_fit)</span>
+<span id="L84"><a href="#L84">  84</a>   beta_positive &lt;- coef(positive_fit)</span>
+<span id="L85"><a href="#L85">  85</a>   coefficient_names &lt;- grep(&quot;reputation_change&quot;, names(beta_signed), value = TRUE)</span>
+<span id="L86"><a href="#L86">  86</a>   matching_names &lt;- sub(&quot;reputation_change&quot;, &quot;rel_loss&quot;, coefficient_names, fixed = TRUE)</span>
+<span id="L87"><a href="#L87">  87</a>   sign_error &lt;- max(abs(beta_signed[coefficient_names] + beta_positive[matching_names]))</span>
+<span id="L88"><a href="#L88">  88</a>   stopifnot(sign_error &lt; 1e-8)</span>
+<span id="L89"><a href="#L89">  89</a> </span>
+<span id="L90"><a href="#L90">  90</a>   draws &lt;- matrix(NA_real_, manifest$draws, 3L)</span>
+<span id="L91"><a href="#L91">  91</a>   for (b in seq_len(manifest$draws)) {</span>
+<span id="L92"><a href="#L92">  92</a>     d[, bootstrap_weight := bootstrap[user_rows, b]]</span>
+<span id="L93"><a href="#L93">  93</a>     bootstrap_fit &lt;- lm(linear_formula, data = d, weights = bootstrap_weight)</span>
+<span id="L94"><a href="#L94">  94</a>     for (j in seq_along(c(.15, .20, .25))) {</span>
+<span id="L95"><a href="#L95">  95</a>       shift_size &lt;- c(.15, .20, .25)[j]</span>
+<span id="L96"><a href="#L96">  96</a>       selected &lt;- which(d[[paste0(&quot;target_&quot;, shift_size)]])</span>
+<span id="L97"><a href="#L97">  97</a>       target &lt;- copy(d[selected])</span>
+<span id="L98"><a href="#L98">  98</a>       higher_loss &lt;- copy(target)[, reputation_change := reputation_change - shift_size]</span>
+<span id="L99"><a href="#L99">  99</a>       draws[b, j] &lt;- weighted.mean(predict(bootstrap_fit, higher_loss) - predict(bootstrap_fit, target), target$bootstrap_weight)</span>
+<span id="L100"><a href="#L100"> 100</a>     }</span>
+<span id="L101"><a href="#L101"> 101</a>   }</span>
+<span id="L102"><a href="#L102"> 102</a>   smooth_fit &lt;- gam(smooth_formula, data = d, method = &quot;REML&quot;)</span>
+<span id="L103"><a href="#L103"> 103</a>   for (j in seq_along(c(.15, .20, .25))) {</span>
+<span id="L104"><a href="#L104"> 104</a>     shift_size &lt;- c(.15, .20, .25)[j]</span>
+<span id="L105"><a href="#L105"> 105</a>     target &lt;- copy(d[get(paste0(&quot;target_&quot;, shift_size)) == TRUE])</span>
+<span id="L106"><a href="#L106"> 106</a>     higher_loss &lt;- copy(target)[, reputation_change := reputation_change - shift_size]</span>
+<span id="L107"><a href="#L107"> 107</a>     higher_loss[, smooth_loss_argument := -reputation_change]</span>
+<span id="L108"><a href="#L108"> 108</a>     positive_higher &lt;- copy(target)[, rel_loss := rel_loss + shift_size]</span>
+<span id="L109"><a href="#L109"> 109</a>     linear_point &lt;- mean(predict(signed_fit, higher_loss) - predict(signed_fit, target))</span>
+<span id="L110"><a href="#L110"> 110</a>     positive_point &lt;- mean(predict(positive_fit, positive_higher) - predict(positive_fit, target))</span>
+<span id="L111"><a href="#L111"> 111</a>     smooth_point &lt;- mean(predict(smooth_fit, higher_loss) - predict(smooth_fit, target))</span>
+<span id="L112"><a href="#L112"> 112</a>     old_linear &lt;- reference[outcome == outcome_name &amp; model == &quot;Linear dose with interactions&quot; &amp; abs(shift - shift_size) &lt; 1e-10]</span>
+<span id="L113"><a href="#L113"> 113</a>     old_smooth &lt;- reference[outcome == outcome_name &amp; model == &quot;Nonlinear additive GAM&quot; &amp; abs(shift - shift_size) &lt; 1e-10]</span>
+<span id="L114"><a href="#L114"> 114</a>     stopifnot(nrow(old_linear) == 1L, nrow(old_smooth) == 1L,</span>
+<span id="L115"><a href="#L115"> 115</a>               nrow(target) == old_linear$target_users, nrow(target) == old_smooth$target_users,</span>
+<span id="L116"><a href="#L116"> 116</a>               abs(linear_point - old_linear$estimate) &lt; 1e-7,</span>
+<span id="L117"><a href="#L117"> 117</a>               abs(positive_point - linear_point) &lt; 1e-8,</span>
+<span id="L118"><a href="#L118"> 118</a>               abs(sd(draws[, j]) - old_linear$std_error) &lt; 1e-7,</span>
+<span id="L119"><a href="#L119"> 119</a>               abs(smooth_point - old_smooth$estimate) &lt; 1e-7)</span>
+<span id="L120"><a href="#L120"> 120</a>     checks[[length(checks) + 1L]] &lt;- data.table(outcome = outcome_name, signed_shift = -shift_size,</span>
+<span id="L121"><a href="#L121"> 121</a>       training_users = nrow(d), target_users = nrow(target), coefficient_sign_error = sign_error,</span>
+<span id="L122"><a href="#L122"> 122</a>       linear_point_error = linear_point - old_linear$estimate,</span>
+<span id="L123"><a href="#L123"> 123</a>       linear_sign_equivalence_error = linear_point - positive_point,</span>
+<span id="L124"><a href="#L124"> 124</a>       linear_bootstrap_se_error = sd(draws[, j]) - old_linear$std_error,</span>
+<span id="L125"><a href="#L125"> 125</a>       smooth_point_error = smooth_point - old_smooth$estimate)</span>
+<span id="L126"><a href="#L126"> 126</a>   }</span>
+<span id="L127"><a href="#L127"> 127</a> }</span>
+<span id="L128"><a href="#L128"> 128</a> validation &lt;- rbindlist(checks)</span>
+<span id="L129"><a href="#L129"> 129</a> stopifnot(nrow(validation) == 9L, identical(input_md5, tools::md5sum(input_files)))</span>
+<span id="L130"><a href="#L130"> 130</a> fwrite(validation, file.path(OUT, &quot;validation.csv&quot;))</span>
+<span id="L131"><a href="#L131"> 131</a> fwrite(d[get(&quot;target_0.15&quot;) == TRUE, .(user_id)], file.path(OUT, &quot;target_users_15.csv&quot;))</span>
+<span id="L132"><a href="#L132"> 132</a> saveRDS(list(input_md5 = input_md5, producer_md5 = tools::md5sum(&quot;text_analysis/code/continuo/01_verificar_modelos_originales.R&quot;),</span>
+<span id="L133"><a href="#L133"> 133</a>              original_training_users = 34450L, linear_bootstrap_draws = 200L,</span>
+<span id="L134"><a href="#L134"> 134</a>              scope = &quot;Original four continuous interactions; no categorical role model&quot;,</span>
+<span id="L135"><a href="#L135"> 135</a>              smooth_check = &quot;Point predictions reproduced; historical GAM bootstrap uncertainty retained&quot;), file.path(OUT, &quot;inputs.rds&quot;))</span>
+<span id="L136"><a href="#L136"> 136</a> writeLines(&quot;Original continuous specification verified; no new user groups.&quot;, file.path(OUT, &quot;VERIFIED&quot;))</span>
+<span id="L137"><a href="#L137"> 137</a> print(validation)</span></pre>

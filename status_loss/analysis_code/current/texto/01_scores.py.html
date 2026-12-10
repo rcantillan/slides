@@ -1,0 +1,113 @@
+<!doctype html><meta charset="utf-8"><title>texto/01_scores.py</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>texto/01_scores.py</h1><pre><span id="L1"><a href="#L1">   1</a> &quot;&quot;&quot;Score the saved comments once with VADER, NRC and GoEmotions.</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> Python is used for text scoring. Statistical analyses remain in R.</span>
+<span id="L4"><a href="#L4">   4</a> This replaces the separate sentiment/emotion scoring steps in the main route.</span>
+<span id="L5"><a href="#L5">   5</a> &quot;&quot;&quot;</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> # Load text, table and model tools.</span>
+<span id="L8"><a href="#L8">   8</a> import hashlib</span>
+<span id="L9"><a href="#L9">   9</a> import html</span>
+<span id="L10"><a href="#L10">  10</a> import re</span>
+<span id="L11"><a href="#L11">  11</a> from pathlib import Path</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> import pandas as pd</span>
+<span id="L14"><a href="#L14">  14</a> import torch</span>
+<span id="L15"><a href="#L15">  15</a> from nrclex import NRCLex</span>
+<span id="L16"><a href="#L16">  16</a> from transformers import pipeline</span>
+<span id="L17"><a href="#L17">  17</a> from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> # Set the project folder, model and batch settings.</span>
+<span id="L20"><a href="#L20">  20</a> ROOT = Path(__file__).resolve().parents[3]</span>
+<span id="L21"><a href="#L21">  21</a> DATA_DIR = ROOT / &quot;text_analysis/data&quot;</span>
+<span id="L22"><a href="#L22">  22</a> MODEL = &quot;SamLowe/roberta-base-go_emotions&quot;</span>
+<span id="L23"><a href="#L23">  23</a> BATCH_SIZE = 256</span>
+<span id="L24"><a href="#L24">  24</a> MAX_LENGTH = 128</span>
+<span id="L25"><a href="#L25">  25</a> NRC_EMOTIONS = [&quot;anger&quot;, &quot;fear&quot;, &quot;anticipation&quot;, &quot;trust&quot;, &quot;surprise&quot;, &quot;sadness&quot;, &quot;joy&quot;, &quot;disgust&quot;]</span>
+<span id="L26"><a href="#L26">  26</a> POSITIVE = [&quot;admiration&quot;, &quot;approval&quot;, &quot;caring&quot;, &quot;excitement&quot;, &quot;gratitude&quot;, &quot;joy&quot;, &quot;love&quot;, &quot;optimism&quot;, &quot;pride&quot;, &quot;relief&quot;, &quot;amusement&quot;]</span>
+<span id="L27"><a href="#L27">  27</a> NEGATIVE = [&quot;annoyance&quot;, &quot;anger&quot;, &quot;disapproval&quot;, &quot;disappointment&quot;, &quot;disgust&quot;, &quot;grief&quot;, &quot;remorse&quot;, &quot;sadness&quot;, &quot;fear&quot;, &quot;nervousness&quot;]</span>
+<span id="L28"><a href="#L28">  28</a> ALL_LABELS = [&quot;admiration&quot;, &quot;amusement&quot;, &quot;anger&quot;, &quot;annoyance&quot;, &quot;approval&quot;, &quot;caring&quot;, &quot;confusion&quot;, &quot;curiosity&quot;,</span>
+<span id="L29"><a href="#L29">  29</a>               &quot;desire&quot;, &quot;disappointment&quot;, &quot;disapproval&quot;, &quot;disgust&quot;, &quot;embarrassment&quot;, &quot;excitement&quot;, &quot;fear&quot;,</span>
+<span id="L30"><a href="#L30">  30</a>               &quot;gratitude&quot;, &quot;grief&quot;, &quot;joy&quot;, &quot;love&quot;, &quot;nervousness&quot;, &quot;neutral&quot;, &quot;optimism&quot;, &quot;pride&quot;,</span>
+<span id="L31"><a href="#L31">  31</a>               &quot;realization&quot;, &quot;relief&quot;, &quot;remorse&quot;, &quot;sadness&quot;, &quot;surprise&quot;]</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> # Read the comments already filtered and labeled by 02.</span>
+<span id="L34"><a href="#L34">  34</a> input_file = DATA_DIR / &quot;comments_window_r.csv&quot;</span>
+<span id="L35"><a href="#L35">  35</a> comments = pd.read_csv(input_file)</span>
+<span id="L36"><a href="#L36">  36</a> assert comments[&quot;comment_id&quot;].is_unique</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> # Clean text while preserving the original body; remove code before HTML tags.</span>
+<span id="L39"><a href="#L39">  39</a> clean_texts = []</span>
+<span id="L40"><a href="#L40">  40</a> for body in comments[&quot;body&quot;].fillna(&quot;&quot;).astype(str):</span>
+<span id="L41"><a href="#L41">  41</a>     text = re.sub(r&quot;&lt;code&gt;.*?&lt;/code&gt;&quot;, &quot; &quot;, body, flags=re.DOTALL | re.IGNORECASE)</span>
+<span id="L42"><a href="#L42">  42</a>     text = re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, text)</span>
+<span id="L43"><a href="#L43">  43</a>     text = html.unescape(text)</span>
+<span id="L44"><a href="#L44">  44</a>     text = re.sub(r&quot;\s+&quot;, &quot; &quot;, text).strip()</span>
+<span id="L45"><a href="#L45">  45</a>     clean_texts.append(text)</span>
+<span id="L46"><a href="#L46">  46</a> comments[&quot;body_clean&quot;] = clean_texts</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> # Calculate VADER and NRC measures for every cleaned comment using explicit loops.</span>
+<span id="L49"><a href="#L49">  49</a> vader = SentimentIntensityAnalyzer()</span>
+<span id="L50"><a href="#L50">  50</a> score_rows = []</span>
+<span id="L51"><a href="#L51">  51</a> nrc_errors = []</span>
+<span id="L52"><a href="#L52">  52</a> for comment_id, text in zip(comments[&quot;comment_id&quot;], clean_texts):</span>
+<span id="L53"><a href="#L53">  53</a>     row = {}</span>
+<span id="L54"><a href="#L54">  54</a>     for name, value in vader.polarity_scores(text).items():</span>
+<span id="L55"><a href="#L55">  55</a>         row[&quot;vader_&quot; + name] = value</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a>     # Keep NRC undefined for very short text, following the existing scoring rule.</span>
+<span id="L58"><a href="#L58">  58</a>     frequencies = {}</span>
+<span id="L59"><a href="#L59">  59</a>     nrc_valid = len(text.strip()) &gt;= 3</span>
+<span id="L60"><a href="#L60">  60</a>     if nrc_valid:</span>
+<span id="L61"><a href="#L61">  61</a>         try:</span>
+<span id="L62"><a href="#L62">  62</a>             frequencies = NRCLex(text).affect_frequencies</span>
+<span id="L63"><a href="#L63">  63</a>         except Exception as error:</span>
+<span id="L64"><a href="#L64">  64</a>             nrc_valid = False</span>
+<span id="L65"><a href="#L65">  65</a>             nrc_errors.append({&quot;comment_id&quot;: comment_id, &quot;error&quot;: str(error)})</span>
+<span id="L66"><a href="#L66">  66</a>     for emotion in NRC_EMOTIONS:</span>
+<span id="L67"><a href="#L67">  67</a>         row[&quot;nrc_&quot; + emotion] = frequencies.get(emotion, 0.0) if nrc_valid else float(&quot;nan&quot;)</span>
+<span id="L68"><a href="#L68">  68</a>     score_rows.append(row)</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> # Save sentiment scores independently of the slower transformer step.</span>
+<span id="L71"><a href="#L71">  71</a> sentiment = pd.concat([comments.reset_index(drop=True), pd.DataFrame(score_rows)], axis=1)</span>
+<span id="L72"><a href="#L72">  72</a> sentiment_file = DATA_DIR / &quot;comments_sentiment.csv&quot;</span>
+<span id="L73"><a href="#L73">  73</a> sentiment.to_csv(sentiment_file, index=False)</span>
+<span id="L74"><a href="#L74">  74</a> pd.DataFrame(nrc_errors, columns=[&quot;comment_id&quot;, &quot;error&quot;]).to_csv(DATA_DIR / &quot;nrc_scoring_errors.csv&quot;, index=False)</span>
+<span id="L75"><a href="#L75">  75</a> </span>
+<span id="L76"><a href="#L76">  76</a> # Load the same multi-label GoEmotions classifier and truncation settings.</span>
+<span id="L77"><a href="#L77">  77</a> device = 0 if torch.cuda.is_available() else -1</span>
+<span id="L78"><a href="#L78">  78</a> classifier = pipeline(&quot;text-classification&quot;, model=MODEL, top_k=None, truncation=True,</span>
+<span id="L79"><a href="#L79">  79</a>                       max_length=MAX_LENGTH, batch_size=BATCH_SIZE, device=device)</span>
+<span id="L80"><a href="#L80">  80</a> </span>
+<span id="L81"><a href="#L81">  81</a> # Score in bounded batches; each label retains its own sigmoid score.</span>
+<span id="L82"><a href="#L82">  82</a> emotion_rows = []</span>
+<span id="L83"><a href="#L83">  83</a> for start in range(0, len(clean_texts), BATCH_SIZE):</span>
+<span id="L84"><a href="#L84">  84</a>     batch_scores = classifier(clean_texts[start:start + BATCH_SIZE])</span>
+<span id="L85"><a href="#L85">  85</a>     batch_ids = comments[&quot;comment_id&quot;].iloc[start:start + BATCH_SIZE]</span>
+<span id="L86"><a href="#L86">  86</a>     for comment_id, scores in zip(batch_ids, batch_scores):</span>
+<span id="L87"><a href="#L87">  87</a>         row = {&quot;comment_id&quot;: comment_id}</span>
+<span id="L88"><a href="#L88">  88</a>         for score in scores:</span>
+<span id="L89"><a href="#L89">  89</a>             row[score[&quot;label&quot;]] = score[&quot;score&quot;]</span>
+<span id="L90"><a href="#L90">  90</a>         assert all(label in row for label in ALL_LABELS)</span>
+<span id="L91"><a href="#L91">  91</a>         row[&quot;positive_affect&quot;] = sum(row[label] for label in POSITIVE)</span>
+<span id="L92"><a href="#L92">  92</a>         row[&quot;negative_affect&quot;] = sum(row[label] for label in NEGATIVE)</span>
+<span id="L93"><a href="#L93">  93</a>         row[&quot;disengagement&quot;] = row[&quot;neutral&quot;]</span>
+<span id="L94"><a href="#L94">  94</a>         emotion_rows.append(row)</span>
+<span id="L95"><a href="#L95">  95</a> </span>
+<span id="L96"><a href="#L96">  96</a> # Save all emotion labels and the original composites for later R analyses.</span>
+<span id="L97"><a href="#L97">  97</a> emotions = pd.DataFrame(emotion_rows)</span>
+<span id="L98"><a href="#L98">  98</a> assert len(emotions) == len(comments) and emotions[&quot;comment_id&quot;].is_unique</span>
+<span id="L99"><a href="#L99">  99</a> emotion_file = DATA_DIR / &quot;comments_emotions.csv&quot;</span>
+<span id="L100"><a href="#L100"> 100</a> emotions.to_csv(emotion_file, index=False)</span>
+<span id="L101"><a href="#L101"> 101</a> </span>
+<span id="L102"><a href="#L102"> 102</a> # Record content hashes so later scripts reject scores from a different comment dataset.</span>
+<span id="L103"><a href="#L103"> 103</a> manifest = []</span>
+<span id="L104"><a href="#L104"> 104</a> for role, path in [(&quot;comments&quot;, input_file), (&quot;sentiment&quot;, sentiment_file), (&quot;emotions&quot;, emotion_file)]:</span>
+<span id="L105"><a href="#L105"> 105</a>     digest = hashlib.md5()</span>
+<span id="L106"><a href="#L106"> 106</a>     with path.open(&quot;rb&quot;) as handle:</span>
+<span id="L107"><a href="#L107"> 107</a>         block = handle.read(1024 * 1024)</span>
+<span id="L108"><a href="#L108"> 108</a>         while block:</span>
+<span id="L109"><a href="#L109"> 109</a>             digest.update(block)</span>
+<span id="L110"><a href="#L110"> 110</a>             block = handle.read(1024 * 1024)</span>
+<span id="L111"><a href="#L111"> 111</a>     manifest.append({&quot;role&quot;: role, &quot;file&quot;: path.name, &quot;md5&quot;: digest.hexdigest(),</span>
+<span id="L112"><a href="#L112"> 112</a>                      &quot;model&quot;: MODEL, &quot;max_length&quot;: MAX_LENGTH, &quot;comments&quot;: len(comments)})</span>
+<span id="L113"><a href="#L113"> 113</a> pd.DataFrame(manifest).to_csv(DATA_DIR / &quot;text_score_manifest.csv&quot;, index=False)</span></pre>

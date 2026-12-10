@@ -1,0 +1,313 @@
+t_week,week,treated,users,outcome,value,panel,group
+19,18,1,5475,a,0.556129604703812,Answers,Status loss
+-8,-8,1,8211,a,0.535040712072166,Answers,Status loss
+-1,-1,1,8455,a,0.498586702932222,Answers,Status loss
+26,25,1,5053,a,0.556590723744099,Answers,Status loss
+-25,-25,0,1569,a,0.762975060255476,Answers,No status loss
+-24,-24,0,1625,a,0.742066363486186,Answers,No status loss
+-23,-23,0,1927,a,0.688705911650144,Answers,No status loss
+-5,-5,0,3157,a,0.687465267277117,Answers,No status loss
+1,0,0,2297,a,0.791682443260131,Answers,No status loss
+4,3,0,1984,a,0.785256988465362,Answers,No status loss
+8,7,0,1966,a,0.7620078035107,Answers,No status loss
+9,8,0,2014,a,0.768807268395692,Answers,No status loss
+10,9,0,1958,a,0.764652072884281,Answers,No status loss
+11,10,0,1847,a,0.775051578785296,Answers,No status loss
+12,11,0,1985,a,0.773971587219549,Answers,No status loss
+-14,-14,1,6937,a,0.563958708473595,Answers,Status loss
+-10,-10,1,7688,a,0.540133128086339,Answers,Status loss
+-21,-21,0,2421,a,0.660620888574666,Answers,No status loss
+-20,-20,0,2633,a,0.662200169711041,Answers,No status loss
+-19,-19,0,2944,a,0.692730782979326,Answers,No status loss
+-18,-18,0,2892,a,0.678819655645519,Answers,No status loss
+-17,-17,0,2860,a,0.65024676535296,Answers,No status loss
+-16,-16,0,2709,a,0.659244114913155,Answers,No status loss
+-14,-14,0,3056,a,0.670054833432885,Answers,No status loss
+3,2,0,1883,a,0.756832404501246,Answers,No status loss
+7,6,0,1951,a,0.759953693133924,Answers,No status loss
+-4,-4,0,3269,a,0.691898221735087,Answers,No status loss
+-11,-11,1,6426,a,0.540010628269004,Answers,Status loss
+-7,-7,1,8298,a,0.519538683489738,Answers,Status loss
+-5,-5,1,8355,a,0.517672221887804,Answers,Status loss
+-4,-4,1,8532,a,0.510377915283951,Answers,Status loss
+-2,-2,1,8616,a,0.50247874910771,Answers,Status loss
+8,7,1,5887,a,0.549379075389622,Answers,Status loss
+9,8,1,5873,a,0.557621833956665,Answers,Status loss
+16,15,1,5252,a,0.543362674792662,Answers,Status loss
+23,22,1,5398,a,0.559463500957692,Answers,Status loss
+24,23,1,5164,a,0.564112070121801,Answers,Status loss
+-21,-21,1,6221,a,0.559322498071142,Answers,Status loss
+15,14,0,1860,a,0.753951628668444,Answers,No status loss
+21,20,0,1911,a,0.762623423871759,Answers,No status loss
+-22,-22,1,5905,a,0.555836976625671,Answers,Status loss
+-20,-20,1,6328,a,0.564496147405134,Answers,Status loss
+-12,-12,1,4946,a,0.560232811200535,Answers,Status loss
+-3,-3,1,8497,a,0.504871080850091,Answers,Status loss
+1,0,1,7233,a,0.551988616960833,Answers,Status loss
+2,1,1,6619,a,0.548667258707956,Answers,Status loss
+3,2,1,5952,a,0.544484897935423,Answers,Status loss
+4,3,1,6366,a,0.553669574225465,Answers,Status loss
+5,4,1,6350,a,0.537571855680254,Answers,Status loss
+6,5,1,6119,a,0.553044927436544,Answers,Status loss
+10,9,1,5796,a,0.551096671683807,Answers,Status loss
+11,10,1,5702,a,0.538984193497392,Answers,Status loss
+12,11,1,5801,a,0.543372708174824,Answers,Status loss
+13,12,1,5601,a,0.551750330051609,Answers,Status loss
+14,13,1,5513,a,0.543744840250821,Answers,Status loss
+15,14,1,5548,a,0.555355214401449,Answers,Status loss
+17,16,1,5637,a,0.554278663304362,Answers,Status loss
+18,17,1,5574,a,0.562291617343056,Answers,Status loss
+20,19,1,5417,a,0.548918679229709,Answers,Status loss
+21,20,1,5409,a,0.553295762264986,Answers,Status loss
+22,21,1,5431,a,0.564093746648699,Answers,Status loss
+-18,-18,1,6913,a,0.564337408784383,Answers,Status loss
+-17,-17,1,6779,a,0.559359126782636,Answers,Status loss
+22,21,0,1902,a,0.763076719347196,Answers,No status loss
+-1,-1,0,3726,a,0.661443327098208,Answers,No status loss
+6,5,0,2015,a,0.764258264889035,Answers,No status loss
+14,13,0,1899,a,0.752501226692798,Answers,No status loss
+-9,-9,0,3161,a,0.69172342993733,Answers,No status loss
+-3,-3,0,3400,a,0.668545544036913,Answers,No status loss
+-2,-2,0,3574,a,0.66271777568653,Answers,No status loss
+2,1,0,2191,a,0.749944943653411,Answers,No status loss
+16,15,0,1848,a,0.729970541699967,Answers,No status loss
+-15,-15,0,2973,a,0.66977518229163,Answers,No status loss
+-13,-13,0,2607,a,0.671105399175407,Answers,No status loss
+-12,-12,0,1996,a,0.660278302046315,Answers,No status loss
+20,19,0,1858,a,0.759150392422659,Answers,No status loss
+-26,-26,1,5130,a,0.588410248299951,Answers,Status loss
+-19,-19,1,6816,a,0.56974339778539,Answers,Status loss
+-11,-11,0,2498,a,0.695978586763886,Answers,No status loss
+-10,-10,0,3068,a,0.673862120724386,Answers,No status loss
+5,4,0,1984,a,0.786546841011079,Answers,No status loss
+25,24,0,1810,a,0.735176440568271,Answers,No status loss
+25,24,1,4981,a,0.557879901846828,Answers,Status loss
+13,12,0,1905,a,0.764423296754077,Answers,No status loss
+7,6,1,5905,a,0.543666258609663,Answers,Status loss
+-24,-24,1,5442,a,0.577516583667468,Answers,Status loss
+-7,-7,0,3216,a,0.677300666433799,Answers,No status loss
+17,16,0,1930,a,0.753154234740127,Answers,No status loss
+-6,-6,1,8241,a,0.529007756749752,Answers,Status loss
+-25,-25,1,5311,a,0.569508588108905,Answers,Status loss
+-9,-9,1,7968,a,0.538507156228558,Answers,Status loss
+-23,-23,1,5702,a,0.580412208036138,Answers,Status loss
+-15,-15,1,6920,a,0.569806491283781,Answers,Status loss
+-6,-6,0,3106,a,0.694924883298003,Answers,No status loss
+-8,-8,0,3098,a,0.694853648728527,Answers,No status loss
+18,17,0,2007,a,0.758364751991143,Answers,No status loss
+23,22,0,1901,a,0.733871039080887,Answers,No status loss
+-26,-26,0,1304,a,0.80154643274897,Answers,No status loss
+-22,-22,0,2172,a,0.651898510619995,Answers,No status loss
+19,18,0,1975,a,0.762268904374357,Answers,No status loss
+26,25,0,1796,a,0.739096934968369,Answers,No status loss
+-16,-16,1,6619,a,0.554404739840671,Answers,Status loss
+-13,-13,1,6312,a,0.551972171834558,Answers,Status loss
+24,23,0,1854,a,0.732229090554609,Answers,No status loss
+19,18,1,5475,aa,0.249410775539984,Accepted answers,Status loss
+-8,-8,1,8211,aa,0.217653304355594,Accepted answers,Status loss
+-1,-1,1,8455,aa,0.214389361772626,Accepted answers,Status loss
+26,25,1,5053,aa,0.262963108828859,Accepted answers,Status loss
+-25,-25,0,1569,aa,0.232171156389809,Accepted answers,No status loss
+-24,-24,0,1625,aa,0.255996844617733,Accepted answers,No status loss
+-23,-23,0,1927,aa,0.205398351221154,Accepted answers,No status loss
+-5,-5,0,3157,aa,0.222410147109484,Accepted answers,No status loss
+1,0,0,2297,aa,0.323309163594092,Accepted answers,No status loss
+4,3,0,1984,aa,0.331899084107354,Accepted answers,No status loss
+8,7,0,1966,aa,0.307001203131999,Accepted answers,No status loss
+9,8,0,2014,aa,0.314468251135592,Accepted answers,No status loss
+10,9,0,1958,aa,0.319522449488372,Accepted answers,No status loss
+11,10,0,1847,aa,0.327660267248913,Accepted answers,No status loss
+12,11,0,1985,aa,0.333529514756816,Accepted answers,No status loss
+-14,-14,1,6937,aa,0.225529060802324,Accepted answers,Status loss
+-10,-10,1,7688,aa,0.219677611175286,Accepted answers,Status loss
+-21,-21,0,2421,aa,0.182416664686037,Accepted answers,No status loss
+-20,-20,0,2633,aa,0.185282248672656,Accepted answers,No status loss
+-19,-19,0,2944,aa,0.197447347116216,Accepted answers,No status loss
+-18,-18,0,2892,aa,0.206282514403067,Accepted answers,No status loss
+-17,-17,0,2860,aa,0.192797132762385,Accepted answers,No status loss
+-16,-16,0,2709,aa,0.192884655397483,Accepted answers,No status loss
+-14,-14,0,3056,aa,0.189720334907359,Accepted answers,No status loss
+3,2,0,1883,aa,0.311546485857611,Accepted answers,No status loss
+7,6,0,1951,aa,0.321263018597091,Accepted answers,No status loss
+-4,-4,0,3269,aa,0.220242632513548,Accepted answers,No status loss
+-11,-11,1,6426,aa,0.212508758779337,Accepted answers,Status loss
+-7,-7,1,8298,aa,0.21407637356976,Accepted answers,Status loss
+-5,-5,1,8355,aa,0.221408111942374,Accepted answers,Status loss
+-4,-4,1,8532,aa,0.218583025812662,Accepted answers,Status loss
+-2,-2,1,8616,aa,0.212133615339287,Accepted answers,Status loss
+8,7,1,5887,aa,0.244140334689888,Accepted answers,Status loss
+9,8,1,5873,aa,0.247036781513703,Accepted answers,Status loss
+16,15,1,5252,aa,0.247943827981493,Accepted answers,Status loss
+23,22,1,5398,aa,0.261932856391193,Accepted answers,Status loss
+24,23,1,5164,aa,0.266450707174427,Accepted answers,Status loss
+-21,-21,1,6221,aa,0.221124035012332,Accepted answers,Status loss
+15,14,0,1860,aa,0.320534928548338,Accepted answers,No status loss
+21,20,0,1911,aa,0.328249052462721,Accepted answers,No status loss
+-22,-22,1,5905,aa,0.219370841929236,Accepted answers,Status loss
+-20,-20,1,6328,aa,0.221627754256334,Accepted answers,Status loss
+-12,-12,1,4946,aa,0.219817250357072,Accepted answers,Status loss
+-3,-3,1,8497,aa,0.208479524194928,Accepted answers,Status loss
+1,0,1,7233,aa,0.234967405122891,Accepted answers,Status loss
+2,1,1,6619,aa,0.23163791111832,Accepted answers,Status loss
+3,2,1,5952,aa,0.233217655222093,Accepted answers,Status loss
+4,3,1,6366,aa,0.236454924127892,Accepted answers,Status loss
+5,4,1,6350,aa,0.241723972220653,Accepted answers,Status loss
+6,5,1,6119,aa,0.245326704264753,Accepted answers,Status loss
+10,9,1,5796,aa,0.248862490860361,Accepted answers,Status loss
+11,10,1,5702,aa,0.246338709695034,Accepted answers,Status loss
+12,11,1,5801,aa,0.249606984273963,Accepted answers,Status loss
+13,12,1,5601,aa,0.252145256899184,Accepted answers,Status loss
+14,13,1,5513,aa,0.255445777011529,Accepted answers,Status loss
+15,14,1,5548,aa,0.253801085983009,Accepted answers,Status loss
+17,16,1,5637,aa,0.252514315756232,Accepted answers,Status loss
+18,17,1,5574,aa,0.257062719557184,Accepted answers,Status loss
+20,19,1,5417,aa,0.25802535517228,Accepted answers,Status loss
+21,20,1,5409,aa,0.254771467358552,Accepted answers,Status loss
+22,21,1,5431,aa,0.259279919857842,Accepted answers,Status loss
+-18,-18,1,6913,aa,0.21700801145109,Accepted answers,Status loss
+-17,-17,1,6779,aa,0.219246853316605,Accepted answers,Status loss
+22,21,0,1902,aa,0.331747565858605,Accepted answers,No status loss
+-1,-1,0,3726,aa,0.221085425392219,Accepted answers,No status loss
+6,5,0,2015,aa,0.322310279284167,Accepted answers,No status loss
+14,13,0,1899,aa,0.316133514187174,Accepted answers,No status loss
+-9,-9,0,3161,aa,0.20595202071482,Accepted answers,No status loss
+-3,-3,0,3400,aa,0.222270027676913,Accepted answers,No status loss
+-2,-2,0,3574,aa,0.208783268841101,Accepted answers,No status loss
+2,1,0,2191,aa,0.297469707291817,Accepted answers,No status loss
+16,15,0,1848,aa,0.302834083466116,Accepted answers,No status loss
+-15,-15,0,2973,aa,0.194913363957243,Accepted answers,No status loss
+-13,-13,0,2607,aa,0.200941291317247,Accepted answers,No status loss
+-12,-12,0,1996,aa,0.191384028974906,Accepted answers,No status loss
+20,19,0,1858,aa,0.334910047906969,Accepted answers,No status loss
+-26,-26,1,5130,aa,0.2294357619252,Accepted answers,Status loss
+-19,-19,1,6816,aa,0.217956559085451,Accepted answers,Status loss
+-11,-11,0,2498,aa,0.208730650699832,Accepted answers,No status loss
+-10,-10,0,3068,aa,0.198007252941491,Accepted answers,No status loss
+5,4,0,1984,aa,0.322810304050028,Accepted answers,No status loss
+25,24,0,1810,aa,0.322022803505975,Accepted answers,No status loss
+25,24,1,4981,aa,0.254337985459904,Accepted answers,Status loss
+13,12,0,1905,aa,0.346676964294766,Accepted answers,No status loss
+7,6,1,5905,aa,0.24144651683913,Accepted answers,Status loss
+-24,-24,1,5442,aa,0.226903372482542,Accepted answers,Status loss
+-7,-7,0,3216,aa,0.21429640242504,Accepted answers,No status loss
+17,16,0,1930,aa,0.322074261684701,Accepted answers,No status loss
+-6,-6,1,8241,aa,0.219504752439109,Accepted answers,Status loss
+-25,-25,1,5311,aa,0.220909118357293,Accepted answers,Status loss
+-9,-9,1,7968,aa,0.224951046000014,Accepted answers,Status loss
+-23,-23,1,5702,aa,0.226396585635971,Accepted answers,Status loss
+-15,-15,1,6920,aa,0.216183233358147,Accepted answers,Status loss
+-6,-6,0,3106,aa,0.22205808484283,Accepted answers,No status loss
+-8,-8,0,3098,aa,0.217804521695199,Accepted answers,No status loss
+18,17,0,2007,aa,0.331453154562389,Accepted answers,No status loss
+23,22,0,1901,aa,0.313255634105562,Accepted answers,No status loss
+-26,-26,0,1304,aa,0.259200279720588,Accepted answers,No status loss
+-22,-22,0,2172,aa,0.194707545059508,Accepted answers,No status loss
+19,18,0,1975,aa,0.322806831220443,Accepted answers,No status loss
+26,25,0,1796,aa,0.334125185993095,Accepted answers,No status loss
+-16,-16,1,6619,aa,0.217760739026841,Accepted answers,Status loss
+-13,-13,1,6312,aa,0.208823145577347,Accepted answers,Status loss
+24,23,0,1854,aa,0.328680871773527,Accepted answers,No status loss
+19,18,1,5475,c,0.903055663989141,Comments,Status loss
+-8,-8,1,8211,c,0.873923188597423,Comments,Status loss
+-1,-1,1,8455,c,0.839649462757792,Comments,Status loss
+26,25,1,5053,c,0.898429900272101,Comments,Status loss
+-25,-25,0,1569,c,0.452463906058593,Comments,No status loss
+-24,-24,0,1625,c,0.444775147381724,Comments,No status loss
+-23,-23,0,1927,c,0.396150057221282,Comments,No status loss
+-5,-5,0,3157,c,0.438759777333854,Comments,No status loss
+1,0,0,2297,c,0.672021852723924,Comments,No status loss
+4,3,0,1984,c,0.697069355416601,Comments,No status loss
+8,7,0,1966,c,0.70297014466437,Comments,No status loss
+9,8,0,2014,c,0.704434045356595,Comments,No status loss
+10,9,0,1958,c,0.741777787835891,Comments,No status loss
+11,10,0,1847,c,0.746321430144007,Comments,No status loss
+12,11,0,1985,c,0.724724036021353,Comments,No status loss
+-14,-14,1,6937,c,0.862655477251011,Comments,Status loss
+-10,-10,1,7688,c,0.857475252204794,Comments,Status loss
+-21,-21,0,2421,c,0.398777457769405,Comments,No status loss
+-20,-20,0,2633,c,0.355386045610535,Comments,No status loss
+-19,-19,0,2944,c,0.394542013533318,Comments,No status loss
+-18,-18,0,2892,c,0.39552821878716,Comments,No status loss
+-17,-17,0,2860,c,0.423073404822255,Comments,No status loss
+-16,-16,0,2709,c,0.393317556991595,Comments,No status loss
+-14,-14,0,3056,c,0.408585371978277,Comments,No status loss
+3,2,0,1883,c,0.669477740531742,Comments,No status loss
+7,6,0,1951,c,0.680191258872201,Comments,No status loss
+-4,-4,0,3269,c,0.443641642203947,Comments,No status loss
+-11,-11,1,6426,c,0.862935689319235,Comments,Status loss
+-7,-7,1,8298,c,0.858890556280418,Comments,Status loss
+-5,-5,1,8355,c,0.849253023217589,Comments,Status loss
+-4,-4,1,8532,c,0.839404706623208,Comments,Status loss
+-2,-2,1,8616,c,0.83645186606512,Comments,Status loss
+8,7,1,5887,c,0.862068503827525,Comments,Status loss
+9,8,1,5873,c,0.866842394166853,Comments,Status loss
+16,15,1,5252,c,0.871640187155073,Comments,Status loss
+23,22,1,5398,c,0.903733072429814,Comments,Status loss
+24,23,1,5164,c,0.878739631352475,Comments,Status loss
+-21,-21,1,6221,c,0.824263761727174,Comments,Status loss
+15,14,0,1860,c,0.741323771333701,Comments,No status loss
+21,20,0,1911,c,0.722996117785074,Comments,No status loss
+-22,-22,1,5905,c,0.806124905268154,Comments,Status loss
+-20,-20,1,6328,c,0.833517381657162,Comments,Status loss
+-12,-12,1,4946,c,0.834345120926652,Comments,Status loss
+-3,-3,1,8497,c,0.845999512857706,Comments,Status loss
+1,0,1,7233,c,0.878436186573594,Comments,Status loss
+2,1,1,6619,c,0.846621143540664,Comments,Status loss
+3,2,1,5952,c,0.835677418646491,Comments,Status loss
+4,3,1,6366,c,0.856913742731095,Comments,Status loss
+5,4,1,6350,c,0.86023233407759,Comments,Status loss
+6,5,1,6119,c,0.86535452010883,Comments,Status loss
+10,9,1,5796,c,0.858647323209219,Comments,Status loss
+11,10,1,5702,c,0.845052827475086,Comments,Status loss
+12,11,1,5801,c,0.880876751828134,Comments,Status loss
+13,12,1,5601,c,0.867829300911449,Comments,Status loss
+14,13,1,5513,c,0.866019156274054,Comments,Status loss
+15,14,1,5548,c,0.872651973565585,Comments,Status loss
+17,16,1,5637,c,0.882550648367831,Comments,Status loss
+18,17,1,5574,c,0.881325958055196,Comments,Status loss
+20,19,1,5417,c,0.877418157036874,Comments,Status loss
+21,20,1,5409,c,0.867987066369335,Comments,Status loss
+22,21,1,5431,c,0.886111490604911,Comments,Status loss
+-18,-18,1,6913,c,0.836377647471893,Comments,Status loss
+-17,-17,1,6779,c,0.824264419956143,Comments,Status loss
+22,21,0,1902,c,0.761305503484099,Comments,No status loss
+-1,-1,0,3726,c,0.446465339561724,Comments,No status loss
+6,5,0,2015,c,0.714938443976894,Comments,No status loss
+14,13,0,1899,c,0.729144696542905,Comments,No status loss
+-9,-9,0,3161,c,0.409505351839481,Comments,No status loss
+-3,-3,0,3400,c,0.441474139312713,Comments,No status loss
+-2,-2,0,3574,c,0.443023545139048,Comments,No status loss
+2,1,0,2191,c,0.676260350918015,Comments,No status loss
+16,15,0,1848,c,0.743099308303931,Comments,No status loss
+-15,-15,0,2973,c,0.407721062130756,Comments,No status loss
+-13,-13,0,2607,c,0.426441696574812,Comments,No status loss
+-12,-12,0,1996,c,0.40739524694076,Comments,No status loss
+20,19,0,1858,c,0.752154656166412,Comments,No status loss
+-26,-26,1,5130,c,0.835005958265993,Comments,Status loss
+-19,-19,1,6816,c,0.834235697849854,Comments,Status loss
+-11,-11,0,2498,c,0.425906518720668,Comments,No status loss
+-10,-10,0,3068,c,0.406840351515266,Comments,No status loss
+5,4,0,1984,c,0.6829028720941,Comments,No status loss
+25,24,0,1810,c,0.749933649885432,Comments,No status loss
+25,24,1,4981,c,0.884277872847167,Comments,Status loss
+13,12,0,1905,c,0.738577459134147,Comments,No status loss
+7,6,1,5905,c,0.861347157296606,Comments,Status loss
+-24,-24,1,5442,c,0.819309895267061,Comments,Status loss
+-7,-7,0,3216,c,0.406146573042369,Comments,No status loss
+17,16,0,1930,c,0.759812458507953,Comments,No status loss
+-6,-6,1,8241,c,0.867087114106451,Comments,Status loss
+-25,-25,1,5311,c,0.812936614785069,Comments,Status loss
+-9,-9,1,7968,c,0.865665356983275,Comments,Status loss
+-23,-23,1,5702,c,0.826762234743313,Comments,Status loss
+-15,-15,1,6920,c,0.865346462459723,Comments,Status loss
+-6,-6,0,3106,c,0.42956563440673,Comments,No status loss
+-8,-8,0,3098,c,0.436163849725706,Comments,No status loss
+18,17,0,2007,c,0.778652992089978,Comments,No status loss
+23,22,0,1901,c,0.755234106355545,Comments,No status loss
+-26,-26,0,1304,c,0.454821448368521,Comments,No status loss
+-22,-22,0,2172,c,0.409073732616941,Comments,No status loss
+19,18,0,1975,c,0.747324823420437,Comments,No status loss
+26,25,0,1796,c,0.798123044684654,Comments,No status loss
+-16,-16,1,6619,c,0.819622912706762,Comments,Status loss
+-13,-13,1,6312,c,0.835695567395817,Comments,Status loss
+24,23,0,1854,c,0.764458126548417,Comments,No status loss

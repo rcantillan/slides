@@ -1,0 +1,6 @@
+comparison,estimate
+"Continuous outcome sample, no matching",0.0450735093553098
+"Same outcome, restriction to PSM users",0.038158870460805
+"Same restricted users, equal weight per week",-0.00625972659871257
+"Same restricted users, reference week -1",-0.0125896969647765
+"Full PSM 0.30, reference week -1",-0.0645576807110107

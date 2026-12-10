@@ -1,0 +1,4 @@
+sample,users,zero_loss,positive_loss,above_one
+Eligible event records,96659,47071,49588,231
+Observed activity panel,85605,41699,43906,224
+Continuous outcome fits,34450,11095,23355,0

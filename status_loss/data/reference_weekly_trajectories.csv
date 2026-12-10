@@ -1,0 +1,3473 @@
+variable,t_week,treated,mean_score,design
+admiration,-14,0,0.0195362955685187,PSM/Mahalanobis
+admiration,-13,0,0.0279545133985072,PSM/Mahalanobis
+admiration,-12,0,0.0211090078616815,PSM/Mahalanobis
+admiration,-11,0,0.0268136991038742,PSM/Mahalanobis
+admiration,-10,0,0.020930092370022,PSM/Mahalanobis
+admiration,-9,0,0.0322722066881261,PSM/Mahalanobis
+admiration,-8,0,0.040971061359856,PSM/Mahalanobis
+admiration,-7,0,0.0229954451482901,PSM/Mahalanobis
+admiration,-6,0,0.0261845117743128,PSM/Mahalanobis
+admiration,-5,0,0.02362022640127,PSM/Mahalanobis
+admiration,-4,0,0.02810765698866,PSM/Mahalanobis
+admiration,-3,0,0.034445998143165,PSM/Mahalanobis
+admiration,-2,0,0.0258888649077531,PSM/Mahalanobis
+admiration,-1,0,0.0318874481912061,PSM/Mahalanobis
+admiration,1,0,0.0312167543493805,PSM/Mahalanobis
+admiration,2,0,0.0385934756017784,PSM/Mahalanobis
+admiration,3,0,0.0274465440068451,PSM/Mahalanobis
+admiration,4,0,0.0245246139905105,PSM/Mahalanobis
+admiration,5,0,0.0332206877026796,PSM/Mahalanobis
+admiration,6,0,0.0365857251810736,PSM/Mahalanobis
+admiration,7,0,0.0312882075356696,PSM/Mahalanobis
+admiration,8,0,0.0448736362735623,PSM/Mahalanobis
+admiration,9,0,0.0211299903814355,PSM/Mahalanobis
+admiration,10,0,0.0353279420199566,PSM/Mahalanobis
+admiration,11,0,0.0356750856930015,PSM/Mahalanobis
+admiration,12,0,0.0251335682076423,PSM/Mahalanobis
+admiration,13,0,0.0334059987541409,PSM/Mahalanobis
+admiration,14,0,0.0402717816595622,PSM/Mahalanobis
+amusement,-14,0,0.00719929398544893,PSM/Mahalanobis
+amusement,-13,0,0.00280508842918805,PSM/Mahalanobis
+amusement,-12,0,0.00527161787020037,PSM/Mahalanobis
+amusement,-11,0,0.0114517544142524,PSM/Mahalanobis
+amusement,-10,0,0.00895315519605831,PSM/Mahalanobis
+amusement,-9,0,0.00303987104751372,PSM/Mahalanobis
+amusement,-8,0,0.00356103393454857,PSM/Mahalanobis
+amusement,-7,0,0.00643021009539591,PSM/Mahalanobis
+amusement,-6,0,0.00620167556513318,PSM/Mahalanobis
+amusement,-5,0,0.0148920363077084,PSM/Mahalanobis
+amusement,-4,0,0.00576807530994653,PSM/Mahalanobis
+amusement,-3,0,0.00377042054548044,PSM/Mahalanobis
+amusement,-2,0,0.00352871368048328,PSM/Mahalanobis
+amusement,-1,0,0.00546446617072023,PSM/Mahalanobis
+amusement,1,0,0.00592177393040834,PSM/Mahalanobis
+amusement,2,0,0.00438511051711186,PSM/Mahalanobis
+amusement,3,0,0.00538922297376279,PSM/Mahalanobis
+amusement,4,0,0.0032378507333894,PSM/Mahalanobis
+amusement,5,0,0.00509817770461289,PSM/Mahalanobis
+amusement,6,0,0.00594356819059721,PSM/Mahalanobis
+amusement,7,0,0.00358451928005716,PSM/Mahalanobis
+amusement,8,0,0.010797382535552,PSM/Mahalanobis
+amusement,9,0,0.00449802562728573,PSM/Mahalanobis
+amusement,10,0,0.00511484897038382,PSM/Mahalanobis
+amusement,11,0,0.00642574034533172,PSM/Mahalanobis
+amusement,12,0,0.00631114523825378,PSM/Mahalanobis
+amusement,13,0,0.00558452440061217,PSM/Mahalanobis
+amusement,14,0,0.00510151226261513,PSM/Mahalanobis
+anger,-14,0,0.00243941121422056,PSM/Mahalanobis
+anger,-13,0,0.002275283029604,PSM/Mahalanobis
+anger,-12,0,0.00246054328790684,PSM/Mahalanobis
+anger,-11,0,0.00236841881767538,PSM/Mahalanobis
+anger,-10,0,0.00213640118394582,PSM/Mahalanobis
+anger,-9,0,0.00246691461109405,PSM/Mahalanobis
+anger,-8,0,0.00231124823478223,PSM/Mahalanobis
+anger,-7,0,0.00233690331084862,PSM/Mahalanobis
+anger,-6,0,0.00249746526206416,PSM/Mahalanobis
+anger,-5,0,0.00276756729615622,PSM/Mahalanobis
+anger,-4,0,0.00334688354074972,PSM/Mahalanobis
+anger,-3,0,0.00263041477092225,PSM/Mahalanobis
+anger,-2,0,0.00221085071440414,PSM/Mahalanobis
+anger,-1,0,0.0025215608066273,PSM/Mahalanobis
+anger,1,0,0.00214718481873432,PSM/Mahalanobis
+anger,2,0,0.00252007187340643,PSM/Mahalanobis
+anger,3,0,0.00232607327988509,PSM/Mahalanobis
+anger,4,0,0.00316511501859939,PSM/Mahalanobis
+anger,5,0,0.00285354121504843,PSM/Mahalanobis
+anger,6,0,0.00330930855660736,PSM/Mahalanobis
+anger,7,0,0.00237745071395796,PSM/Mahalanobis
+anger,8,0,0.00430226695443593,PSM/Mahalanobis
+anger,9,0,0.00223833729234878,PSM/Mahalanobis
+anger,10,0,0.00323611684672276,PSM/Mahalanobis
+anger,11,0,0.00261576444375802,PSM/Mahalanobis
+anger,12,0,0.00215257000686,PSM/Mahalanobis
+anger,13,0,0.00260799206322002,PSM/Mahalanobis
+anger,14,0,0.00256413432019667,PSM/Mahalanobis
+annoyance,-14,0,0.0202814679182805,PSM/Mahalanobis
+annoyance,-13,0,0.0200072875652923,PSM/Mahalanobis
+annoyance,-12,0,0.0199443097608805,PSM/Mahalanobis
+annoyance,-11,0,0.0208471613341939,PSM/Mahalanobis
+annoyance,-10,0,0.016487688802273,PSM/Mahalanobis
+annoyance,-9,0,0.0202381452052123,PSM/Mahalanobis
+annoyance,-8,0,0.0195136880640862,PSM/Mahalanobis
+annoyance,-7,0,0.0225297650672053,PSM/Mahalanobis
+annoyance,-6,0,0.0235168718545702,PSM/Mahalanobis
+annoyance,-5,0,0.0187376957577334,PSM/Mahalanobis
+annoyance,-4,0,0.0209262916639868,PSM/Mahalanobis
+annoyance,-3,0,0.0173431042292308,PSM/Mahalanobis
+annoyance,-2,0,0.018174740828418,PSM/Mahalanobis
+annoyance,-1,0,0.0220729751684427,PSM/Mahalanobis
+annoyance,1,0,0.0183282899103424,PSM/Mahalanobis
+annoyance,2,0,0.0209132020845909,PSM/Mahalanobis
+annoyance,3,0,0.0189849881450245,PSM/Mahalanobis
+annoyance,4,0,0.0205614359128383,PSM/Mahalanobis
+annoyance,5,0,0.0220751891350015,PSM/Mahalanobis
+annoyance,6,0,0.0189670381968761,PSM/Mahalanobis
+annoyance,7,0,0.0201699380985108,PSM/Mahalanobis
+annoyance,8,0,0.0245413747811745,PSM/Mahalanobis
+annoyance,9,0,0.0168610970536598,PSM/Mahalanobis
+annoyance,10,0,0.0196796956187194,PSM/Mahalanobis
+annoyance,11,0,0.0232711564517857,PSM/Mahalanobis
+annoyance,12,0,0.0159011121297754,PSM/Mahalanobis
+annoyance,13,0,0.0195702370244581,PSM/Mahalanobis
+annoyance,14,0,0.0176817768362499,PSM/Mahalanobis
+approval,-14,0,0.137863095576394,PSM/Mahalanobis
+approval,-13,0,0.099848585199406,PSM/Mahalanobis
+approval,-12,0,0.10492547108481,PSM/Mahalanobis
+approval,-11,0,0.115892496096193,PSM/Mahalanobis
+approval,-10,0,0.12795980137266,PSM/Mahalanobis
+approval,-9,0,0.0919647155344756,PSM/Mahalanobis
+approval,-8,0,0.120355633080744,PSM/Mahalanobis
+approval,-7,0,0.107571661037846,PSM/Mahalanobis
+approval,-6,0,0.111798194379788,PSM/Mahalanobis
+approval,-5,0,0.122609542017205,PSM/Mahalanobis
+approval,-4,0,0.113484849861386,PSM/Mahalanobis
+approval,-3,0,0.118047614636309,PSM/Mahalanobis
+approval,-2,0,0.111880205946,PSM/Mahalanobis
+approval,-1,0,0.111425209603501,PSM/Mahalanobis
+approval,1,0,0.119191872366684,PSM/Mahalanobis
+approval,2,0,0.120991008581416,PSM/Mahalanobis
+approval,3,0,0.0979821174065715,PSM/Mahalanobis
+approval,4,0,0.103107854582554,PSM/Mahalanobis
+approval,5,0,0.0890961215443306,PSM/Mahalanobis
+approval,6,0,0.103383125847634,PSM/Mahalanobis
+approval,7,0,0.109995383063793,PSM/Mahalanobis
+approval,8,0,0.105389991741698,PSM/Mahalanobis
+approval,9,0,0.114299497858769,PSM/Mahalanobis
+approval,10,0,0.112450862744943,PSM/Mahalanobis
+approval,11,0,0.101483411955687,PSM/Mahalanobis
+approval,12,0,0.109081423306865,PSM/Mahalanobis
+approval,13,0,0.104722418890492,PSM/Mahalanobis
+approval,14,0,0.103397441763662,PSM/Mahalanobis
+caring,-14,0,0.0126114105753569,PSM/Mahalanobis
+caring,-13,0,0.00884971939155607,PSM/Mahalanobis
+caring,-12,0,0.0107612306798064,PSM/Mahalanobis
+caring,-11,0,0.00712475634782652,PSM/Mahalanobis
+caring,-10,0,0.0183584625989576,PSM/Mahalanobis
+caring,-9,0,0.00706129680408046,PSM/Mahalanobis
+caring,-8,0,0.00865647997449482,PSM/Mahalanobis
+caring,-7,0,0.00606190086236122,PSM/Mahalanobis
+caring,-6,0,0.0166583966254332,PSM/Mahalanobis
+caring,-5,0,0.00880438660630252,PSM/Mahalanobis
+caring,-4,0,0.0123306711572611,PSM/Mahalanobis
+caring,-3,0,0.00967578335720121,PSM/Mahalanobis
+caring,-2,0,0.00803139860978661,PSM/Mahalanobis
+caring,-1,0,0.00905893984723131,PSM/Mahalanobis
+caring,1,0,0.00970653272751202,PSM/Mahalanobis
+caring,2,0,0.00938627799493258,PSM/Mahalanobis
+caring,3,0,0.0065950350368357,PSM/Mahalanobis
+caring,4,0,0.0122603683333063,PSM/Mahalanobis
+caring,5,0,0.0095000699578081,PSM/Mahalanobis
+caring,6,0,0.00822515970048647,PSM/Mahalanobis
+caring,7,0,0.00591932214386706,PSM/Mahalanobis
+caring,8,0,0.00808839735039038,PSM/Mahalanobis
+caring,9,0,0.00582537966948424,PSM/Mahalanobis
+caring,10,0,0.00936004842182817,PSM/Mahalanobis
+caring,11,0,0.00835920624149642,PSM/Mahalanobis
+caring,12,0,0.00898763338069854,PSM/Mahalanobis
+caring,13,0,0.00525061223130642,PSM/Mahalanobis
+caring,14,0,0.0109814062295605,PSM/Mahalanobis
+confusion,-14,0,0.0778404899463906,PSM/Mahalanobis
+confusion,-13,0,0.101362586439715,PSM/Mahalanobis
+confusion,-12,0,0.110250704839707,PSM/Mahalanobis
+confusion,-11,0,0.0835081517296625,PSM/Mahalanobis
+confusion,-10,0,0.0938692666867122,PSM/Mahalanobis
+confusion,-9,0,0.120546295363865,PSM/Mahalanobis
+confusion,-8,0,0.0810574684022423,PSM/Mahalanobis
+confusion,-7,0,0.100679148759571,PSM/Mahalanobis
+confusion,-6,0,0.0925383203531985,PSM/Mahalanobis
+confusion,-5,0,0.101840082725361,PSM/Mahalanobis
+confusion,-4,0,0.0906850307383723,PSM/Mahalanobis
+confusion,-3,0,0.0941399369701724,PSM/Mahalanobis
+confusion,-2,0,0.0974953081291984,PSM/Mahalanobis
+confusion,-1,0,0.0873041678147023,PSM/Mahalanobis
+confusion,1,0,0.0970671646144471,PSM/Mahalanobis
+confusion,2,0,0.101094230242448,PSM/Mahalanobis
+confusion,3,0,0.100775760422941,PSM/Mahalanobis
+confusion,4,0,0.0908719879203108,PSM/Mahalanobis
+confusion,5,0,0.135651690580275,PSM/Mahalanobis
+confusion,6,0,0.109894458016308,PSM/Mahalanobis
+confusion,7,0,0.0937800795996499,PSM/Mahalanobis
+confusion,8,0,0.0919770565342456,PSM/Mahalanobis
+confusion,9,0,0.111152951323698,PSM/Mahalanobis
+confusion,10,0,0.0915655577387637,PSM/Mahalanobis
+confusion,11,0,0.0834850238007702,PSM/Mahalanobis
+confusion,12,0,0.0895742331063504,PSM/Mahalanobis
+confusion,13,0,0.100417409534559,PSM/Mahalanobis
+confusion,14,0,0.0770409897039629,PSM/Mahalanobis
+curiosity,-14,0,0.0774732922292322,PSM/Mahalanobis
+curiosity,-13,0,0.102659081450432,PSM/Mahalanobis
+curiosity,-12,0,0.0937482650139165,PSM/Mahalanobis
+curiosity,-11,0,0.0890739337723719,PSM/Mahalanobis
+curiosity,-10,0,0.0949066590833162,PSM/Mahalanobis
+curiosity,-9,0,0.116546236358627,PSM/Mahalanobis
+curiosity,-8,0,0.0819961919674895,PSM/Mahalanobis
+curiosity,-7,0,0.0888765197344369,PSM/Mahalanobis
+curiosity,-6,0,0.0978534564744167,PSM/Mahalanobis
+curiosity,-5,0,0.0942614011692314,PSM/Mahalanobis
+curiosity,-4,0,0.0791686910241536,PSM/Mahalanobis
+curiosity,-3,0,0.105905160311391,PSM/Mahalanobis
+curiosity,-2,0,0.0924330478277118,PSM/Mahalanobis
+curiosity,-1,0,0.088034497179116,PSM/Mahalanobis
+curiosity,1,0,0.101685744890463,PSM/Mahalanobis
+curiosity,2,0,0.0969432224411257,PSM/Mahalanobis
+curiosity,3,0,0.108547713052346,PSM/Mahalanobis
+curiosity,4,0,0.109396073985792,PSM/Mahalanobis
+curiosity,5,0,0.120300861823985,PSM/Mahalanobis
+curiosity,6,0,0.0986946897442792,PSM/Mahalanobis
+curiosity,7,0,0.106057446822057,PSM/Mahalanobis
+curiosity,8,0,0.107387732581515,PSM/Mahalanobis
+curiosity,9,0,0.0988180412961274,PSM/Mahalanobis
+curiosity,10,0,0.105607613946667,PSM/Mahalanobis
+curiosity,11,0,0.0960014921074812,PSM/Mahalanobis
+curiosity,12,0,0.103989108821303,PSM/Mahalanobis
+curiosity,13,0,0.125523973386826,PSM/Mahalanobis
+curiosity,14,0,0.0804334635002655,PSM/Mahalanobis
+desire,-14,0,0.00790278627549904,PSM/Mahalanobis
+desire,-13,0,0.00695120335589966,PSM/Mahalanobis
+desire,-12,0,0.00689204027190566,PSM/Mahalanobis
+desire,-11,0,0.00870972188002821,PSM/Mahalanobis
+desire,-10,0,0.00830766865153162,PSM/Mahalanobis
+desire,-9,0,0.00750484997007171,PSM/Mahalanobis
+desire,-8,0,0.00930110497331204,PSM/Mahalanobis
+desire,-7,0,0.0097933628081446,PSM/Mahalanobis
+desire,-6,0,0.00731273259682616,PSM/Mahalanobis
+desire,-5,0,0.00676968329062064,PSM/Mahalanobis
+desire,-4,0,0.008822006577216,PSM/Mahalanobis
+desire,-3,0,0.0106068697527613,PSM/Mahalanobis
+desire,-2,0,0.0103114631696964,PSM/Mahalanobis
+desire,-1,0,0.00686571678172189,PSM/Mahalanobis
+desire,1,0,0.0112274203890895,PSM/Mahalanobis
+desire,2,0,0.00754260154768025,PSM/Mahalanobis
+desire,3,0,0.00972256275689631,PSM/Mahalanobis
+desire,4,0,0.00761128719433653,PSM/Mahalanobis
+desire,5,0,0.00822057417713457,PSM/Mahalanobis
+desire,6,0,0.00841240799991765,PSM/Mahalanobis
+desire,7,0,0.0121499725760973,PSM/Mahalanobis
+desire,8,0,0.0105546000996625,PSM/Mahalanobis
+desire,9,0,0.00594921417269435,PSM/Mahalanobis
+desire,10,0,0.0107236688188896,PSM/Mahalanobis
+desire,11,0,0.00858263438499253,PSM/Mahalanobis
+desire,12,0,0.00658213145814413,PSM/Mahalanobis
+desire,13,0,0.0043281211466444,PSM/Mahalanobis
+desire,14,0,0.00990746364250221,PSM/Mahalanobis
+disappointment,-14,0,0.0125774938423525,PSM/Mahalanobis
+disappointment,-13,0,0.0160875991808666,PSM/Mahalanobis
+disappointment,-12,0,0.0226733440034867,PSM/Mahalanobis
+disappointment,-11,0,0.0235181905349088,PSM/Mahalanobis
+disappointment,-10,0,0.0154225940567166,PSM/Mahalanobis
+disappointment,-9,0,0.0188262240680735,PSM/Mahalanobis
+disappointment,-8,0,0.0165121940681318,PSM/Mahalanobis
+disappointment,-7,0,0.0214499730295964,PSM/Mahalanobis
+disappointment,-6,0,0.0196116079986174,PSM/Mahalanobis
+disappointment,-5,0,0.0165205023747034,PSM/Mahalanobis
+disappointment,-4,0,0.0180794287524777,PSM/Mahalanobis
+disappointment,-3,0,0.0153316616512305,PSM/Mahalanobis
+disappointment,-2,0,0.0173532497176683,PSM/Mahalanobis
+disappointment,-1,0,0.0203080658598178,PSM/Mahalanobis
+disappointment,1,0,0.017273418819245,PSM/Mahalanobis
+disappointment,2,0,0.0189055319154491,PSM/Mahalanobis
+disappointment,3,0,0.0287868452491447,PSM/Mahalanobis
+disappointment,4,0,0.0135976335674054,PSM/Mahalanobis
+disappointment,5,0,0.0209005507289285,PSM/Mahalanobis
+disappointment,6,0,0.0168488785581182,PSM/Mahalanobis
+disappointment,7,0,0.022216033492082,PSM/Mahalanobis
+disappointment,8,0,0.0143811436281762,PSM/Mahalanobis
+disappointment,9,0,0.0141178576431207,PSM/Mahalanobis
+disappointment,10,0,0.013624829718749,PSM/Mahalanobis
+disappointment,11,0,0.0232382875151526,PSM/Mahalanobis
+disappointment,12,0,0.0129108502342744,PSM/Mahalanobis
+disappointment,13,0,0.014913260698416,PSM/Mahalanobis
+disappointment,14,0,0.0158901759679718,PSM/Mahalanobis
+disapproval,-14,0,0.0498781593467917,PSM/Mahalanobis
+disapproval,-13,0,0.0601825314221074,PSM/Mahalanobis
+disapproval,-12,0,0.0621429368588031,PSM/Mahalanobis
+disapproval,-11,0,0.0692868374073591,PSM/Mahalanobis
+disapproval,-10,0,0.057512578784376,PSM/Mahalanobis
+disapproval,-9,0,0.0632245116961037,PSM/Mahalanobis
+disapproval,-8,0,0.0509804921071206,PSM/Mahalanobis
+disapproval,-7,0,0.0608366617082936,PSM/Mahalanobis
+disapproval,-6,0,0.0471781858432354,PSM/Mahalanobis
+disapproval,-5,0,0.0410771025036109,PSM/Mahalanobis
+disapproval,-4,0,0.0551144944499867,PSM/Mahalanobis
+disapproval,-3,0,0.0541979186645663,PSM/Mahalanobis
+disapproval,-2,0,0.0577319821495919,PSM/Mahalanobis
+disapproval,-1,0,0.0419158087487119,PSM/Mahalanobis
+disapproval,1,0,0.0457819137517405,PSM/Mahalanobis
+disapproval,2,0,0.0506802322913849,PSM/Mahalanobis
+disapproval,3,0,0.0526829883849506,PSM/Mahalanobis
+disapproval,4,0,0.0587789192479978,PSM/Mahalanobis
+disapproval,5,0,0.0551162970608545,PSM/Mahalanobis
+disapproval,6,0,0.0617058952452912,PSM/Mahalanobis
+disapproval,7,0,0.0604738817644428,PSM/Mahalanobis
+disapproval,8,0,0.0656192815090749,PSM/Mahalanobis
+disapproval,9,0,0.0489742050357335,PSM/Mahalanobis
+disapproval,10,0,0.05662506613257,PSM/Mahalanobis
+disapproval,11,0,0.0609836263142584,PSM/Mahalanobis
+disapproval,12,0,0.0425892473761529,PSM/Mahalanobis
+disapproval,13,0,0.0495868043294801,PSM/Mahalanobis
+disapproval,14,0,0.0579629277347511,PSM/Mahalanobis
+disgust,-14,0,0.00291967123273872,PSM/Mahalanobis
+disgust,-13,0,0.00206633132998995,PSM/Mahalanobis
+disgust,-12,0,0.00192479609207531,PSM/Mahalanobis
+disgust,-11,0,0.00194200304566325,PSM/Mahalanobis
+disgust,-10,0,0.00162330956531677,PSM/Mahalanobis
+disgust,-9,0,0.00198389348292543,PSM/Mahalanobis
+disgust,-8,0,0.00175700029392189,PSM/Mahalanobis
+disgust,-7,0,0.00260634789759353,PSM/Mahalanobis
+disgust,-6,0,0.00191950645440434,PSM/Mahalanobis
+disgust,-5,0,0.00179713126427743,PSM/Mahalanobis
+disgust,-4,0,0.00391235179823271,PSM/Mahalanobis
+disgust,-3,0,0.00252307293249457,PSM/Mahalanobis
+disgust,-2,0,0.00208176811365637,PSM/Mahalanobis
+disgust,-1,0,0.00184222573834579,PSM/Mahalanobis
+disgust,1,0,0.00197471651072748,PSM/Mahalanobis
+disgust,2,0,0.00233119648454769,PSM/Mahalanobis
+disgust,3,0,0.00219368018631207,PSM/Mahalanobis
+disgust,4,0,0.00261129449171028,PSM/Mahalanobis
+disgust,5,0,0.00231745766287182,PSM/Mahalanobis
+disgust,6,0,0.00318547683990308,PSM/Mahalanobis
+disgust,7,0,0.00218392512266769,PSM/Mahalanobis
+disgust,8,0,0.00241391936101846,PSM/Mahalanobis
+disgust,9,0,0.00237441197282377,PSM/Mahalanobis
+disgust,10,0,0.00200710925155579,PSM/Mahalanobis
+disgust,11,0,0.00188745826228972,PSM/Mahalanobis
+disgust,12,0,0.00211637629821713,PSM/Mahalanobis
+disgust,13,0,0.00213883840483096,PSM/Mahalanobis
+disgust,14,0,0.00320232619869979,PSM/Mahalanobis
+embarrassment,-14,0,0.00251244464990262,PSM/Mahalanobis
+embarrassment,-13,0,0.00169116965211626,PSM/Mahalanobis
+embarrassment,-12,0,0.00201817609648986,PSM/Mahalanobis
+embarrassment,-11,0,0.00236978807857458,PSM/Mahalanobis
+embarrassment,-10,0,0.00180254112118468,PSM/Mahalanobis
+embarrassment,-9,0,0.00254762946854086,PSM/Mahalanobis
+embarrassment,-8,0,0.00141071495511576,PSM/Mahalanobis
+embarrassment,-7,0,0.0029492317071362,PSM/Mahalanobis
+embarrassment,-6,0,0.00375202633765722,PSM/Mahalanobis
+embarrassment,-5,0,0.00183942563599444,PSM/Mahalanobis
+embarrassment,-4,0,0.00532697632314893,PSM/Mahalanobis
+embarrassment,-3,0,0.00195147446758718,PSM/Mahalanobis
+embarrassment,-2,0,0.00331753868674036,PSM/Mahalanobis
+embarrassment,-1,0,0.00217919457053941,PSM/Mahalanobis
+embarrassment,1,0,0.00215367349504079,PSM/Mahalanobis
+embarrassment,2,0,0.00256416325540193,PSM/Mahalanobis
+embarrassment,3,0,0.00197076888267609,PSM/Mahalanobis
+embarrassment,4,0,0.00193040605981467,PSM/Mahalanobis
+embarrassment,5,0,0.00267446663076401,PSM/Mahalanobis
+embarrassment,6,0,0.00203201374121583,PSM/Mahalanobis
+embarrassment,7,0,0.00160265109500545,PSM/Mahalanobis
+embarrassment,8,0,0.00194060796824494,PSM/Mahalanobis
+embarrassment,9,0,0.00178849375604522,PSM/Mahalanobis
+embarrassment,10,0,0.00213099078429666,PSM/Mahalanobis
+embarrassment,11,0,0.0016283050406441,PSM/Mahalanobis
+embarrassment,12,0,0.00186154066650942,PSM/Mahalanobis
+embarrassment,13,0,0.00228203623010775,PSM/Mahalanobis
+embarrassment,14,0,0.00286479800360526,PSM/Mahalanobis
+excitement,-14,0,0.0031457489836647,PSM/Mahalanobis
+excitement,-13,0,0.00298790456118684,PSM/Mahalanobis
+excitement,-12,0,0.00417501726147021,PSM/Mahalanobis
+excitement,-11,0,0.00640714629837309,PSM/Mahalanobis
+excitement,-10,0,0.00357762435272511,PSM/Mahalanobis
+excitement,-9,0,0.00346536384080738,PSM/Mahalanobis
+excitement,-8,0,0.0026936821893999,PSM/Mahalanobis
+excitement,-7,0,0.00457336507893068,PSM/Mahalanobis
+excitement,-6,0,0.00349791503511586,PSM/Mahalanobis
+excitement,-5,0,0.00380040300403448,PSM/Mahalanobis
+excitement,-4,0,0.00461823423090033,PSM/Mahalanobis
+excitement,-3,0,0.00499925463094057,PSM/Mahalanobis
+excitement,-2,0,0.00347161321530301,PSM/Mahalanobis
+excitement,-1,0,0.00285465189102351,PSM/Mahalanobis
+excitement,1,0,0.00327692100241275,PSM/Mahalanobis
+excitement,2,0,0.00387258528053896,PSM/Mahalanobis
+excitement,3,0,0.0034632933573867,PSM/Mahalanobis
+excitement,4,0,0.00381356965192573,PSM/Mahalanobis
+excitement,5,0,0.00441125093443539,PSM/Mahalanobis
+excitement,6,0,0.00339000665722368,PSM/Mahalanobis
+excitement,7,0,0.00642300432559884,PSM/Mahalanobis
+excitement,8,0,0.00326503513017925,PSM/Mahalanobis
+excitement,9,0,0.00486782970712838,PSM/Mahalanobis
+excitement,10,0,0.00359094672458322,PSM/Mahalanobis
+excitement,11,0,0.00296698863962708,PSM/Mahalanobis
+excitement,12,0,0.00331663682748756,PSM/Mahalanobis
+excitement,13,0,0.00642653683597698,PSM/Mahalanobis
+excitement,14,0,0.0031758432438779,PSM/Mahalanobis
+fear,-14,0,0.00167794345209909,PSM/Mahalanobis
+fear,-13,0,0.00437448187592765,PSM/Mahalanobis
+fear,-12,0,0.00131339222935065,PSM/Mahalanobis
+fear,-11,0,0.0014127463234398,PSM/Mahalanobis
+fear,-10,0,0.00255872528448403,PSM/Mahalanobis
+fear,-9,0,0.00145535896855316,PSM/Mahalanobis
+fear,-8,0,0.000973521576266094,PSM/Mahalanobis
+fear,-7,0,0.00160007945168375,PSM/Mahalanobis
+fear,-6,0,0.00437282384177263,PSM/Mahalanobis
+fear,-5,0,0.00502821256271496,PSM/Mahalanobis
+fear,-4,0,0.00159777195711153,PSM/Mahalanobis
+fear,-3,0,0.00252118623169895,PSM/Mahalanobis
+fear,-2,0,0.00200628918474368,PSM/Mahalanobis
+fear,-1,0,0.0024182767595154,PSM/Mahalanobis
+fear,1,0,0.00140373969632361,PSM/Mahalanobis
+fear,2,0,0.00354002744376418,PSM/Mahalanobis
+fear,3,0,0.00254461476763879,PSM/Mahalanobis
+fear,4,0,0.00532541409594411,PSM/Mahalanobis
+fear,5,0,0.00449080986710211,PSM/Mahalanobis
+fear,6,0,0.00111367654657118,PSM/Mahalanobis
+fear,7,0,0.0064916719186592,PSM/Mahalanobis
+fear,8,0,0.00113956221023882,PSM/Mahalanobis
+fear,9,0,0.00143429569422144,PSM/Mahalanobis
+fear,10,0,0.0021401410394013,PSM/Mahalanobis
+fear,11,0,0.00129859840705108,PSM/Mahalanobis
+fear,12,0,0.00449121792089288,PSM/Mahalanobis
+fear,13,0,0.00319558388133385,PSM/Mahalanobis
+fear,14,0,0.00324888502640602,PSM/Mahalanobis
+gratitude,-14,0,0.141928404594632,PSM/Mahalanobis
+gratitude,-13,0,0.159157472979813,PSM/Mahalanobis
+gratitude,-12,0,0.128665867776272,PSM/Mahalanobis
+gratitude,-11,0,0.143548957883722,PSM/Mahalanobis
+gratitude,-10,0,0.131290885582745,PSM/Mahalanobis
+gratitude,-9,0,0.137923579593591,PSM/Mahalanobis
+gratitude,-8,0,0.146029455165972,PSM/Mahalanobis
+gratitude,-7,0,0.118383247607825,PSM/Mahalanobis
+gratitude,-6,0,0.14067987751062,PSM/Mahalanobis
+gratitude,-5,0,0.0991958323192756,PSM/Mahalanobis
+gratitude,-4,0,0.149133937761762,PSM/Mahalanobis
+gratitude,-3,0,0.142452812171975,PSM/Mahalanobis
+gratitude,-2,0,0.11793890721799,PSM/Mahalanobis
+gratitude,-1,0,0.19385314077058,PSM/Mahalanobis
+gratitude,1,0,0.10134740471682,PSM/Mahalanobis
+gratitude,2,0,0.146962682114893,PSM/Mahalanobis
+gratitude,3,0,0.117310039596231,PSM/Mahalanobis
+gratitude,4,0,0.142852336385662,PSM/Mahalanobis
+gratitude,5,0,0.113884820133475,PSM/Mahalanobis
+gratitude,6,0,0.134299391936714,PSM/Mahalanobis
+gratitude,7,0,0.1176601427869,PSM/Mahalanobis
+gratitude,8,0,0.124897704738508,PSM/Mahalanobis
+gratitude,9,0,0.144297469652098,PSM/Mahalanobis
+gratitude,10,0,0.14613742951723,PSM/Mahalanobis
+gratitude,11,0,0.121742041642355,PSM/Mahalanobis
+gratitude,12,0,0.148988485354773,PSM/Mahalanobis
+gratitude,13,0,0.121257277115832,PSM/Mahalanobis
+gratitude,14,0,0.166073664820225,PSM/Mahalanobis
+grief,-14,0,0.000630626147154903,PSM/Mahalanobis
+grief,-13,0,0.000557223295111502,PSM/Mahalanobis
+grief,-12,0,0.000561820877787276,PSM/Mahalanobis
+grief,-11,0,0.000517421767012758,PSM/Mahalanobis
+grief,-10,0,0.000533956910261322,PSM/Mahalanobis
+grief,-9,0,0.000553296480049021,PSM/Mahalanobis
+grief,-8,0,0.000528150801497752,PSM/Mahalanobis
+grief,-7,0,0.000516495694698936,PSM/Mahalanobis
+grief,-6,0,0.000591811038547162,PSM/Mahalanobis
+grief,-5,0,0.000542845953546323,PSM/Mahalanobis
+grief,-4,0,0.000549930026067285,PSM/Mahalanobis
+grief,-3,0,0.000573657966310381,PSM/Mahalanobis
+grief,-2,0,0.000524569053749138,PSM/Mahalanobis
+grief,-1,0,0.000643133589879389,PSM/Mahalanobis
+grief,1,0,0.00053992712691355,PSM/Mahalanobis
+grief,2,0,0.000639459497336344,PSM/Mahalanobis
+grief,3,0,0.000543858599770149,PSM/Mahalanobis
+grief,4,0,0.000559519072459073,PSM/Mahalanobis
+grief,5,0,0.000710976914898127,PSM/Mahalanobis
+grief,6,0,0.00058647258206912,PSM/Mahalanobis
+grief,7,0,0.000528849964628991,PSM/Mahalanobis
+grief,8,0,0.000529698695057449,PSM/Mahalanobis
+grief,9,0,0.000612291091282815,PSM/Mahalanobis
+grief,10,0,0.000473322666181866,PSM/Mahalanobis
+grief,11,0,0.000533746473554367,PSM/Mahalanobis
+grief,12,0,0.00060000472754095,PSM/Mahalanobis
+grief,13,0,0.000584586091359054,PSM/Mahalanobis
+grief,14,0,0.000543976299076352,PSM/Mahalanobis
+joy,-14,0,0.00689435322199608,PSM/Mahalanobis
+joy,-13,0,0.00732792509352609,PSM/Mahalanobis
+joy,-12,0,0.00391605570517874,PSM/Mahalanobis
+joy,-11,0,0.00543261373639647,PSM/Mahalanobis
+joy,-10,0,0.00819416033995416,PSM/Mahalanobis
+joy,-9,0,0.00380008281179172,PSM/Mahalanobis
+joy,-8,0,0.00701617740707152,PSM/Mahalanobis
+joy,-7,0,0.00812713994917434,PSM/Mahalanobis
+joy,-6,0,0.00561474138733671,PSM/Mahalanobis
+joy,-5,0,0.00996449388807703,PSM/Mahalanobis
+joy,-4,0,0.00866364910185212,PSM/Mahalanobis
+joy,-3,0,0.00698771764521573,PSM/Mahalanobis
+joy,-2,0,0.00490539180388211,PSM/Mahalanobis
+joy,-1,0,0.00669273529555786,PSM/Mahalanobis
+joy,1,0,0.00862173174550946,PSM/Mahalanobis
+joy,2,0,0.00977025197416034,PSM/Mahalanobis
+joy,3,0,0.00426456634927627,PSM/Mahalanobis
+joy,4,0,0.00411362348770725,PSM/Mahalanobis
+joy,5,0,0.00531211195867002,PSM/Mahalanobis
+joy,6,0,0.0109151172549833,PSM/Mahalanobis
+joy,7,0,0.0100831895024731,PSM/Mahalanobis
+joy,8,0,0.00558651810938451,PSM/Mahalanobis
+joy,9,0,0.00615156897296668,PSM/Mahalanobis
+joy,10,0,0.0082975763373585,PSM/Mahalanobis
+joy,11,0,0.00698183530192625,PSM/Mahalanobis
+joy,12,0,0.00404892237638882,PSM/Mahalanobis
+joy,13,0,0.00569709159736529,PSM/Mahalanobis
+joy,14,0,0.00465616911256872,PSM/Mahalanobis
+love,-14,0,0.00222095859832148,PSM/Mahalanobis
+love,-13,0,0.00452857310526825,PSM/Mahalanobis
+love,-12,0,0.00317616633599805,PSM/Mahalanobis
+love,-11,0,0.00244914972634142,PSM/Mahalanobis
+love,-10,0,0.00219535765372237,PSM/Mahalanobis
+love,-9,0,0.00408057310260382,PSM/Mahalanobis
+love,-8,0,0.00180632604327022,PSM/Mahalanobis
+love,-7,0,0.00279726846561351,PSM/Mahalanobis
+love,-6,0,0.00283590583851919,PSM/Mahalanobis
+love,-5,0,0.00263761530455649,PSM/Mahalanobis
+love,-4,0,0.0024746618969534,PSM/Mahalanobis
+love,-3,0,0.0045040642209592,PSM/Mahalanobis
+love,-2,0,0.00869186073782706,PSM/Mahalanobis
+love,-1,0,0.00408749963433752,PSM/Mahalanobis
+love,1,0,0.00591808594702188,PSM/Mahalanobis
+love,2,0,0.0039177404982456,PSM/Mahalanobis
+love,3,0,0.00209775368496594,PSM/Mahalanobis
+love,4,0,0.00320089410571712,PSM/Mahalanobis
+love,5,0,0.00345140204940034,PSM/Mahalanobis
+love,6,0,0.00257189203001048,PSM/Mahalanobis
+love,7,0,0.00675977959069047,PSM/Mahalanobis
+love,8,0,0.00962379041665474,PSM/Mahalanobis
+love,9,0,0.00243295172146022,PSM/Mahalanobis
+love,10,0,0.00233075890728662,PSM/Mahalanobis
+love,11,0,0.00308637995626119,PSM/Mahalanobis
+love,12,0,0.00342649302702541,PSM/Mahalanobis
+love,13,0,0.00641865570352524,PSM/Mahalanobis
+love,14,0,0.00200216174225661,PSM/Mahalanobis
+nervousness,-14,0,0.000913135643798339,PSM/Mahalanobis
+nervousness,-13,0,0.00116906702374112,PSM/Mahalanobis
+nervousness,-12,0,0.000991076006027498,PSM/Mahalanobis
+nervousness,-11,0,0.000870974755894969,PSM/Mahalanobis
+nervousness,-10,0,0.00133812950013009,PSM/Mahalanobis
+nervousness,-9,0,0.00102081866618735,PSM/Mahalanobis
+nervousness,-8,0,0.000796917153644669,PSM/Mahalanobis
+nervousness,-7,0,0.00215788806968378,PSM/Mahalanobis
+nervousness,-6,0,0.00125906323628415,PSM/Mahalanobis
+nervousness,-5,0,0.00197327773778695,PSM/Mahalanobis
+nervousness,-4,0,0.00105126954024532,PSM/Mahalanobis
+nervousness,-3,0,0.00134958736310978,PSM/Mahalanobis
+nervousness,-2,0,0.000975026080290168,PSM/Mahalanobis
+nervousness,-1,0,0.00146891370346871,PSM/Mahalanobis
+nervousness,1,0,0.00103063625264368,PSM/Mahalanobis
+nervousness,2,0,0.00216583341769085,PSM/Mahalanobis
+nervousness,3,0,0.00124769278508767,PSM/Mahalanobis
+nervousness,4,0,0.0011311459165621,PSM/Mahalanobis
+nervousness,5,0,0.00199243204895803,PSM/Mahalanobis
+nervousness,6,0,0.000974774229892785,PSM/Mahalanobis
+nervousness,7,0,0.00117664953544289,PSM/Mahalanobis
+nervousness,8,0,0.00111603413095948,PSM/Mahalanobis
+nervousness,9,0,0.000893827161012941,PSM/Mahalanobis
+nervousness,10,0,0.00109848638945484,PSM/Mahalanobis
+nervousness,11,0,0.0010017759370486,PSM/Mahalanobis
+nervousness,12,0,0.00104168888732024,PSM/Mahalanobis
+nervousness,13,0,0.00146174686734273,PSM/Mahalanobis
+nervousness,14,0,0.000859818813110846,PSM/Mahalanobis
+optimism,-14,0,0.0295042763815257,PSM/Mahalanobis
+optimism,-13,0,0.0209897334979433,PSM/Mahalanobis
+optimism,-12,0,0.0313950780842177,PSM/Mahalanobis
+optimism,-11,0,0.0228143574068138,PSM/Mahalanobis
+optimism,-10,0,0.0209761610482701,PSM/Mahalanobis
+optimism,-9,0,0.0194643424670662,PSM/Mahalanobis
+optimism,-8,0,0.0226203421034658,PSM/Mahalanobis
+optimism,-7,0,0.017701212644841,PSM/Mahalanobis
+optimism,-6,0,0.0216719702182788,PSM/Mahalanobis
+optimism,-5,0,0.0272293854703298,PSM/Mahalanobis
+optimism,-4,0,0.0201088318017398,PSM/Mahalanobis
+optimism,-3,0,0.0229780364194409,PSM/Mahalanobis
+optimism,-2,0,0.0212619238829605,PSM/Mahalanobis
+optimism,-1,0,0.0263843202916572,PSM/Mahalanobis
+optimism,1,0,0.037928805029191,PSM/Mahalanobis
+optimism,2,0,0.0255438298937476,PSM/Mahalanobis
+optimism,3,0,0.0351035356659461,PSM/Mahalanobis
+optimism,4,0,0.0166918902549752,PSM/Mahalanobis
+optimism,5,0,0.0212493585256634,PSM/Mahalanobis
+optimism,6,0,0.0200618328609321,PSM/Mahalanobis
+optimism,7,0,0.0354770161580389,PSM/Mahalanobis
+optimism,8,0,0.0201946015248703,PSM/Mahalanobis
+optimism,9,0,0.026958538100222,PSM/Mahalanobis
+optimism,10,0,0.0213823046104241,PSM/Mahalanobis
+optimism,11,0,0.0324332054500801,PSM/Mahalanobis
+optimism,12,0,0.0196366095785327,PSM/Mahalanobis
+optimism,13,0,0.0162521878089022,PSM/Mahalanobis
+optimism,14,0,0.0232797466009243,PSM/Mahalanobis
+pride,-14,0,0.000680290443207258,PSM/Mahalanobis
+pride,-13,0,0.000615731324768576,PSM/Mahalanobis
+pride,-12,0,0.000725928688410116,PSM/Mahalanobis
+pride,-11,0,0.00074472722471105,PSM/Mahalanobis
+pride,-10,0,0.000638442812312062,PSM/Mahalanobis
+pride,-9,0,0.000664162858088951,PSM/Mahalanobis
+pride,-8,0,0.000780322000617638,PSM/Mahalanobis
+pride,-7,0,0.000642751852120709,PSM/Mahalanobis
+pride,-6,0,0.000713151278780052,PSM/Mahalanobis
+pride,-5,0,0.000763392535615831,PSM/Mahalanobis
+pride,-4,0,0.000685312697873244,PSM/Mahalanobis
+pride,-3,0,0.000736335393867079,PSM/Mahalanobis
+pride,-2,0,0.00066057768598433,PSM/Mahalanobis
+pride,-1,0,0.000739470759078583,PSM/Mahalanobis
+pride,1,0,0.000718846681142029,PSM/Mahalanobis
+pride,2,0,0.00089378890902736,PSM/Mahalanobis
+pride,3,0,0.000635169516974331,PSM/Mahalanobis
+pride,4,0,0.000701550444735582,PSM/Mahalanobis
+pride,5,0,0.000731991849011033,PSM/Mahalanobis
+pride,6,0,0.000776936239191353,PSM/Mahalanobis
+pride,7,0,0.000825361612442287,PSM/Mahalanobis
+pride,8,0,0.000716758061954356,PSM/Mahalanobis
+pride,9,0,0.000656088035787075,PSM/Mahalanobis
+pride,10,0,0.000763942188120668,PSM/Mahalanobis
+pride,11,0,0.00067443644085113,PSM/Mahalanobis
+pride,12,0,0.000635642864136393,PSM/Mahalanobis
+pride,13,0,0.000710536745701256,PSM/Mahalanobis
+pride,14,0,0.00077335512569401,PSM/Mahalanobis
+realization,-14,0,0.0288111094779984,PSM/Mahalanobis
+realization,-13,0,0.0281778348220837,PSM/Mahalanobis
+realization,-12,0,0.0371622708697863,PSM/Mahalanobis
+realization,-11,0,0.0330171781466475,PSM/Mahalanobis
+realization,-10,0,0.0292300757691442,PSM/Mahalanobis
+realization,-9,0,0.0418880059870075,PSM/Mahalanobis
+realization,-8,0,0.0283979875911645,PSM/Mahalanobis
+realization,-7,0,0.0308661279825388,PSM/Mahalanobis
+realization,-6,0,0.0305121993175326,PSM/Mahalanobis
+realization,-5,0,0.0337612062106994,PSM/Mahalanobis
+realization,-4,0,0.0283837433622838,PSM/Mahalanobis
+realization,-3,0,0.025890583247889,PSM/Mahalanobis
+realization,-2,0,0.0360366416345759,PSM/Mahalanobis
+realization,-1,0,0.0303027387937443,PSM/Mahalanobis
+realization,1,0,0.0307575257386918,PSM/Mahalanobis
+realization,2,0,0.0272390802723938,PSM/Mahalanobis
+realization,3,0,0.0269815465348701,PSM/Mahalanobis
+realization,4,0,0.0295281856808221,PSM/Mahalanobis
+realization,5,0,0.0337281069060972,PSM/Mahalanobis
+realization,6,0,0.0427760199716249,PSM/Mahalanobis
+realization,7,0,0.028793844627445,PSM/Mahalanobis
+realization,8,0,0.0286827411148164,PSM/Mahalanobis
+realization,9,0,0.0286794725373564,PSM/Mahalanobis
+realization,10,0,0.026750796247578,PSM/Mahalanobis
+realization,11,0,0.0300800973088243,PSM/Mahalanobis
+realization,12,0,0.0276480560885857,PSM/Mahalanobis
+realization,13,0,0.0317699682589032,PSM/Mahalanobis
+realization,14,0,0.0283369798717367,PSM/Mahalanobis
+relief,-14,0,0.00194045733706505,PSM/Mahalanobis
+relief,-13,0,0.00189007009604557,PSM/Mahalanobis
+relief,-12,0,0.0019494111409247,PSM/Mahalanobis
+relief,-11,0,0.00180628585633739,PSM/Mahalanobis
+relief,-10,0,0.00204465768144826,PSM/Mahalanobis
+relief,-9,0,0.00155939630863095,PSM/Mahalanobis
+relief,-8,0,0.00200311402187869,PSM/Mahalanobis
+relief,-7,0,0.00166358089410965,PSM/Mahalanobis
+relief,-6,0,0.00204163696812277,PSM/Mahalanobis
+relief,-5,0,0.00206865476504666,PSM/Mahalanobis
+relief,-4,0,0.00175304941525548,PSM/Mahalanobis
+relief,-3,0,0.00198371102526173,PSM/Mahalanobis
+relief,-2,0,0.00182132867128317,PSM/Mahalanobis
+relief,-1,0,0.00195878808416345,PSM/Mahalanobis
+relief,1,0,0.00196874518936677,PSM/Mahalanobis
+relief,2,0,0.00204906624479296,PSM/Mahalanobis
+relief,3,0,0.00158450985909727,PSM/Mahalanobis
+relief,4,0,0.00196051736011222,PSM/Mahalanobis
+relief,5,0,0.0015652154909915,PSM/Mahalanobis
+relief,6,0,0.00225203241647512,PSM/Mahalanobis
+relief,7,0,0.00183243827615678,PSM/Mahalanobis
+relief,8,0,0.00155649117066814,PSM/Mahalanobis
+relief,9,0,0.00166996436242343,PSM/Mahalanobis
+relief,10,0,0.00210877410035433,PSM/Mahalanobis
+relief,11,0,0.00192938058735857,PSM/Mahalanobis
+relief,12,0,0.00174480547990794,PSM/Mahalanobis
+relief,13,0,0.00175429948215385,PSM/Mahalanobis
+relief,14,0,0.0017958749119195,PSM/Mahalanobis
+remorse,-14,0,0.0140546957408554,PSM/Mahalanobis
+remorse,-13,0,0.013957127820132,PSM/Mahalanobis
+remorse,-12,0,0.0157687395938717,PSM/Mahalanobis
+remorse,-11,0,0.0168527508430983,PSM/Mahalanobis
+remorse,-10,0,0.01999718496347,PSM/Mahalanobis
+remorse,-9,0,0.0149652886119782,PSM/Mahalanobis
+remorse,-8,0,0.0142284438833616,PSM/Mahalanobis
+remorse,-7,0,0.019114562733068,PSM/Mahalanobis
+remorse,-6,0,0.0154359931715078,PSM/Mahalanobis
+remorse,-5,0,0.0172482926915297,PSM/Mahalanobis
+remorse,-4,0,0.0194943701102185,PSM/Mahalanobis
+remorse,-3,0,0.0182980214310944,PSM/Mahalanobis
+remorse,-2,0,0.0142480180856242,PSM/Mahalanobis
+remorse,-1,0,0.0239339359152279,PSM/Mahalanobis
+remorse,1,0,0.0197169452641351,PSM/Mahalanobis
+remorse,2,0,0.0250848114408227,PSM/Mahalanobis
+remorse,3,0,0.014814785357821,PSM/Mahalanobis
+remorse,4,0,0.0241347896108118,PSM/Mahalanobis
+remorse,5,0,0.0130214000141341,PSM/Mahalanobis
+remorse,6,0,0.0148728475906681,PSM/Mahalanobis
+remorse,7,0,0.0116184129120512,PSM/Mahalanobis
+remorse,8,0,0.0217814909849238,PSM/Mahalanobis
+remorse,9,0,0.0192479932991126,PSM/Mahalanobis
+remorse,10,0,0.00908203002284247,PSM/Mahalanobis
+remorse,11,0,0.021435495542959,PSM/Mahalanobis
+remorse,12,0,0.0214699751271617,PSM/Mahalanobis
+remorse,13,0,0.0253110548456753,PSM/Mahalanobis
+remorse,14,0,0.0136446268845524,PSM/Mahalanobis
+sadness,-14,0,0.0100596318678709,PSM/Mahalanobis
+sadness,-13,0,0.00697453531603816,PSM/Mahalanobis
+sadness,-12,0,0.00804015327846387,PSM/Mahalanobis
+sadness,-11,0,0.00620549540151663,PSM/Mahalanobis
+sadness,-10,0,0.00649155340644502,PSM/Mahalanobis
+sadness,-9,0,0.00647358305393479,PSM/Mahalanobis
+sadness,-8,0,0.00685375065900857,PSM/Mahalanobis
+sadness,-7,0,0.00640187735566355,PSM/Mahalanobis
+sadness,-6,0,0.00741529627269632,PSM/Mahalanobis
+sadness,-5,0,0.00556850349295386,PSM/Mahalanobis
+sadness,-4,0,0.007338196235245,PSM/Mahalanobis
+sadness,-3,0,0.0058413505433588,PSM/Mahalanobis
+sadness,-2,0,0.006534381933609,PSM/Mahalanobis
+sadness,-1,0,0.0086278741280105,PSM/Mahalanobis
+sadness,1,0,0.00600962277958031,PSM/Mahalanobis
+sadness,2,0,0.00802374024419135,PSM/Mahalanobis
+sadness,3,0,0.00844237717220912,PSM/Mahalanobis
+sadness,4,0,0.00687829656416762,PSM/Mahalanobis
+sadness,5,0,0.0118484796515578,PSM/Mahalanobis
+sadness,6,0,0.00593745163302536,PSM/Mahalanobis
+sadness,7,0,0.00563322247902245,PSM/Mahalanobis
+sadness,8,0,0.00765805183476425,PSM/Mahalanobis
+sadness,9,0,0.0114533510656894,PSM/Mahalanobis
+sadness,10,0,0.00437253968691053,PSM/Mahalanobis
+sadness,11,0,0.00701288219185521,PSM/Mahalanobis
+sadness,12,0,0.00715093379689676,PSM/Mahalanobis
+sadness,13,0,0.00706706753096616,PSM/Mahalanobis
+sadness,14,0,0.00655830348422944,PSM/Mahalanobis
+surprise,-14,0,0.00397649479874224,PSM/Mahalanobis
+surprise,-13,0,0.00590941105838629,PSM/Mahalanobis
+surprise,-12,0,0.00592130645100667,PSM/Mahalanobis
+surprise,-11,0,0.00939420916964979,PSM/Mahalanobis
+surprise,-10,0,0.00530494860104651,PSM/Mahalanobis
+surprise,-9,0,0.00984967253457155,PSM/Mahalanobis
+surprise,-8,0,0.00336823093720396,PSM/Mahalanobis
+surprise,-7,0,0.00367548894663965,PSM/Mahalanobis
+surprise,-6,0,0.0068147893313266,PSM/Mahalanobis
+surprise,-5,0,0.00541309600302669,PSM/Mahalanobis
+surprise,-4,0,0.0052938373329575,PSM/Mahalanobis
+surprise,-3,0,0.00773479376848003,PSM/Mahalanobis
+surprise,-2,0,0.00502696798858541,PSM/Mahalanobis
+surprise,-1,0,0.00323464965001925,PSM/Mahalanobis
+surprise,1,0,0.0057873834797356,PSM/Mahalanobis
+surprise,2,0,0.00423489603297393,PSM/Mahalanobis
+surprise,3,0,0.0041134340195496,PSM/Mahalanobis
+surprise,4,0,0.00332011310795788,PSM/Mahalanobis
+surprise,5,0,0.00637512387382768,PSM/Mahalanobis
+surprise,6,0,0.00466673009350017,PSM/Mahalanobis
+surprise,7,0,0.00398595062320643,PSM/Mahalanobis
+surprise,8,0,0.00536289409967777,PSM/Mahalanobis
+surprise,9,0,0.00930876352719275,PSM/Mahalanobis
+surprise,10,0,0.00312884027575927,PSM/Mahalanobis
+surprise,11,0,0.00521464504827555,PSM/Mahalanobis
+surprise,12,0,0.00891768821779367,PSM/Mahalanobis
+surprise,13,0,0.0135486549134816,PSM/Mahalanobis
+surprise,14,0,0.00655663444819357,PSM/Mahalanobis
+neutral,-14,0,0.491071097744975,PSM/Mahalanobis
+neutral,-13,0,0.462421249604406,PSM/Mahalanobis
+neutral,-12,0,0.475411279377914,PSM/Mahalanobis
+neutral,-11,0,0.460236784108119,PSM/Mahalanobis
+neutral,-10,0,0.471272068845815,PSM/Mahalanobis
+neutral,-9,0,0.463482637909495,PSM/Mahalanobis
+neutral,-8,0,0.492165013975342,PSM/Mahalanobis
+neutral,-7,0,0.498755159467197,PSM/Mahalanobis
+neutral,-6,0,0.475532362402875,PSM/Mahalanobis
+neutral,-5,0,0.511716463444842,PSM/Mahalanobis
+neutral,-4,0,0.490485776386586,PSM/Mahalanobis
+neutral,-3,0,0.473640789949071,PSM/Mahalanobis
+neutral,-2,0,0.499790595198302,PSM/Mahalanobis
+neutral,-1,0,0.450828020014337,PSM/Mahalanobis
+neutral,1,0,0.491773283546699,PSM/Mahalanobis
+neutral,2,0,0.458892926666953,PSM/Mahalanobis
+neutral,3,0,0.500144601316841,PSM/Mahalanobis
+neutral,4,0,0.48573958610694,PSM/Mahalanobis
+neutral,5,0,0.467030432583565,PSM/Mahalanobis
+neutral,6,0,0.466008863431412,PSM/Mahalanobis
+neutral,7,0,0.481444397453557,PSM/Mahalanobis
+neutral,8,0,0.471221354390127,PSM/Mahalanobis
+neutral,9,0,0.475684399150891,PSM/Mahalanobis
+neutral,10,0,0.479132259304223,PSM/Mahalanobis
+neutral,11,0,0.486559053584704,PSM/Mahalanobis
+neutral,12,0,0.494084360553099,PSM/Mahalanobis
+neutral,13,0,0.47541190509907,PSM/Mahalanobis
+neutral,14,0,0.481430605470012,PSM/Mahalanobis
+vader_compound,-14,0,0.21474299876541,PSM/Mahalanobis
+vader_compound,-13,0,0.203342028594338,PSM/Mahalanobis
+vader_compound,-12,0,0.196680603557772,PSM/Mahalanobis
+vader_compound,-11,0,0.237640000421558,PSM/Mahalanobis
+vader_compound,-10,0,0.223962892788684,PSM/Mahalanobis
+vader_compound,-9,0,0.189035399232747,PSM/Mahalanobis
+vader_compound,-8,0,0.197456367010089,PSM/Mahalanobis
+vader_compound,-7,0,0.146297124528545,PSM/Mahalanobis
+vader_compound,-6,0,0.202875310429461,PSM/Mahalanobis
+vader_compound,-5,0,0.204993060310947,PSM/Mahalanobis
+vader_compound,-4,0,0.183628062981274,PSM/Mahalanobis
+vader_compound,-3,0,0.218535901604327,PSM/Mahalanobis
+vader_compound,-2,0,0.17997652135297,PSM/Mahalanobis
+vader_compound,-1,0,0.243256095135915,PSM/Mahalanobis
+vader_compound,1,0,0.203616266461011,PSM/Mahalanobis
+vader_compound,2,0,0.184108244054983,PSM/Mahalanobis
+vader_compound,3,0,0.228897513834303,PSM/Mahalanobis
+vader_compound,4,0,0.194057122003688,PSM/Mahalanobis
+vader_compound,5,0,0.185667979209949,PSM/Mahalanobis
+vader_compound,6,0,0.170903816330703,PSM/Mahalanobis
+vader_compound,7,0,0.215183034447967,PSM/Mahalanobis
+vader_compound,8,0,0.194128303287983,PSM/Mahalanobis
+vader_compound,9,0,0.220819958808437,PSM/Mahalanobis
+vader_compound,10,0,0.2235186721112,PSM/Mahalanobis
+vader_compound,11,0,0.198291536377227,PSM/Mahalanobis
+vader_compound,12,0,0.215137143613608,PSM/Mahalanobis
+vader_compound,13,0,0.163138927424629,PSM/Mahalanobis
+vader_compound,14,0,0.183435822783825,PSM/Mahalanobis
+vader_positive,-14,0,0.550548091175197,PSM/Mahalanobis
+vader_positive,-13,0,0.572066177491079,PSM/Mahalanobis
+vader_positive,-12,0,0.556429408559085,PSM/Mahalanobis
+vader_positive,-11,0,0.568675816560432,PSM/Mahalanobis
+vader_positive,-10,0,0.555223720803388,PSM/Mahalanobis
+vader_positive,-9,0,0.533197172186145,PSM/Mahalanobis
+vader_positive,-8,0,0.558395055963442,PSM/Mahalanobis
+vader_positive,-7,0,0.505221181089589,PSM/Mahalanobis
+vader_positive,-6,0,0.55656395135233,PSM/Mahalanobis
+vader_positive,-5,0,0.548599365553144,PSM/Mahalanobis
+vader_positive,-4,0,0.5126061278735,PSM/Mahalanobis
+vader_positive,-3,0,0.546071819131266,PSM/Mahalanobis
+vader_positive,-2,0,0.525432661460466,PSM/Mahalanobis
+vader_positive,-1,0,0.600539410531119,PSM/Mahalanobis
+vader_positive,1,0,0.544247381009192,PSM/Mahalanobis
+vader_positive,2,0,0.542808514889107,PSM/Mahalanobis
+vader_positive,3,0,0.592306738901403,PSM/Mahalanobis
+vader_positive,4,0,0.544639160158422,PSM/Mahalanobis
+vader_positive,5,0,0.505075653479338,PSM/Mahalanobis
+vader_positive,6,0,0.515462356298124,PSM/Mahalanobis
+vader_positive,7,0,0.556954091505978,PSM/Mahalanobis
+vader_positive,8,0,0.519871312314212,PSM/Mahalanobis
+vader_positive,9,0,0.564424402017926,PSM/Mahalanobis
+vader_positive,10,0,0.587817806444947,PSM/Mahalanobis
+vader_positive,11,0,0.565078317876825,PSM/Mahalanobis
+vader_positive,12,0,0.564869099292833,PSM/Mahalanobis
+vader_positive,13,0,0.489115040708813,PSM/Mahalanobis
+vader_positive,14,0,0.522868906498437,PSM/Mahalanobis
+vader_negative,-14,0,0.216554276966171,PSM/Mahalanobis
+vader_negative,-13,0,0.218272467998259,PSM/Mahalanobis
+vader_negative,-12,0,0.199555221629286,PSM/Mahalanobis
+vader_negative,-11,0,0.202471849154541,PSM/Mahalanobis
+vader_negative,-10,0,0.162602154899325,PSM/Mahalanobis
+vader_negative,-9,0,0.205968602244053,PSM/Mahalanobis
+vader_negative,-8,0,0.192541687234005,PSM/Mahalanobis
+vader_negative,-7,0,0.243079668669172,PSM/Mahalanobis
+vader_negative,-6,0,0.208056721826449,PSM/Mahalanobis
+vader_negative,-5,0,0.197645627557988,PSM/Mahalanobis
+vader_negative,-4,0,0.207139140593439,PSM/Mahalanobis
+vader_negative,-3,0,0.214620671077375,PSM/Mahalanobis
+vader_negative,-2,0,0.212097321952604,PSM/Mahalanobis
+vader_negative,-1,0,0.203157468191839,PSM/Mahalanobis
+vader_negative,1,0,0.204735416595653,PSM/Mahalanobis
+vader_negative,2,0,0.207514051494315,PSM/Mahalanobis
+vader_negative,3,0,0.157912918183381,PSM/Mahalanobis
+vader_negative,4,0,0.18465122914775,PSM/Mahalanobis
+vader_negative,5,0,0.202878318471027,PSM/Mahalanobis
+vader_negative,6,0,0.239775368556738,PSM/Mahalanobis
+vader_negative,7,0,0.202834161728154,PSM/Mahalanobis
+vader_negative,8,0,0.190801760835264,PSM/Mahalanobis
+vader_negative,9,0,0.1926552183889,PSM/Mahalanobis
+vader_negative,10,0,0.175974461070285,PSM/Mahalanobis
+vader_negative,11,0,0.204576970808314,PSM/Mahalanobis
+vader_negative,12,0,0.174723572256467,PSM/Mahalanobis
+vader_negative,13,0,0.22876171716419,PSM/Mahalanobis
+vader_negative,14,0,0.221783336653218,PSM/Mahalanobis
+admiration,-14,1,0.0325895001582901,PSM/Mahalanobis
+admiration,-13,1,0.0321531945794933,PSM/Mahalanobis
+admiration,-12,1,0.0284970329597226,PSM/Mahalanobis
+admiration,-11,1,0.0380475884741154,PSM/Mahalanobis
+admiration,-10,1,0.0292415630183909,PSM/Mahalanobis
+admiration,-9,1,0.0309335247238504,PSM/Mahalanobis
+admiration,-8,1,0.0266005369357637,PSM/Mahalanobis
+admiration,-7,1,0.0259865652359919,PSM/Mahalanobis
+admiration,-6,1,0.0326867825973606,PSM/Mahalanobis
+admiration,-5,1,0.0352396178450207,PSM/Mahalanobis
+admiration,-4,1,0.0269589517535755,PSM/Mahalanobis
+admiration,-3,1,0.0248428063839114,PSM/Mahalanobis
+admiration,-2,1,0.0325062266573272,PSM/Mahalanobis
+admiration,-1,1,0.0256192463370595,PSM/Mahalanobis
+admiration,1,1,0.0365855149896539,PSM/Mahalanobis
+admiration,2,1,0.0326987153053985,PSM/Mahalanobis
+admiration,3,1,0.0295757206091745,PSM/Mahalanobis
+admiration,4,1,0.0359434471142964,PSM/Mahalanobis
+admiration,5,1,0.0276985455727575,PSM/Mahalanobis
+admiration,6,1,0.039549030825722,PSM/Mahalanobis
+admiration,7,1,0.0311225737914217,PSM/Mahalanobis
+admiration,8,1,0.0357047612724025,PSM/Mahalanobis
+admiration,9,1,0.047578912517742,PSM/Mahalanobis
+admiration,10,1,0.0314113417834176,PSM/Mahalanobis
+admiration,11,1,0.0412886701978803,PSM/Mahalanobis
+admiration,12,1,0.0389655803262501,PSM/Mahalanobis
+admiration,13,1,0.0340635898471592,PSM/Mahalanobis
+admiration,14,1,0.0328038175597994,PSM/Mahalanobis
+amusement,-14,1,0.00756082482004096,PSM/Mahalanobis
+amusement,-13,1,0.00479186979230402,PSM/Mahalanobis
+amusement,-12,1,0.0152185928095714,PSM/Mahalanobis
+amusement,-11,1,0.00728702620549236,PSM/Mahalanobis
+amusement,-10,1,0.00438070117608777,PSM/Mahalanobis
+amusement,-9,1,0.00870482075307251,PSM/Mahalanobis
+amusement,-8,1,0.00562673300353375,PSM/Mahalanobis
+amusement,-7,1,0.00328373052266886,PSM/Mahalanobis
+amusement,-6,1,0.00833711360723816,PSM/Mahalanobis
+amusement,-5,1,0.00638720238351952,PSM/Mahalanobis
+amusement,-4,1,0.00334938056609027,PSM/Mahalanobis
+amusement,-3,1,0.00315449812076458,PSM/Mahalanobis
+amusement,-2,1,0.00373260265015488,PSM/Mahalanobis
+amusement,-1,1,0.00686931896088275,PSM/Mahalanobis
+amusement,1,1,0.00357178635167497,PSM/Mahalanobis
+amusement,2,1,0.00447297064750377,PSM/Mahalanobis
+amusement,3,1,0.00581244024232538,PSM/Mahalanobis
+amusement,4,1,0.00264756729169135,PSM/Mahalanobis
+amusement,5,1,0.00762255326854539,PSM/Mahalanobis
+amusement,6,1,0.00706525101574484,PSM/Mahalanobis
+amusement,7,1,0.00368221592814912,PSM/Mahalanobis
+amusement,8,1,0.00477547758143459,PSM/Mahalanobis
+amusement,9,1,0.00261389216329326,PSM/Mahalanobis
+amusement,10,1,0.00651926538129668,PSM/Mahalanobis
+amusement,11,1,0.0146930715873589,PSM/Mahalanobis
+amusement,12,1,0.00990334020261965,PSM/Mahalanobis
+amusement,13,1,0.00506594547445956,PSM/Mahalanobis
+amusement,14,1,0.00411348962746534,PSM/Mahalanobis
+anger,-14,1,0.00214421029325936,PSM/Mahalanobis
+anger,-13,1,0.00238954688495504,PSM/Mahalanobis
+anger,-12,1,0.00221765856806161,PSM/Mahalanobis
+anger,-11,1,0.00236278736752674,PSM/Mahalanobis
+anger,-10,1,0.00218178229166507,PSM/Mahalanobis
+anger,-9,1,0.00277506756810153,PSM/Mahalanobis
+anger,-8,1,0.00199651448796706,PSM/Mahalanobis
+anger,-7,1,0.00275721309542378,PSM/Mahalanobis
+anger,-6,1,0.00198551739829049,PSM/Mahalanobis
+anger,-5,1,0.00359923910968984,PSM/Mahalanobis
+anger,-4,1,0.00218146839353774,PSM/Mahalanobis
+anger,-3,1,0.00517146290250071,PSM/Mahalanobis
+anger,-2,1,0.00251537263139891,PSM/Mahalanobis
+anger,-1,1,0.0026874355105294,PSM/Mahalanobis
+anger,1,1,0.00540672360873873,PSM/Mahalanobis
+anger,2,1,0.00229309214335091,PSM/Mahalanobis
+anger,3,1,0.00317650119526376,PSM/Mahalanobis
+anger,4,1,0.00378401867420728,PSM/Mahalanobis
+anger,5,1,0.00244956807910628,PSM/Mahalanobis
+anger,6,1,0.00318171589339873,PSM/Mahalanobis
+anger,7,1,0.00298653517315447,PSM/Mahalanobis
+anger,8,1,0.00204292491260142,PSM/Mahalanobis
+anger,9,1,0.00286687859135513,PSM/Mahalanobis
+anger,10,1,0.002941339409438,PSM/Mahalanobis
+anger,11,1,0.00211716101165527,PSM/Mahalanobis
+anger,12,1,0.00493278167799282,PSM/Mahalanobis
+anger,13,1,0.00362788644614792,PSM/Mahalanobis
+anger,14,1,0.00244037491113015,PSM/Mahalanobis
+annoyance,-14,1,0.0167406619173604,PSM/Mahalanobis
+annoyance,-13,1,0.0209500121821113,PSM/Mahalanobis
+annoyance,-12,1,0.0185304530610052,PSM/Mahalanobis
+annoyance,-11,1,0.0182790400388685,PSM/Mahalanobis
+annoyance,-10,1,0.0168832967696428,PSM/Mahalanobis
+annoyance,-9,1,0.0200910273736747,PSM/Mahalanobis
+annoyance,-8,1,0.0175264437557203,PSM/Mahalanobis
+annoyance,-7,1,0.0203881207106316,PSM/Mahalanobis
+annoyance,-6,1,0.0172782123589394,PSM/Mahalanobis
+annoyance,-5,1,0.0201022529131748,PSM/Mahalanobis
+annoyance,-4,1,0.0204931362459123,PSM/Mahalanobis
+annoyance,-3,1,0.0188610107435745,PSM/Mahalanobis
+annoyance,-2,1,0.0216824430430202,PSM/Mahalanobis
+annoyance,-1,1,0.0186145418089828,PSM/Mahalanobis
+annoyance,1,1,0.0211393340448829,PSM/Mahalanobis
+annoyance,2,1,0.0176357318427554,PSM/Mahalanobis
+annoyance,3,1,0.0176748500663682,PSM/Mahalanobis
+annoyance,4,1,0.0245038355038051,PSM/Mahalanobis
+annoyance,5,1,0.0216670531428862,PSM/Mahalanobis
+annoyance,6,1,0.0273550404802973,PSM/Mahalanobis
+annoyance,7,1,0.0249049974734914,PSM/Mahalanobis
+annoyance,8,1,0.0172225251279571,PSM/Mahalanobis
+annoyance,9,1,0.0191705567788504,PSM/Mahalanobis
+annoyance,10,1,0.0170632324112532,PSM/Mahalanobis
+annoyance,11,1,0.0167417471579393,PSM/Mahalanobis
+annoyance,12,1,0.0208875243717633,PSM/Mahalanobis
+annoyance,13,1,0.0205379187717193,PSM/Mahalanobis
+annoyance,14,1,0.0194820981301695,PSM/Mahalanobis
+approval,-14,1,0.133316286373094,PSM/Mahalanobis
+approval,-13,1,0.12511076386796,PSM/Mahalanobis
+approval,-12,1,0.105150453560567,PSM/Mahalanobis
+approval,-11,1,0.119772286094885,PSM/Mahalanobis
+approval,-10,1,0.111624055540982,PSM/Mahalanobis
+approval,-9,1,0.130216726322227,PSM/Mahalanobis
+approval,-8,1,0.111240629669195,PSM/Mahalanobis
+approval,-7,1,0.10452593868033,PSM/Mahalanobis
+approval,-6,1,0.120093524714824,PSM/Mahalanobis
+approval,-5,1,0.111890909874065,PSM/Mahalanobis
+approval,-4,1,0.116669228055653,PSM/Mahalanobis
+approval,-3,1,0.117004149220107,PSM/Mahalanobis
+approval,-2,1,0.10737945678946,PSM/Mahalanobis
+approval,-1,1,0.114008734729343,PSM/Mahalanobis
+approval,1,1,0.124935896553291,PSM/Mahalanobis
+approval,2,1,0.136274965078337,PSM/Mahalanobis
+approval,3,1,0.109613921701414,PSM/Mahalanobis
+approval,4,1,0.0938859217356898,PSM/Mahalanobis
+approval,5,1,0.122847447150065,PSM/Mahalanobis
+approval,6,1,0.129547537389025,PSM/Mahalanobis
+approval,7,1,0.107236302446526,PSM/Mahalanobis
+approval,8,1,0.125604707974858,PSM/Mahalanobis
+approval,9,1,0.136318632486119,PSM/Mahalanobis
+approval,10,1,0.124683194575718,PSM/Mahalanobis
+approval,11,1,0.100107580857705,PSM/Mahalanobis
+approval,12,1,0.100751483240919,PSM/Mahalanobis
+approval,13,1,0.130410077877215,PSM/Mahalanobis
+approval,14,1,0.121113158898495,PSM/Mahalanobis
+caring,-14,1,0.00807594853878716,PSM/Mahalanobis
+caring,-13,1,0.00729081933835722,PSM/Mahalanobis
+caring,-12,1,0.00536595678827224,PSM/Mahalanobis
+caring,-11,1,0.00977072185626109,PSM/Mahalanobis
+caring,-10,1,0.0116661079626661,PSM/Mahalanobis
+caring,-9,1,0.012941990399035,PSM/Mahalanobis
+caring,-8,1,0.0135615959500279,PSM/Mahalanobis
+caring,-7,1,0.00508125171972093,PSM/Mahalanobis
+caring,-6,1,0.00594882603891859,PSM/Mahalanobis
+caring,-5,1,0.00834966233757306,PSM/Mahalanobis
+caring,-4,1,0.00989718985346213,PSM/Mahalanobis
+caring,-3,1,0.00696890305648947,PSM/Mahalanobis
+caring,-2,1,0.00976311113526241,PSM/Mahalanobis
+caring,-1,1,0.00972069354695211,PSM/Mahalanobis
+caring,1,1,0.00677802129026217,PSM/Mahalanobis
+caring,2,1,0.00527120228874386,PSM/Mahalanobis
+caring,3,1,0.0103327399063042,PSM/Mahalanobis
+caring,4,1,0.00805873734814634,PSM/Mahalanobis
+caring,5,1,0.0106807211787853,PSM/Mahalanobis
+caring,6,1,0.00867230692676623,PSM/Mahalanobis
+caring,7,1,0.00985308615747751,PSM/Mahalanobis
+caring,8,1,0.00994860885693512,PSM/Mahalanobis
+caring,9,1,0.00716978258076694,PSM/Mahalanobis
+caring,10,1,0.00610721578290653,PSM/Mahalanobis
+caring,11,1,0.00672586858409874,PSM/Mahalanobis
+caring,12,1,0.00654350648689156,PSM/Mahalanobis
+caring,13,1,0.00595453305549088,PSM/Mahalanobis
+caring,14,1,0.00844092529222216,PSM/Mahalanobis
+confusion,-14,1,0.090875320135104,PSM/Mahalanobis
+confusion,-13,1,0.0789993729253137,PSM/Mahalanobis
+confusion,-12,1,0.102013385057181,PSM/Mahalanobis
+confusion,-11,1,0.107978606644555,PSM/Mahalanobis
+confusion,-10,1,0.0988786932300819,PSM/Mahalanobis
+confusion,-9,1,0.100067808166371,PSM/Mahalanobis
+confusion,-8,1,0.0940028501829909,PSM/Mahalanobis
+confusion,-7,1,0.10197177632602,PSM/Mahalanobis
+confusion,-6,1,0.0942763447339168,PSM/Mahalanobis
+confusion,-5,1,0.092920925648171,PSM/Mahalanobis
+confusion,-4,1,0.0900808068651569,PSM/Mahalanobis
+confusion,-3,1,0.100173640056401,PSM/Mahalanobis
+confusion,-2,1,0.112015640005144,PSM/Mahalanobis
+confusion,-1,1,0.0950845365809737,PSM/Mahalanobis
+confusion,1,1,0.0943981688157081,PSM/Mahalanobis
+confusion,2,1,0.116260184097699,PSM/Mahalanobis
+confusion,3,1,0.105510508932517,PSM/Mahalanobis
+confusion,4,1,0.108047232637956,PSM/Mahalanobis
+confusion,5,1,0.114263919121559,PSM/Mahalanobis
+confusion,6,1,0.104766829923136,PSM/Mahalanobis
+confusion,7,1,0.0958072010457517,PSM/Mahalanobis
+confusion,8,1,0.103244502026763,PSM/Mahalanobis
+confusion,9,1,0.0844440542400082,PSM/Mahalanobis
+confusion,10,1,0.117301423197936,PSM/Mahalanobis
+confusion,11,1,0.097374200762273,PSM/Mahalanobis
+confusion,12,1,0.0937466334945427,PSM/Mahalanobis
+confusion,13,1,0.0903350981297458,PSM/Mahalanobis
+confusion,14,1,0.114795898183557,PSM/Mahalanobis
+curiosity,-14,1,0.0975619769582297,PSM/Mahalanobis
+curiosity,-13,1,0.0779029707355041,PSM/Mahalanobis
+curiosity,-12,1,0.0911563448776795,PSM/Mahalanobis
+curiosity,-11,1,0.0890762331548969,PSM/Mahalanobis
+curiosity,-10,1,0.0914672606077765,PSM/Mahalanobis
+curiosity,-9,1,0.0878644744286898,PSM/Mahalanobis
+curiosity,-8,1,0.0981730888349247,PSM/Mahalanobis
+curiosity,-7,1,0.11026826125296,PSM/Mahalanobis
+curiosity,-6,1,0.100784121624569,PSM/Mahalanobis
+curiosity,-5,1,0.103434980236949,PSM/Mahalanobis
+curiosity,-4,1,0.100901590318251,PSM/Mahalanobis
+curiosity,-3,1,0.109650547372534,PSM/Mahalanobis
+curiosity,-2,1,0.0917381549997736,PSM/Mahalanobis
+curiosity,-1,1,0.0906347323151834,PSM/Mahalanobis
+curiosity,1,1,0.0948561092627831,PSM/Mahalanobis
+curiosity,2,1,0.101734967853077,PSM/Mahalanobis
+curiosity,3,1,0.111725282914891,PSM/Mahalanobis
+curiosity,4,1,0.104624531579372,PSM/Mahalanobis
+curiosity,5,1,0.108749373464437,PSM/Mahalanobis
+curiosity,6,1,0.0838502089689381,PSM/Mahalanobis
+curiosity,7,1,0.108604775754119,PSM/Mahalanobis
+curiosity,8,1,0.0978397157474077,PSM/Mahalanobis
+curiosity,9,1,0.106697615856651,PSM/Mahalanobis
+curiosity,10,1,0.110772414125748,PSM/Mahalanobis
+curiosity,11,1,0.0914242849828292,PSM/Mahalanobis
+curiosity,12,1,0.110649751769263,PSM/Mahalanobis
+curiosity,13,1,0.0885578702055875,PSM/Mahalanobis
+curiosity,14,1,0.0929957549015984,PSM/Mahalanobis
+desire,-14,1,0.00907663245774818,PSM/Mahalanobis
+desire,-13,1,0.0146418681301028,PSM/Mahalanobis
+desire,-12,1,0.00789620057429073,PSM/Mahalanobis
+desire,-11,1,0.00829036871710124,PSM/Mahalanobis
+desire,-10,1,0.00666087157292647,PSM/Mahalanobis
+desire,-9,1,0.00727224937131301,PSM/Mahalanobis
+desire,-8,1,0.0066005412798488,PSM/Mahalanobis
+desire,-7,1,0.00758838877673163,PSM/Mahalanobis
+desire,-6,1,0.0117382175563968,PSM/Mahalanobis
+desire,-5,1,0.00563839287883764,PSM/Mahalanobis
+desire,-4,1,0.00810843093443591,PSM/Mahalanobis
+desire,-3,1,0.0108167674132467,PSM/Mahalanobis
+desire,-2,1,0.00671852634638237,PSM/Mahalanobis
+desire,-1,1,0.0101959116843729,PSM/Mahalanobis
+desire,1,1,0.00733043758466693,PSM/Mahalanobis
+desire,2,1,0.00768753150165123,PSM/Mahalanobis
+desire,3,1,0.00721720408356255,PSM/Mahalanobis
+desire,4,1,0.00775800287802604,PSM/Mahalanobis
+desire,5,1,0.00689477076721851,PSM/Mahalanobis
+desire,6,1,0.00945181010807908,PSM/Mahalanobis
+desire,7,1,0.0082492784412395,PSM/Mahalanobis
+desire,8,1,0.00789326078594131,PSM/Mahalanobis
+desire,9,1,0.00843403918673594,PSM/Mahalanobis
+desire,10,1,0.00528450151902224,PSM/Mahalanobis
+desire,11,1,0.0065651511949264,PSM/Mahalanobis
+desire,12,1,0.00658173765491416,PSM/Mahalanobis
+desire,13,1,0.00449608353466666,PSM/Mahalanobis
+desire,14,1,0.00548066799877332,PSM/Mahalanobis
+disappointment,-14,1,0.0119840584473062,PSM/Mahalanobis
+disappointment,-13,1,0.0117320369545548,PSM/Mahalanobis
+disappointment,-12,1,0.0234530920703182,PSM/Mahalanobis
+disappointment,-11,1,0.0164849022353494,PSM/Mahalanobis
+disappointment,-10,1,0.0196311450594104,PSM/Mahalanobis
+disappointment,-9,1,0.0168791071063959,PSM/Mahalanobis
+disappointment,-8,1,0.0141518774410287,PSM/Mahalanobis
+disappointment,-7,1,0.0189972206182821,PSM/Mahalanobis
+disappointment,-6,1,0.0186645161265191,PSM/Mahalanobis
+disappointment,-5,1,0.0172492357537485,PSM/Mahalanobis
+disappointment,-4,1,0.0235390550977332,PSM/Mahalanobis
+disappointment,-3,1,0.0193254531385267,PSM/Mahalanobis
+disappointment,-2,1,0.0226473644310875,PSM/Mahalanobis
+disappointment,-1,1,0.0149653186625182,PSM/Mahalanobis
+disappointment,1,1,0.0219707717029196,PSM/Mahalanobis
+disappointment,2,1,0.0161104752891423,PSM/Mahalanobis
+disappointment,3,1,0.0148297100977522,PSM/Mahalanobis
+disappointment,4,1,0.0198652052419387,PSM/Mahalanobis
+disappointment,5,1,0.0224082522294022,PSM/Mahalanobis
+disappointment,6,1,0.0235174012747758,PSM/Mahalanobis
+disappointment,7,1,0.0212603279837453,PSM/Mahalanobis
+disappointment,8,1,0.0160693005041615,PSM/Mahalanobis
+disappointment,9,1,0.0149420098319707,PSM/Mahalanobis
+disappointment,10,1,0.0140971309577937,PSM/Mahalanobis
+disappointment,11,1,0.0225993900546189,PSM/Mahalanobis
+disappointment,12,1,0.018349908827054,PSM/Mahalanobis
+disappointment,13,1,0.0203619966272373,PSM/Mahalanobis
+disappointment,14,1,0.0203382859342614,PSM/Mahalanobis
+disapproval,-14,1,0.0517712530118136,PSM/Mahalanobis
+disapproval,-13,1,0.0438434469128463,PSM/Mahalanobis
+disapproval,-12,1,0.063736527992475,PSM/Mahalanobis
+disapproval,-11,1,0.0581365756357339,PSM/Mahalanobis
+disapproval,-10,1,0.0457639108195683,PSM/Mahalanobis
+disapproval,-9,1,0.0554079382378344,PSM/Mahalanobis
+disapproval,-8,1,0.0487645470166463,PSM/Mahalanobis
+disapproval,-7,1,0.0612912818236698,PSM/Mahalanobis
+disapproval,-6,1,0.0631784530605164,PSM/Mahalanobis
+disapproval,-5,1,0.0595844185231126,PSM/Mahalanobis
+disapproval,-4,1,0.0524617002668501,PSM/Mahalanobis
+disapproval,-3,1,0.0648679571688188,PSM/Mahalanobis
+disapproval,-2,1,0.0570070296389489,PSM/Mahalanobis
+disapproval,-1,1,0.0512736569417254,PSM/Mahalanobis
+disapproval,1,1,0.0492802556633142,PSM/Mahalanobis
+disapproval,2,1,0.056064120270394,PSM/Mahalanobis
+disapproval,3,1,0.0480729261035167,PSM/Mahalanobis
+disapproval,4,1,0.056839160780042,PSM/Mahalanobis
+disapproval,5,1,0.0609856754323702,PSM/Mahalanobis
+disapproval,6,1,0.0647857252366846,PSM/Mahalanobis
+disapproval,7,1,0.0612398414494293,PSM/Mahalanobis
+disapproval,8,1,0.0479964932276519,PSM/Mahalanobis
+disapproval,9,1,0.0456393310528146,PSM/Mahalanobis
+disapproval,10,1,0.0513057503099048,PSM/Mahalanobis
+disapproval,11,1,0.059371914025127,PSM/Mahalanobis
+disapproval,12,1,0.0486247713043126,PSM/Mahalanobis
+disapproval,13,1,0.059541229405514,PSM/Mahalanobis
+disapproval,14,1,0.045727204415424,PSM/Mahalanobis
+disgust,-14,1,0.0015821802717445,PSM/Mahalanobis
+disgust,-13,1,0.00265821801065447,PSM/Mahalanobis
+disgust,-12,1,0.00231931792893221,PSM/Mahalanobis
+disgust,-11,1,0.00209766316484484,PSM/Mahalanobis
+disgust,-10,1,0.00173790742987813,PSM/Mahalanobis
+disgust,-9,1,0.00303338086291707,PSM/Mahalanobis
+disgust,-8,1,0.00235477598155719,PSM/Mahalanobis
+disgust,-7,1,0.0021309919829572,PSM/Mahalanobis
+disgust,-6,1,0.00174816028462822,PSM/Mahalanobis
+disgust,-5,1,0.00183013300085894,PSM/Mahalanobis
+disgust,-4,1,0.00251308078402013,PSM/Mahalanobis
+disgust,-3,1,0.00199559146730971,PSM/Mahalanobis
+disgust,-2,1,0.00280842284367828,PSM/Mahalanobis
+disgust,-1,1,0.00215904434207026,PSM/Mahalanobis
+disgust,1,1,0.00213642657746577,PSM/Mahalanobis
+disgust,2,1,0.0018086481269298,PSM/Mahalanobis
+disgust,3,1,0.00194247946757511,PSM/Mahalanobis
+disgust,4,1,0.00215480619674167,PSM/Mahalanobis
+disgust,5,1,0.00397022917132354,PSM/Mahalanobis
+disgust,6,1,0.00273936280010545,PSM/Mahalanobis
+disgust,7,1,0.00250950967790915,PSM/Mahalanobis
+disgust,8,1,0.0029218050450782,PSM/Mahalanobis
+disgust,9,1,0.00199069410324487,PSM/Mahalanobis
+disgust,10,1,0.00171488153667482,PSM/Mahalanobis
+disgust,11,1,0.00187974266564182,PSM/Mahalanobis
+disgust,12,1,0.00271198812318656,PSM/Mahalanobis
+disgust,13,1,0.00294019954827842,PSM/Mahalanobis
+disgust,14,1,0.00237260291968933,PSM/Mahalanobis
+embarrassment,-14,1,0.00152038742289177,PSM/Mahalanobis
+embarrassment,-13,1,0.00182325651756198,PSM/Mahalanobis
+embarrassment,-12,1,0.00164211996836188,PSM/Mahalanobis
+embarrassment,-11,1,0.00271334151257366,PSM/Mahalanobis
+embarrassment,-10,1,0.00216663925070183,PSM/Mahalanobis
+embarrassment,-9,1,0.00213664873457817,PSM/Mahalanobis
+embarrassment,-8,1,0.0017230814981001,PSM/Mahalanobis
+embarrassment,-7,1,0.00214059295216674,PSM/Mahalanobis
+embarrassment,-6,1,0.00194164495967307,PSM/Mahalanobis
+embarrassment,-5,1,0.00196568889639023,PSM/Mahalanobis
+embarrassment,-4,1,0.00219155504821142,PSM/Mahalanobis
+embarrassment,-3,1,0.00148572581713189,PSM/Mahalanobis
+embarrassment,-2,1,0.00222537530731204,PSM/Mahalanobis
+embarrassment,-1,1,0.00156852900463003,PSM/Mahalanobis
+embarrassment,1,1,0.00187886042000368,PSM/Mahalanobis
+embarrassment,2,1,0.00193906732871477,PSM/Mahalanobis
+embarrassment,3,1,0.00198803579830039,PSM/Mahalanobis
+embarrassment,4,1,0.00286081397199256,PSM/Mahalanobis
+embarrassment,5,1,0.0032136118293601,PSM/Mahalanobis
+embarrassment,6,1,0.00371190255943016,PSM/Mahalanobis
+embarrassment,7,1,0.00228462658414735,PSM/Mahalanobis
+embarrassment,8,1,0.00173839288517229,PSM/Mahalanobis
+embarrassment,9,1,0.00186841822084405,PSM/Mahalanobis
+embarrassment,10,1,0.00177667978815259,PSM/Mahalanobis
+embarrassment,11,1,0.00152297246385729,PSM/Mahalanobis
+embarrassment,12,1,0.00231358773764759,PSM/Mahalanobis
+embarrassment,13,1,0.00266825016529996,PSM/Mahalanobis
+embarrassment,14,1,0.00174596756496259,PSM/Mahalanobis
+excitement,-14,1,0.006955772421499,PSM/Mahalanobis
+excitement,-13,1,0.00459606628552659,PSM/Mahalanobis
+excitement,-12,1,0.00369586279187177,PSM/Mahalanobis
+excitement,-11,1,0.00412373627217294,PSM/Mahalanobis
+excitement,-10,1,0.00397854081188211,PSM/Mahalanobis
+excitement,-9,1,0.00377011891731822,PSM/Mahalanobis
+excitement,-8,1,0.00414759047593044,PSM/Mahalanobis
+excitement,-7,1,0.00497330410963185,PSM/Mahalanobis
+excitement,-6,1,0.00436031472083814,PSM/Mahalanobis
+excitement,-5,1,0.00379110602870026,PSM/Mahalanobis
+excitement,-4,1,0.00397386234630955,PSM/Mahalanobis
+excitement,-3,1,0.00380327825228981,PSM/Mahalanobis
+excitement,-2,1,0.00508610624546825,PSM/Mahalanobis
+excitement,-1,1,0.00445767359730872,PSM/Mahalanobis
+excitement,1,1,0.00429205640888219,PSM/Mahalanobis
+excitement,2,1,0.00382186277375616,PSM/Mahalanobis
+excitement,3,1,0.00306552009864614,PSM/Mahalanobis
+excitement,4,1,0.00481966154501992,PSM/Mahalanobis
+excitement,5,1,0.00365460595755003,PSM/Mahalanobis
+excitement,6,1,0.00292740719904605,PSM/Mahalanobis
+excitement,7,1,0.00454964626297291,PSM/Mahalanobis
+excitement,8,1,0.00630357861891056,PSM/Mahalanobis
+excitement,9,1,0.00393991508277558,PSM/Mahalanobis
+excitement,10,1,0.00477900316071323,PSM/Mahalanobis
+excitement,11,1,0.00402861472935372,PSM/Mahalanobis
+excitement,12,1,0.00645004157740986,PSM/Mahalanobis
+excitement,13,1,0.00351831064569954,PSM/Mahalanobis
+excitement,14,1,0.00465792656520398,PSM/Mahalanobis
+fear,-14,1,0.00118691171556232,PSM/Mahalanobis
+fear,-13,1,0.00153509571753691,PSM/Mahalanobis
+fear,-12,1,0.00214253034369556,PSM/Mahalanobis
+fear,-11,1,0.00561136218394878,PSM/Mahalanobis
+fear,-10,1,0.00476604085212971,PSM/Mahalanobis
+fear,-9,1,0.00240852068031918,PSM/Mahalanobis
+fear,-8,1,0.00170733882039941,PSM/Mahalanobis
+fear,-7,1,0.00194465046714172,PSM/Mahalanobis
+fear,-6,1,0.00127113439686269,PSM/Mahalanobis
+fear,-5,1,0.00187787701964145,PSM/Mahalanobis
+fear,-4,1,0.00561735701119794,PSM/Mahalanobis
+fear,-3,1,0.0022264252725449,PSM/Mahalanobis
+fear,-2,1,0.00232951139063847,PSM/Mahalanobis
+fear,-1,1,0.00215705787436819,PSM/Mahalanobis
+fear,1,1,0.0012243779938293,PSM/Mahalanobis
+fear,2,1,0.00114962657870124,PSM/Mahalanobis
+fear,3,1,0.00153175200312019,PSM/Mahalanobis
+fear,4,1,0.00168912373941182,PSM/Mahalanobis
+fear,5,1,0.00156873789493146,PSM/Mahalanobis
+fear,6,1,0.00260204611832051,PSM/Mahalanobis
+fear,7,1,0.00609288894130833,PSM/Mahalanobis
+fear,8,1,0.00217337076628884,PSM/Mahalanobis
+fear,9,1,0.00327198432606062,PSM/Mahalanobis
+fear,10,1,0.00145732610937214,PSM/Mahalanobis
+fear,11,1,0.00229681341316448,PSM/Mahalanobis
+fear,12,1,0.00104582906510556,PSM/Mahalanobis
+fear,13,1,0.00211451619067942,PSM/Mahalanobis
+fear,14,1,0.00557577701882586,PSM/Mahalanobis
+gratitude,-14,1,0.163800959725715,PSM/Mahalanobis
+gratitude,-13,1,0.150914887314929,PSM/Mahalanobis
+gratitude,-12,1,0.130106327810709,PSM/Mahalanobis
+gratitude,-11,1,0.0996868864896926,PSM/Mahalanobis
+gratitude,-10,1,0.136696562860284,PSM/Mahalanobis
+gratitude,-9,1,0.132387525291379,PSM/Mahalanobis
+gratitude,-8,1,0.134197959398534,PSM/Mahalanobis
+gratitude,-7,1,0.136238029088884,PSM/Mahalanobis
+gratitude,-6,1,0.171910970708055,PSM/Mahalanobis
+gratitude,-5,1,0.149842453764771,PSM/Mahalanobis
+gratitude,-4,1,0.184031171003322,PSM/Mahalanobis
+gratitude,-3,1,0.101850071055103,PSM/Mahalanobis
+gratitude,-2,1,0.131150044751946,PSM/Mahalanobis
+gratitude,-1,1,0.131734861016555,PSM/Mahalanobis
+gratitude,1,1,0.155649582496168,PSM/Mahalanobis
+gratitude,2,1,0.123618197078219,PSM/Mahalanobis
+gratitude,3,1,0.146241842441949,PSM/Mahalanobis
+gratitude,4,1,0.160633470032324,PSM/Mahalanobis
+gratitude,5,1,0.105060248915646,PSM/Mahalanobis
+gratitude,6,1,0.124032262282641,PSM/Mahalanobis
+gratitude,7,1,0.100344702697846,PSM/Mahalanobis
+gratitude,8,1,0.125861102578521,PSM/Mahalanobis
+gratitude,9,1,0.112744992671314,PSM/Mahalanobis
+gratitude,10,1,0.0950236778001131,PSM/Mahalanobis
+gratitude,11,1,0.13034408612009,PSM/Mahalanobis
+gratitude,12,1,0.166650933070371,PSM/Mahalanobis
+gratitude,13,1,0.128398418226987,PSM/Mahalanobis
+gratitude,14,1,0.15168507846488,PSM/Mahalanobis
+grief,-14,1,0.000607783660714322,PSM/Mahalanobis
+grief,-13,1,0.000558097346960795,PSM/Mahalanobis
+grief,-12,1,0.000520215501985119,PSM/Mahalanobis
+grief,-11,1,0.000585521506990153,PSM/Mahalanobis
+grief,-10,1,0.00061611549839725,PSM/Mahalanobis
+grief,-9,1,0.000587695876702698,PSM/Mahalanobis
+grief,-8,1,0.000628203926772703,PSM/Mahalanobis
+grief,-7,1,0.000620699313682061,PSM/Mahalanobis
+grief,-6,1,0.000511121058632796,PSM/Mahalanobis
+grief,-5,1,0.000536604201462341,PSM/Mahalanobis
+grief,-4,1,0.000619995312881633,PSM/Mahalanobis
+grief,-3,1,0.000596338981760969,PSM/Mahalanobis
+grief,-2,1,0.000531092159930947,PSM/Mahalanobis
+grief,-1,1,0.000626043118761534,PSM/Mahalanobis
+grief,1,1,0.000547751730341601,PSM/Mahalanobis
+grief,2,1,0.000518960927509939,PSM/Mahalanobis
+grief,3,1,0.000527974596266909,PSM/Mahalanobis
+grief,4,1,0.00064975446934747,PSM/Mahalanobis
+grief,5,1,0.000547969248517335,PSM/Mahalanobis
+grief,6,1,0.00053662712359312,PSM/Mahalanobis
+grief,7,1,0.000634359103935247,PSM/Mahalanobis
+grief,8,1,0.000520218979176615,PSM/Mahalanobis
+grief,9,1,0.000511975913611842,PSM/Mahalanobis
+grief,10,1,0.000508706790708308,PSM/Mahalanobis
+grief,11,1,0.000520714294773534,PSM/Mahalanobis
+grief,12,1,0.000530627113020268,PSM/Mahalanobis
+grief,13,1,0.000647441174561355,PSM/Mahalanobis
+grief,14,1,0.000570591056622622,PSM/Mahalanobis
+joy,-14,1,0.00532170110665539,PSM/Mahalanobis
+joy,-13,1,0.0137267227884927,PSM/Mahalanobis
+joy,-12,1,0.00704164136150653,PSM/Mahalanobis
+joy,-11,1,0.015786427293072,PSM/Mahalanobis
+joy,-10,1,0.00357769565357305,PSM/Mahalanobis
+joy,-9,1,0.00675291739516182,PSM/Mahalanobis
+joy,-8,1,0.0100427001774063,PSM/Mahalanobis
+joy,-7,1,0.00717737216114761,PSM/Mahalanobis
+joy,-6,1,0.00552267668195301,PSM/Mahalanobis
+joy,-5,1,0.00546190818742778,PSM/Mahalanobis
+joy,-4,1,0.00281068397378487,PSM/Mahalanobis
+joy,-3,1,0.00390205643983676,PSM/Mahalanobis
+joy,-2,1,0.00621071500373491,PSM/Mahalanobis
+joy,-1,1,0.0105126509871227,PSM/Mahalanobis
+joy,1,1,0.0065910858787205,PSM/Mahalanobis
+joy,2,1,0.00649085672620833,PSM/Mahalanobis
+joy,3,1,0.00572902766564145,PSM/Mahalanobis
+joy,4,1,0.0046793326236696,PSM/Mahalanobis
+joy,5,1,0.00607038494504775,PSM/Mahalanobis
+joy,6,1,0.00374562620895161,PSM/Mahalanobis
+joy,7,1,0.00433225148340434,PSM/Mahalanobis
+joy,8,1,0.00567663596427519,PSM/Mahalanobis
+joy,9,1,0.0072673193794714,PSM/Mahalanobis
+joy,10,1,0.00747089679097682,PSM/Mahalanobis
+joy,11,1,0.00756896750688432,PSM/Mahalanobis
+joy,12,1,0.00897598801332003,PSM/Mahalanobis
+joy,13,1,0.00803200670760445,PSM/Mahalanobis
+joy,14,1,0.00474657833467227,PSM/Mahalanobis
+love,-14,1,0.00471665215742399,PSM/Mahalanobis
+love,-13,1,0.00315295535831421,PSM/Mahalanobis
+love,-12,1,0.0100454558719299,PSM/Mahalanobis
+love,-11,1,0.0087807684971383,PSM/Mahalanobis
+love,-10,1,0.00671058262704706,PSM/Mahalanobis
+love,-9,1,0.00297959211438231,PSM/Mahalanobis
+love,-8,1,0.00740881898776979,PSM/Mahalanobis
+love,-7,1,0.00719264103568519,PSM/Mahalanobis
+love,-6,1,0.00252276273604165,PSM/Mahalanobis
+love,-5,1,0.00184157858893308,PSM/Mahalanobis
+love,-4,1,0.00316943148092696,PSM/Mahalanobis
+love,-3,1,0.0020856540491272,PSM/Mahalanobis
+love,-2,1,0.00486564421256145,PSM/Mahalanobis
+love,-1,1,0.00177894483743351,PSM/Mahalanobis
+love,1,1,0.00673665007773451,PSM/Mahalanobis
+love,2,1,0.00423908747394059,PSM/Mahalanobis
+love,3,1,0.00433130040061352,PSM/Mahalanobis
+love,4,1,0.0020222218830538,PSM/Mahalanobis
+love,5,1,0.00372908768139441,PSM/Mahalanobis
+love,6,1,0.00823281258122117,PSM/Mahalanobis
+love,7,1,0.00279365841704438,PSM/Mahalanobis
+love,8,1,0.00401332898360347,PSM/Mahalanobis
+love,9,1,0.00524871760777662,PSM/Mahalanobis
+love,10,1,0.00317558248056739,PSM/Mahalanobis
+love,11,1,0.00510934969786886,PSM/Mahalanobis
+love,12,1,0.0023989637730641,PSM/Mahalanobis
+love,13,1,0.00487090031914526,PSM/Mahalanobis
+love,14,1,0.00305250146880766,PSM/Mahalanobis
+nervousness,-14,1,0.000928357455749769,PSM/Mahalanobis
+nervousness,-13,1,0.000979648150597768,PSM/Mahalanobis
+nervousness,-12,1,0.00104370111497197,PSM/Mahalanobis
+nervousness,-11,1,0.00142617382490039,PSM/Mahalanobis
+nervousness,-10,1,0.00207406950342662,PSM/Mahalanobis
+nervousness,-9,1,0.00194026211939974,PSM/Mahalanobis
+nervousness,-8,1,0.00100432469982177,PSM/Mahalanobis
+nervousness,-7,1,0.0016213118437663,PSM/Mahalanobis
+nervousness,-6,1,0.000961735092397312,PSM/Mahalanobis
+nervousness,-5,1,0.0012536076480837,PSM/Mahalanobis
+nervousness,-4,1,0.00133690520080822,PSM/Mahalanobis
+nervousness,-3,1,0.00111343623217329,PSM/Mahalanobis
+nervousness,-2,1,0.00106715832992704,PSM/Mahalanobis
+nervousness,-1,1,0.00210123534570308,PSM/Mahalanobis
+nervousness,1,1,0.00100761777993391,PSM/Mahalanobis
+nervousness,2,1,0.000912308564037268,PSM/Mahalanobis
+nervousness,3,1,0.000906541478103379,PSM/Mahalanobis
+nervousness,4,1,0.000982123082994464,PSM/Mahalanobis
+nervousness,5,1,0.00114765538755737,PSM/Mahalanobis
+nervousness,6,1,0.00108474252813248,PSM/Mahalanobis
+nervousness,7,1,0.00130979767883537,PSM/Mahalanobis
+nervousness,8,1,0.000923321236663216,PSM/Mahalanobis
+nervousness,9,1,0.00101362893990195,PSM/Mahalanobis
+nervousness,10,1,0.00112289486063291,PSM/Mahalanobis
+nervousness,11,1,0.00104252336291366,PSM/Mahalanobis
+nervousness,12,1,0.000951139940297608,PSM/Mahalanobis
+nervousness,13,1,0.00135238071505385,PSM/Mahalanobis
+nervousness,14,1,0.00144630167390903,PSM/Mahalanobis
+optimism,-14,1,0.0293358914953251,PSM/Mahalanobis
+optimism,-13,1,0.031113473549663,PSM/Mahalanobis
+optimism,-12,1,0.0367525654934367,PSM/Mahalanobis
+optimism,-11,1,0.0247401435929895,PSM/Mahalanobis
+optimism,-10,1,0.0242376325438563,PSM/Mahalanobis
+optimism,-9,1,0.0272917592899317,PSM/Mahalanobis
+optimism,-8,1,0.019908038060677,PSM/Mahalanobis
+optimism,-7,1,0.0223755954488163,PSM/Mahalanobis
+optimism,-6,1,0.0268773695803728,PSM/Mahalanobis
+optimism,-5,1,0.0306971478416073,PSM/Mahalanobis
+optimism,-4,1,0.015835080665046,PSM/Mahalanobis
+optimism,-3,1,0.0186851389094912,PSM/Mahalanobis
+optimism,-2,1,0.0240976240793597,PSM/Mahalanobis
+optimism,-1,1,0.0226828018066792,PSM/Mahalanobis
+optimism,1,1,0.0242059450976581,PSM/Mahalanobis
+optimism,2,1,0.0217050457840888,PSM/Mahalanobis
+optimism,3,1,0.0187254929143447,PSM/Mahalanobis
+optimism,4,1,0.0325890488765539,PSM/Mahalanobis
+optimism,5,1,0.0173431670005224,PSM/Mahalanobis
+optimism,6,1,0.0208496689777709,PSM/Mahalanobis
+optimism,7,1,0.0221893454148791,PSM/Mahalanobis
+optimism,8,1,0.0284778489408355,PSM/Mahalanobis
+optimism,9,1,0.0202248180427446,PSM/Mahalanobis
+optimism,10,1,0.0248198817025304,PSM/Mahalanobis
+optimism,11,1,0.0159760015059523,PSM/Mahalanobis
+optimism,12,1,0.0197815133066773,PSM/Mahalanobis
+optimism,13,1,0.0236733233782592,PSM/Mahalanobis
+optimism,14,1,0.026392810506961,PSM/Mahalanobis
+pride,-14,1,0.00077253654752679,PSM/Mahalanobis
+pride,-13,1,0.000852142512355169,PSM/Mahalanobis
+pride,-12,1,0.000852606860035577,PSM/Mahalanobis
+pride,-11,1,0.00112307640624883,PSM/Mahalanobis
+pride,-10,1,0.000666923647851399,PSM/Mahalanobis
+pride,-9,1,0.000817194962479506,PSM/Mahalanobis
+pride,-8,1,0.000853530962882343,PSM/Mahalanobis
+pride,-7,1,0.000809062428448258,PSM/Mahalanobis
+pride,-6,1,0.000729494035240374,PSM/Mahalanobis
+pride,-5,1,0.000793676099539166,PSM/Mahalanobis
+pride,-4,1,0.000610113700410963,PSM/Mahalanobis
+pride,-3,1,0.000613975085503898,PSM/Mahalanobis
+pride,-2,1,0.000777268958953567,PSM/Mahalanobis
+pride,-1,1,0.000723850524616312,PSM/Mahalanobis
+pride,1,1,0.000799940438045223,PSM/Mahalanobis
+pride,2,1,0.000771891022318881,PSM/Mahalanobis
+pride,3,1,0.000703848645521544,PSM/Mahalanobis
+pride,4,1,0.000769005660571616,PSM/Mahalanobis
+pride,5,1,0.000689637680926587,PSM/Mahalanobis
+pride,6,1,0.00066668354915888,PSM/Mahalanobis
+pride,7,1,0.000839725955325366,PSM/Mahalanobis
+pride,8,1,0.000878697601462602,PSM/Mahalanobis
+pride,9,1,0.000822990146311283,PSM/Mahalanobis
+pride,10,1,0.000810166229820443,PSM/Mahalanobis
+pride,11,1,0.000686876354252595,PSM/Mahalanobis
+pride,12,1,0.000770612271556265,PSM/Mahalanobis
+pride,13,1,0.000852364809542371,PSM/Mahalanobis
+pride,14,1,0.000745455434259126,PSM/Mahalanobis
+realization,-14,1,0.0258280640891646,PSM/Mahalanobis
+realization,-13,1,0.0255359642203144,PSM/Mahalanobis
+realization,-12,1,0.0377334110281845,PSM/Mahalanobis
+realization,-11,1,0.0298522428271276,PSM/Mahalanobis
+realization,-10,1,0.03186740976023,PSM/Mahalanobis
+realization,-9,1,0.0341122461769523,PSM/Mahalanobis
+realization,-8,1,0.0351736911828853,PSM/Mahalanobis
+realization,-7,1,0.0316008977563908,PSM/Mahalanobis
+realization,-6,1,0.0331495136689376,PSM/Mahalanobis
+realization,-5,1,0.032597943670656,PSM/Mahalanobis
+realization,-4,1,0.0272800801794438,PSM/Mahalanobis
+realization,-3,1,0.0281991967301278,PSM/Mahalanobis
+realization,-2,1,0.0329450151654316,PSM/Mahalanobis
+realization,-1,1,0.0294920992204098,PSM/Mahalanobis
+realization,1,1,0.0255935379933194,PSM/Mahalanobis
+realization,2,1,0.0346064426038812,PSM/Mahalanobis
+realization,3,1,0.0283865325861943,PSM/Mahalanobis
+realization,4,1,0.0278848616372266,PSM/Mahalanobis
+realization,5,1,0.0321310424303746,PSM/Mahalanobis
+realization,6,1,0.028276657030825,PSM/Mahalanobis
+realization,7,1,0.03490298717582,PSM/Mahalanobis
+realization,8,1,0.0315348831218252,PSM/Mahalanobis
+realization,9,1,0.0321219863470638,PSM/Mahalanobis
+realization,10,1,0.0379812486231885,PSM/Mahalanobis
+realization,11,1,0.0285532211734989,PSM/Mahalanobis
+realization,12,1,0.0331424634676319,PSM/Mahalanobis
+realization,13,1,0.0353713754937885,PSM/Mahalanobis
+realization,14,1,0.0253437414035767,PSM/Mahalanobis
+relief,-14,1,0.00191447420761208,PSM/Mahalanobis
+relief,-13,1,0.00261027840098889,PSM/Mahalanobis
+relief,-12,1,0.00194142443498173,PSM/Mahalanobis
+relief,-11,1,0.00266061077758406,PSM/Mahalanobis
+relief,-10,1,0.00180020659716336,PSM/Mahalanobis
+relief,-9,1,0.00229939353845221,PSM/Mahalanobis
+relief,-8,1,0.00258948983741021,PSM/Mahalanobis
+relief,-7,1,0.00204230053810972,PSM/Mahalanobis
+relief,-6,1,0.00191390157497225,PSM/Mahalanobis
+relief,-5,1,0.00220062230070321,PSM/Mahalanobis
+relief,-4,1,0.00171038711415458,PSM/Mahalanobis
+relief,-3,1,0.00156167146133041,PSM/Mahalanobis
+relief,-2,1,0.0019408289892142,PSM/Mahalanobis
+relief,-1,1,0.00216074912020006,PSM/Mahalanobis
+relief,1,1,0.00218057720088985,PSM/Mahalanobis
+relief,2,1,0.00194028131120484,PSM/Mahalanobis
+relief,3,1,0.00186546990387629,PSM/Mahalanobis
+relief,4,1,0.00168835874931317,PSM/Mahalanobis
+relief,5,1,0.00173742001395104,PSM/Mahalanobis
+relief,6,1,0.0015539413066194,PSM/Mahalanobis
+relief,7,1,0.00229530144263523,PSM/Mahalanobis
+relief,8,1,0.00201884457468531,PSM/Mahalanobis
+relief,9,1,0.00233811690605098,PSM/Mahalanobis
+relief,10,1,0.0017270034354683,PSM/Mahalanobis
+relief,11,1,0.00177211709275252,PSM/Mahalanobis
+relief,12,1,0.0019634016458435,PSM/Mahalanobis
+relief,13,1,0.00245968841204822,PSM/Mahalanobis
+relief,14,1,0.00211513816211206,PSM/Mahalanobis
+remorse,-14,1,0.018169872916998,PSM/Mahalanobis
+remorse,-13,1,0.0233471411081639,PSM/Mahalanobis
+remorse,-12,1,0.00809670674191527,PSM/Mahalanobis
+remorse,-11,1,0.0119486721560948,PSM/Mahalanobis
+remorse,-10,1,0.0270766334696272,PSM/Mahalanobis
+remorse,-9,1,0.0221336691272302,PSM/Mahalanobis
+remorse,-8,1,0.0169817648720595,PSM/Mahalanobis
+remorse,-7,1,0.0133643028048648,PSM/Mahalanobis
+remorse,-6,1,0.011353609808204,PSM/Mahalanobis
+remorse,-5,1,0.0104849953215713,PSM/Mahalanobis
+remorse,-4,1,0.0166901794458795,PSM/Mahalanobis
+remorse,-3,1,0.0152360627433436,PSM/Mahalanobis
+remorse,-2,1,0.0129865222291674,PSM/Mahalanobis
+remorse,-1,1,0.0141934360492884,PSM/Mahalanobis
+remorse,1,1,0.0178901176239962,PSM/Mahalanobis
+remorse,2,1,0.0170852264252982,PSM/Mahalanobis
+remorse,3,1,0.0173999375141456,PSM/Mahalanobis
+remorse,4,1,0.0186816164274446,PSM/Mahalanobis
+remorse,5,1,0.0173705359216836,PSM/Mahalanobis
+remorse,6,1,0.0104178134306446,PSM/Mahalanobis
+remorse,7,1,0.0144159683260863,PSM/Mahalanobis
+remorse,8,1,0.00999283159361967,PSM/Mahalanobis
+remorse,9,1,0.0122035451806029,PSM/Mahalanobis
+remorse,10,1,0.0118601723938476,PSM/Mahalanobis
+remorse,11,1,0.0146494945592355,PSM/Mahalanobis
+remorse,12,1,0.0128007163952861,PSM/Mahalanobis
+remorse,13,1,0.0213783773054162,PSM/Mahalanobis
+remorse,14,1,0.0258441367481846,PSM/Mahalanobis
+sadness,-14,1,0.00788936564599718,PSM/Mahalanobis
+sadness,-13,1,0.00650912050723191,PSM/Mahalanobis
+sadness,-12,1,0.00581357841189592,PSM/Mahalanobis
+sadness,-11,1,0.006974546464234,PSM/Mahalanobis
+sadness,-10,1,0.00997774884519643,PSM/Mahalanobis
+sadness,-9,1,0.00640620709718474,PSM/Mahalanobis
+sadness,-8,1,0.00825534706327142,PSM/Mahalanobis
+sadness,-7,1,0.00808232917150571,PSM/Mahalanobis
+sadness,-6,1,0.00437620206400388,PSM/Mahalanobis
+sadness,-5,1,0.00554159197269917,PSM/Mahalanobis
+sadness,-4,1,0.00957713088401179,PSM/Mahalanobis
+sadness,-3,1,0.00898914933657665,PSM/Mahalanobis
+sadness,-2,1,0.00540187570792447,PSM/Mahalanobis
+sadness,-1,1,0.00944980271658228,PSM/Mahalanobis
+sadness,1,1,0.00719545709136241,PSM/Mahalanobis
+sadness,2,1,0.00567726362713717,PSM/Mahalanobis
+sadness,3,1,0.00622692018493029,PSM/Mahalanobis
+sadness,4,1,0.0108910186386413,PSM/Mahalanobis
+sadness,5,1,0.00776333281825974,PSM/Mahalanobis
+sadness,6,1,0.00570438509662479,PSM/Mahalanobis
+sadness,7,1,0.00787054525893888,PSM/Mahalanobis
+sadness,8,1,0.00464193290716724,PSM/Mahalanobis
+sadness,9,1,0.00577169907408173,PSM/Mahalanobis
+sadness,10,1,0.0044096552948971,PSM/Mahalanobis
+sadness,11,1,0.00750996247820731,PSM/Mahalanobis
+sadness,12,1,0.00539874387192093,PSM/Mahalanobis
+sadness,13,1,0.00767397092081575,PSM/Mahalanobis
+sadness,14,1,0.0066812589430642,PSM/Mahalanobis
+surprise,-14,1,0.0105760025267514,PSM/Mahalanobis
+surprise,-13,1,0.00584577639969329,PSM/Mahalanobis
+surprise,-12,1,0.011553709906055,PSM/Mahalanobis
+surprise,-11,1,0.00544402965518232,PSM/Mahalanobis
+surprise,-10,1,0.0142773895188748,PSM/Mahalanobis
+surprise,-9,1,0.00667315069237914,PSM/Mahalanobis
+surprise,-8,1,0.00664909402947346,PSM/Mahalanobis
+surprise,-7,1,0.00947805356612375,PSM/Mahalanobis
+surprise,-6,1,0.0118508252727879,PSM/Mahalanobis
+surprise,-5,1,0.00560335011656798,PSM/Mahalanobis
+surprise,-4,1,0.00786918869168057,PSM/Mahalanobis
+surprise,-3,1,0.00418576319758811,PSM/Mahalanobis
+surprise,-2,1,0.0093978129777771,PSM/Mahalanobis
+surprise,-1,1,0.00560618528738494,PSM/Mahalanobis
+surprise,1,1,0.00494425764958149,PSM/Mahalanobis
+surprise,2,1,0.00552868883140907,PSM/Mahalanobis
+surprise,3,1,0.00362971544516905,PSM/Mahalanobis
+surprise,4,1,0.00789423282487255,PSM/Mahalanobis
+surprise,5,1,0.00673249852226484,PSM/Mahalanobis
+surprise,6,1,0.00866536091632351,PSM/Mahalanobis
+surprise,7,1,0.00765837735332737,PSM/Mahalanobis
+surprise,8,1,0.00864592079563472,PSM/Mahalanobis
+surprise,9,1,0.00362009994138344,PSM/Mahalanobis
+surprise,10,1,0.00823842180160438,PSM/Mahalanobis
+surprise,11,1,0.00740139020921238,PSM/Mahalanobis
+surprise,12,1,0.00657424121526426,PSM/Mahalanobis
+surprise,13,1,0.00946322626013552,PSM/Mahalanobis
+surprise,14,1,0.00537778865210789,PSM/Mahalanobis
+neutral,-14,1,0.444611061963113,PSM/Mahalanobis
+neutral,-13,1,0.479986999927393,PSM/Mahalanobis
+neutral,-12,1,0.474895273199647,PSM/Mahalanobis
+neutral,-11,1,0.486867439963622,PSM/Mahalanobis
+neutral,-10,1,0.473712060402354,PSM/Mahalanobis
+neutral,-9,1,0.458852172304836,PSM/Mahalanobis
+neutral,-8,1,0.4923788164736,PSM/Mahalanobis
+neutral,-7,1,0.467217882652633,PSM/Mahalanobis
+neutral,-6,1,0.435800207606872,PSM/Mahalanobis
+neutral,-5,1,0.465198615263434,PSM/Mahalanobis
+neutral,-4,1,0.44793306195803,PSM/Mahalanobis
+neutral,-3,1,0.500354552330716,PSM/Mahalanobis
+neutral,-2,1,0.478033279737695,PSM/Mahalanobis
+neutral,-1,1,0.489528151686513,PSM/Mahalanobis
+neutral,1,1,0.453346915965873,PSM/Mahalanobis
+neutral,2,1,0.462813684689122,PSM/Mahalanobis
+neutral,3,1,0.473894414403446,PSM/Mahalanobis
+neutral,4,1,0.447027472782973,PSM/Mahalanobis
+neutral,5,1,0.474704707407933,PSM/Mahalanobis
+neutral,6,1,0.459592475116068,PSM/Mahalanobis
+neutral,7,1,0.490905720705345,PSM/Mahalanobis
+neutral,8,1,0.479358263633479,PSM/Mahalanobis
+neutral,9,1,0.478914508307186,PSM/Mahalanobis
+neutral,10,1,0.480806698322555,PSM/Mahalanobis
+neutral,11,1,0.492781445760329,PSM/Mahalanobis
+neutral,12,1,0.460432871369585,PSM/Mahalanobis
+neutral,13,1,0.476531888931895,PSM/Mahalanobis
+neutral,14,1,0.458502621026363,PSM/Mahalanobis
+vader_compound,-14,1,0.251455662868807,PSM/Mahalanobis
+vader_compound,-13,1,0.228210656604657,PSM/Mahalanobis
+vader_compound,-12,1,0.194955856794464,PSM/Mahalanobis
+vader_compound,-11,1,0.191065459522939,PSM/Mahalanobis
+vader_compound,-10,1,0.205857665206684,PSM/Mahalanobis
+vader_compound,-9,1,0.197416141325298,PSM/Mahalanobis
+vader_compound,-8,1,0.203444011112618,PSM/Mahalanobis
+vader_compound,-7,1,0.216965826132799,PSM/Mahalanobis
+vader_compound,-6,1,0.223650459993335,PSM/Mahalanobis
+vader_compound,-5,1,0.219145583733014,PSM/Mahalanobis
+vader_compound,-4,1,0.219984194599823,PSM/Mahalanobis
+vader_compound,-3,1,0.16795955125372,PSM/Mahalanobis
+vader_compound,-2,1,0.227344499328121,PSM/Mahalanobis
+vader_compound,-1,1,0.205267498676066,PSM/Mahalanobis
+vader_compound,1,1,0.241519955403869,PSM/Mahalanobis
+vader_compound,2,1,0.217354911799149,PSM/Mahalanobis
+vader_compound,3,1,0.189878400038567,PSM/Mahalanobis
+vader_compound,4,1,0.174355592498506,PSM/Mahalanobis
+vader_compound,5,1,0.206642529043044,PSM/Mahalanobis
+vader_compound,6,1,0.216676374264653,PSM/Mahalanobis
+vader_compound,7,1,0.188725739532912,PSM/Mahalanobis
+vader_compound,8,1,0.194557463918103,PSM/Mahalanobis
+vader_compound,9,1,0.2024042069527,PSM/Mahalanobis
+vader_compound,10,1,0.207423983810883,PSM/Mahalanobis
+vader_compound,11,1,0.187366906131262,PSM/Mahalanobis
+vader_compound,12,1,0.243387174908919,PSM/Mahalanobis
+vader_compound,13,1,0.201148929620579,PSM/Mahalanobis
+vader_compound,14,1,0.244303064821108,PSM/Mahalanobis
+vader_positive,-14,1,0.602629696829302,PSM/Mahalanobis
+vader_positive,-13,1,0.558298428298428,PSM/Mahalanobis
+vader_positive,-12,1,0.530487414522441,PSM/Mahalanobis
+vader_positive,-11,1,0.574047763718746,PSM/Mahalanobis
+vader_positive,-10,1,0.548071641166486,PSM/Mahalanobis
+vader_positive,-9,1,0.573046580895418,PSM/Mahalanobis
+vader_positive,-8,1,0.55019131357373,PSM/Mahalanobis
+vader_positive,-7,1,0.571618548234437,PSM/Mahalanobis
+vader_positive,-6,1,0.595422284682834,PSM/Mahalanobis
+vader_positive,-5,1,0.57209108396275,PSM/Mahalanobis
+vader_positive,-4,1,0.573782356699251,PSM/Mahalanobis
+vader_positive,-3,1,0.505516357851591,PSM/Mahalanobis
+vader_positive,-2,1,0.547994611121208,PSM/Mahalanobis
+vader_positive,-1,1,0.519171793330068,PSM/Mahalanobis
+vader_positive,1,1,0.603117351869062,PSM/Mahalanobis
+vader_positive,2,1,0.563945913626384,PSM/Mahalanobis
+vader_positive,3,1,0.523925541139415,PSM/Mahalanobis
+vader_positive,4,1,0.522252108653782,PSM/Mahalanobis
+vader_positive,5,1,0.554921217453593,PSM/Mahalanobis
+vader_positive,6,1,0.560416315919915,PSM/Mahalanobis
+vader_positive,7,1,0.514911039136173,PSM/Mahalanobis
+vader_positive,8,1,0.561315776442569,PSM/Mahalanobis
+vader_positive,9,1,0.566191405102906,PSM/Mahalanobis
+vader_positive,10,1,0.538275124092432,PSM/Mahalanobis
+vader_positive,11,1,0.497857150861958,PSM/Mahalanobis
+vader_positive,12,1,0.596256531764383,PSM/Mahalanobis
+vader_positive,13,1,0.539949684592269,PSM/Mahalanobis
+vader_positive,14,1,0.548526150656341,PSM/Mahalanobis
+vader_negative,-14,1,0.184542276454332,PSM/Mahalanobis
+vader_negative,-13,1,0.191638781638782,PSM/Mahalanobis
+vader_negative,-12,1,0.235820437405235,PSM/Mahalanobis
+vader_negative,-11,1,0.193480670215385,PSM/Mahalanobis
+vader_negative,-10,1,0.224071845366972,PSM/Mahalanobis
+vader_negative,-9,1,0.221117136524113,PSM/Mahalanobis
+vader_negative,-8,1,0.194032227555752,PSM/Mahalanobis
+vader_negative,-7,1,0.198053040128269,PSM/Mahalanobis
+vader_negative,-6,1,0.203136375604022,PSM/Mahalanobis
+vader_negative,-5,1,0.207406003864357,PSM/Mahalanobis
+vader_negative,-4,1,0.215711061309749,PSM/Mahalanobis
+vader_negative,-3,1,0.204346697340999,PSM/Mahalanobis
+vader_negative,-2,1,0.18893897116366,PSM/Mahalanobis
+vader_negative,-1,1,0.220904376620698,PSM/Mahalanobis
+vader_negative,1,1,0.183962264736177,PSM/Mahalanobis
+vader_negative,2,1,0.216048413228302,PSM/Mahalanobis
+vader_negative,3,1,0.192685547677533,PSM/Mahalanobis
+vader_negative,4,1,0.236723782958093,PSM/Mahalanobis
+vader_negative,5,1,0.202878565092308,PSM/Mahalanobis
+vader_negative,6,1,0.187292244713398,PSM/Mahalanobis
+vader_negative,7,1,0.204324180533682,PSM/Mahalanobis
+vader_negative,8,1,0.212079025015581,PSM/Mahalanobis
+vader_negative,9,1,0.224568406309892,PSM/Mahalanobis
+vader_negative,10,1,0.202581424095847,PSM/Mahalanobis
+vader_negative,11,1,0.218484835143489,PSM/Mahalanobis
+vader_negative,12,1,0.192445982727473,PSM/Mahalanobis
+vader_negative,13,1,0.215691128579607,PSM/Mahalanobis
+vader_negative,14,1,0.145606457452262,PSM/Mahalanobis
+admiration,-14,0,0.021258633481492,CEM main
+admiration,-13,0,0.0281776102987143,CEM main
+admiration,-12,0,0.0222290733738783,CEM main
+admiration,-11,0,0.0282492204783234,CEM main
+admiration,-10,0,0.0258678438202876,CEM main
+admiration,-9,0,0.0349355827273662,CEM main
+admiration,-8,0,0.0300821552463688,CEM main
+admiration,-7,0,0.017977806827328,CEM main
+admiration,-6,0,0.0247755457421911,CEM main
+admiration,-5,0,0.02158572566015,CEM main
+admiration,-4,0,0.0315655846520511,CEM main
+admiration,-3,0,0.0439768623399312,CEM main
+admiration,-2,0,0.0161581187676785,CEM main
+admiration,-1,0,0.0293261078333425,CEM main
+admiration,1,0,0.042198854930028,CEM main
+admiration,2,0,0.0441974677249184,CEM main
+admiration,3,0,0.0340031920086192,CEM main
+admiration,4,0,0.024834835921779,CEM main
+admiration,5,0,0.0300815541496338,CEM main
+admiration,6,0,0.0354633355614093,CEM main
+admiration,7,0,0.033524431539879,CEM main
+admiration,8,0,0.0449711377126791,CEM main
+admiration,9,0,0.0177339774498626,CEM main
+admiration,10,0,0.0449403977211997,CEM main
+admiration,11,0,0.0308248791649712,CEM main
+admiration,12,0,0.0378521887934245,CEM main
+admiration,13,0,0.0461244661300601,CEM main
+admiration,14,0,0.0516690534529745,CEM main
+amusement,-14,0,0.0115481291577714,CEM main
+amusement,-13,0,0.00345525321020857,CEM main
+amusement,-12,0,0.00387200354970733,CEM main
+amusement,-11,0,0.00718929776944844,CEM main
+amusement,-10,0,0.00896613992598975,CEM main
+amusement,-9,0,0.00414318439586339,CEM main
+amusement,-8,0,0.00301314040795344,CEM main
+amusement,-7,0,0.00708517887557389,CEM main
+amusement,-6,0,0.0065342929647624,CEM main
+amusement,-5,0,0.0100260425270856,CEM main
+amusement,-4,0,0.00421504842265065,CEM main
+amusement,-3,0,0.00327547292139824,CEM main
+amusement,-2,0,0.00373827275926513,CEM main
+amusement,-1,0,0.00444793377370835,CEM main
+amusement,1,0,0.00500885536884731,CEM main
+amusement,2,0,0.0040332505891244,CEM main
+amusement,3,0,0.0077130144979747,CEM main
+amusement,4,0,0.00380048718856311,CEM main
+amusement,5,0,0.00618665059750007,CEM main
+amusement,6,0,0.00471313172579282,CEM main
+amusement,7,0,0.00535529096444311,CEM main
+amusement,8,0,0.0117706067265156,CEM main
+amusement,9,0,0.00507047660146709,CEM main
+amusement,10,0,0.00663498494757403,CEM main
+amusement,11,0,0.00699391170858326,CEM main
+amusement,12,0,0.00388381472440573,CEM main
+amusement,13,0,0.00751406276090342,CEM main
+amusement,14,0,0.00550050989150553,CEM main
+anger,-14,0,0.00237796321899714,CEM main
+anger,-13,0,0.00240673187666144,CEM main
+anger,-12,0,0.00203848821665352,CEM main
+anger,-11,0,0.00200494759557108,CEM main
+anger,-10,0,0.00205232465653111,CEM main
+anger,-9,0,0.00256916494981607,CEM main
+anger,-8,0,0.00214482551311942,CEM main
+anger,-7,0,0.00225617708814409,CEM main
+anger,-6,0,0.00270677766524738,CEM main
+anger,-5,0,0.00242371411416999,CEM main
+anger,-4,0,0.00359439333796249,CEM main
+anger,-3,0,0.00257017868922859,CEM main
+anger,-2,0,0.00204548771917259,CEM main
+anger,-1,0,0.00277195495858969,CEM main
+anger,1,0,0.00204811727307211,CEM main
+anger,2,0,0.00206716929341066,CEM main
+anger,3,0,0.0024603693040744,CEM main
+anger,4,0,0.00364354236624678,CEM main
+anger,5,0,0.00253875829664247,CEM main
+anger,6,0,0.0035891923964688,CEM main
+anger,7,0,0.00225801886029485,CEM main
+anger,8,0,0.00274375503577688,CEM main
+anger,9,0,0.0021216161098342,CEM main
+anger,10,0,0.00252179171659767,CEM main
+anger,11,0,0.00218613475269124,CEM main
+anger,12,0,0.00208837759926772,CEM main
+anger,13,0,0.0024782247455354,CEM main
+anger,14,0,0.00270105190752895,CEM main
+annoyance,-14,0,0.0182193103824773,CEM main
+annoyance,-13,0,0.0205493214294282,CEM main
+annoyance,-12,0,0.0176341505017804,CEM main
+annoyance,-11,0,0.0175173874209255,CEM main
+annoyance,-10,0,0.0162979026397838,CEM main
+annoyance,-9,0,0.0235674289560508,CEM main
+annoyance,-8,0,0.0182047196675996,CEM main
+annoyance,-7,0,0.0218694877920606,CEM main
+annoyance,-6,0,0.0231597031654505,CEM main
+annoyance,-5,0,0.0175988385511715,CEM main
+annoyance,-4,0,0.0210323077960734,CEM main
+annoyance,-3,0,0.0199416544716477,CEM main
+annoyance,-2,0,0.0171902081634252,CEM main
+annoyance,-1,0,0.0225826302511859,CEM main
+annoyance,1,0,0.0153857504005814,CEM main
+annoyance,2,0,0.0152744145330863,CEM main
+annoyance,3,0,0.0179376049639186,CEM main
+annoyance,4,0,0.0193490300526079,CEM main
+annoyance,5,0,0.0221857654501646,CEM main
+annoyance,6,0,0.0217596733820056,CEM main
+annoyance,7,0,0.0177722326480368,CEM main
+annoyance,8,0,0.0254883119549641,CEM main
+annoyance,9,0,0.0164199527275607,CEM main
+annoyance,10,0,0.0161288064375492,CEM main
+annoyance,11,0,0.0181315162360977,CEM main
+annoyance,12,0,0.0156658937377717,CEM main
+annoyance,13,0,0.0196667489671082,CEM main
+annoyance,14,0,0.0189027908853929,CEM main
+approval,-14,0,0.144142037446761,CEM main
+approval,-13,0,0.125140472040966,CEM main
+approval,-12,0,0.109422063261121,CEM main
+approval,-11,0,0.116927558732684,CEM main
+approval,-10,0,0.143792863996506,CEM main
+approval,-9,0,0.087385247481421,CEM main
+approval,-8,0,0.124071445200031,CEM main
+approval,-7,0,0.10822931282315,CEM main
+approval,-6,0,0.117289818152197,CEM main
+approval,-5,0,0.122220776122955,CEM main
+approval,-4,0,0.110597465919383,CEM main
+approval,-3,0,0.113399295683274,CEM main
+approval,-2,0,0.110278770853811,CEM main
+approval,-1,0,0.109988227426928,CEM main
+approval,1,0,0.123652671490538,CEM main
+approval,2,0,0.124635967128635,CEM main
+approval,3,0,0.101249683195067,CEM main
+approval,4,0,0.104092238982855,CEM main
+approval,5,0,0.0718126370278636,CEM main
+approval,6,0,0.101649909627431,CEM main
+approval,7,0,0.109703164133929,CEM main
+approval,8,0,0.114601155148628,CEM main
+approval,9,0,0.122847280681216,CEM main
+approval,10,0,0.122608059070989,CEM main
+approval,11,0,0.0924528885298959,CEM main
+approval,12,0,0.102859613339236,CEM main
+approval,13,0,0.0973327464404962,CEM main
+approval,14,0,0.108644879008168,CEM main
+caring,-14,0,0.0125543715693206,CEM main
+caring,-13,0,0.0113669506713101,CEM main
+caring,-12,0,0.017323421442059,CEM main
+caring,-11,0,0.00645099278869346,CEM main
+caring,-10,0,0.0192545084257138,CEM main
+caring,-9,0,0.00682745148747371,CEM main
+caring,-8,0,0.00885418193662924,CEM main
+caring,-7,0,0.00485110660809752,CEM main
+caring,-6,0,0.0157097721872454,CEM main
+caring,-5,0,0.0095642929974705,CEM main
+caring,-4,0,0.0156933054938971,CEM main
+caring,-3,0,0.00707999015629981,CEM main
+caring,-2,0,0.00531503865757152,CEM main
+caring,-1,0,0.00775502846759998,CEM main
+caring,1,0,0.00882249802103793,CEM main
+caring,2,0,0.00749039134936199,CEM main
+caring,3,0,0.00829542745915283,CEM main
+caring,4,0,0.0155861782035972,CEM main
+caring,5,0,0.00767207970566349,CEM main
+caring,6,0,0.00880951793932457,CEM main
+caring,7,0,0.00585610922994545,CEM main
+caring,8,0,0.00629034648660123,CEM main
+caring,9,0,0.00446780272869855,CEM main
+caring,10,0,0.00668569189438558,CEM main
+caring,11,0,0.00673642692461283,CEM main
+caring,12,0,0.00572370770857729,CEM main
+caring,13,0,0.00537802935267701,CEM main
+caring,14,0,0.00760133751872105,CEM main
+confusion,-14,0,0.0710131218496225,CEM main
+confusion,-13,0,0.094113327109996,CEM main
+confusion,-12,0,0.0945092222132698,CEM main
+confusion,-11,0,0.0864612443770684,CEM main
+confusion,-10,0,0.10010410561667,CEM main
+confusion,-9,0,0.12842495265895,CEM main
+confusion,-8,0,0.089996170798324,CEM main
+confusion,-7,0,0.0956043287563252,CEM main
+confusion,-6,0,0.082120466702977,CEM main
+confusion,-5,0,0.0958965610007527,CEM main
+confusion,-4,0,0.0876106470290025,CEM main
+confusion,-3,0,0.0841605099688068,CEM main
+confusion,-2,0,0.0875436098354395,CEM main
+confusion,-1,0,0.0813717194468949,CEM main
+confusion,1,0,0.106208262162227,CEM main
+confusion,2,0,0.103102479863369,CEM main
+confusion,3,0,0.0910056720129989,CEM main
+confusion,4,0,0.100138976275426,CEM main
+confusion,5,0,0.136554447770605,CEM main
+confusion,6,0,0.0999861924069334,CEM main
+confusion,7,0,0.0861048543317875,CEM main
+confusion,8,0,0.0879290262284027,CEM main
+confusion,9,0,0.124699589096198,CEM main
+confusion,10,0,0.0908624382968571,CEM main
+confusion,11,0,0.08757689233105,CEM main
+confusion,12,0,0.0937613936757675,CEM main
+confusion,13,0,0.105721612142219,CEM main
+confusion,14,0,0.0783833129483651,CEM main
+curiosity,-14,0,0.0765924948196545,CEM main
+curiosity,-13,0,0.0951971434154748,CEM main
+curiosity,-12,0,0.0948197738380829,CEM main
+curiosity,-11,0,0.10264609163991,CEM main
+curiosity,-10,0,0.0968623682455961,CEM main
+curiosity,-9,0,0.121968962015327,CEM main
+curiosity,-8,0,0.0999196853625555,CEM main
+curiosity,-7,0,0.0972023696172567,CEM main
+curiosity,-6,0,0.12220609056064,CEM main
+curiosity,-5,0,0.105940190048518,CEM main
+curiosity,-4,0,0.0766284059019005,CEM main
+curiosity,-3,0,0.093293710717313,CEM main
+curiosity,-2,0,0.0814726024930988,CEM main
+curiosity,-1,0,0.0948011607351503,CEM main
+curiosity,1,0,0.0941054303533395,CEM main
+curiosity,2,0,0.0923716292063312,CEM main
+curiosity,3,0,0.11427682442724,CEM main
+curiosity,4,0,0.102885630408892,CEM main
+curiosity,5,0,0.112776168166107,CEM main
+curiosity,6,0,0.0898471358285989,CEM main
+curiosity,7,0,0.102076614365623,CEM main
+curiosity,8,0,0.0827093085932838,CEM main
+curiosity,9,0,0.101243592740429,CEM main
+curiosity,10,0,0.0874143016767058,CEM main
+curiosity,11,0,0.1083602304806,CEM main
+curiosity,12,0,0.104069200486837,CEM main
+curiosity,13,0,0.120271837498896,CEM main
+curiosity,14,0,0.0929407011278442,CEM main
+desire,-14,0,0.0144806063025948,CEM main
+desire,-13,0,0.00656348299529587,CEM main
+desire,-12,0,0.00898402098054848,CEM main
+desire,-11,0,0.00641451410326855,CEM main
+desire,-10,0,0.00599082714094907,CEM main
+desire,-9,0,0.00761781486654488,CEM main
+desire,-8,0,0.00810999992710527,CEM main
+desire,-7,0,0.00806297553268763,CEM main
+desire,-6,0,0.00699851498724268,CEM main
+desire,-5,0,0.00557105357982491,CEM main
+desire,-4,0,0.00602132306039287,CEM main
+desire,-3,0,0.00817783968779545,CEM main
+desire,-2,0,0.00701152472230646,CEM main
+desire,-1,0,0.00439047442906165,CEM main
+desire,1,0,0.0158806422318392,CEM main
+desire,2,0,0.0100066434729935,CEM main
+desire,3,0,0.00949588090510308,CEM main
+desire,4,0,0.00692521244307498,CEM main
+desire,5,0,0.0102371987590229,CEM main
+desire,6,0,0.00566895639770256,CEM main
+desire,7,0,0.0151916013630375,CEM main
+desire,8,0,0.003925473291628,CEM main
+desire,9,0,0.00471771254798092,CEM main
+desire,10,0,0.00776144228305217,CEM main
+desire,11,0,0.00982008224721629,CEM main
+desire,12,0,0.00388135371955222,CEM main
+desire,13,0,0.00327568625839075,CEM main
+desire,14,0,0.00989992489368368,CEM main
+disappointment,-14,0,0.0114284910348984,CEM main
+disappointment,-13,0,0.015985396918952,CEM main
+disappointment,-12,0,0.0176680480183116,CEM main
+disappointment,-11,0,0.020135635426083,CEM main
+disappointment,-10,0,0.0176094132186913,CEM main
+disappointment,-9,0,0.0246053414209651,CEM main
+disappointment,-8,0,0.0169750988661223,CEM main
+disappointment,-7,0,0.0227667176226633,CEM main
+disappointment,-6,0,0.0193377925178662,CEM main
+disappointment,-5,0,0.0129656850952513,CEM main
+disappointment,-4,0,0.0125850567693947,CEM main
+disappointment,-3,0,0.0218062343271557,CEM main
+disappointment,-2,0,0.0209265889109702,CEM main
+disappointment,-1,0,0.0133918491401325,CEM main
+disappointment,1,0,0.0136995051174737,CEM main
+disappointment,2,0,0.0139850163581475,CEM main
+disappointment,3,0,0.0201768317335064,CEM main
+disappointment,4,0,0.0127193765230047,CEM main
+disappointment,5,0,0.0217119076012606,CEM main
+disappointment,6,0,0.0202607407791656,CEM main
+disappointment,7,0,0.0192692678773045,CEM main
+disappointment,8,0,0.0153661577312048,CEM main
+disappointment,9,0,0.0128708437824488,CEM main
+disappointment,10,0,0.0142152571244516,CEM main
+disappointment,11,0,0.0200729912072043,CEM main
+disappointment,12,0,0.0129509028157316,CEM main
+disappointment,13,0,0.0161282572721428,CEM main
+disappointment,14,0,0.0145561347160405,CEM main
+disapproval,-14,0,0.0584310569642642,CEM main
+disapproval,-13,0,0.0500828189974272,CEM main
+disapproval,-12,0,0.0552533993133522,CEM main
+disapproval,-11,0,0.0498724112526823,CEM main
+disapproval,-10,0,0.0609920736056139,CEM main
+disapproval,-9,0,0.0541158464096377,CEM main
+disapproval,-8,0,0.0476607255419285,CEM main
+disapproval,-7,0,0.0607630133579611,CEM main
+disapproval,-6,0,0.0472262881331009,CEM main
+disapproval,-5,0,0.0418003414625163,CEM main
+disapproval,-4,0,0.04816244883832,CEM main
+disapproval,-3,0,0.0615002806205186,CEM main
+disapproval,-2,0,0.052458471726988,CEM main
+disapproval,-1,0,0.0439561871438671,CEM main
+disapproval,1,0,0.045629190434225,CEM main
+disapproval,2,0,0.0361799962144936,CEM main
+disapproval,3,0,0.045375148720313,CEM main
+disapproval,4,0,0.0622096682984145,CEM main
+disapproval,5,0,0.0536295560866264,CEM main
+disapproval,6,0,0.0658933316819898,CEM main
+disapproval,7,0,0.0638823298986745,CEM main
+disapproval,8,0,0.0688753183457132,CEM main
+disapproval,9,0,0.0502253677866563,CEM main
+disapproval,10,0,0.0655442592015657,CEM main
+disapproval,11,0,0.0557298171232131,CEM main
+disapproval,12,0,0.0484003007514104,CEM main
+disapproval,13,0,0.0443617537802872,CEM main
+disapproval,14,0,0.0562315272158944,CEM main
+disgust,-14,0,0.00157057133720894,CEM main
+disgust,-13,0,0.00201521528982937,CEM main
+disgust,-12,0,0.00173429640942946,CEM main
+disgust,-11,0,0.00167690190471731,CEM main
+disgust,-10,0,0.00153487705311802,CEM main
+disgust,-9,0,0.00200703807957774,CEM main
+disgust,-8,0,0.00176854435021848,CEM main
+disgust,-7,0,0.00287596282373887,CEM main
+disgust,-6,0,0.00207852464191829,CEM main
+disgust,-5,0,0.00167020595648036,CEM main
+disgust,-4,0,0.00344029484313436,CEM main
+disgust,-3,0,0.00387653035351147,CEM main
+disgust,-2,0,0.00191969919177119,CEM main
+disgust,-1,0,0.00184909885287498,CEM main
+disgust,1,0,0.00162666828759217,CEM main
+disgust,2,0,0.0018891325733445,CEM main
+disgust,3,0,0.00164312446319426,CEM main
+disgust,4,0,0.00296457809007606,CEM main
+disgust,5,0,0.002310529998774,CEM main
+disgust,6,0,0.00580636217270254,CEM main
+disgust,7,0,0.00230339726880878,CEM main
+disgust,8,0,0.00320261502567378,CEM main
+disgust,9,0,0.00207958719028293,CEM main
+disgust,10,0,0.00168590492120028,CEM main
+disgust,11,0,0.00176397138078895,CEM main
+disgust,12,0,0.00208160172526022,CEM main
+disgust,13,0,0.00219419268351431,CEM main
+disgust,14,0,0.00344799255098711,CEM main
+embarrassment,-14,0,0.00173020132343259,CEM main
+embarrassment,-13,0,0.00159611555166024,CEM main
+embarrassment,-12,0,0.00168617898156842,CEM main
+embarrassment,-11,0,0.00226159529926559,CEM main
+embarrassment,-10,0,0.00209519504864885,CEM main
+embarrassment,-9,0,0.00383069717499118,CEM main
+embarrassment,-8,0,0.00145543771112065,CEM main
+embarrassment,-7,0,0.00258796167872203,CEM main
+embarrassment,-6,0,0.00409281578561599,CEM main
+embarrassment,-5,0,0.0015029184613367,CEM main
+embarrassment,-4,0,0.00899234126868545,CEM main
+embarrassment,-3,0,0.00200501045120069,CEM main
+embarrassment,-2,0,0.00267071621248944,CEM main
+embarrassment,-1,0,0.0020420453499,CEM main
+embarrassment,1,0,0.00187274159757129,CEM main
+embarrassment,2,0,0.00202020796913114,CEM main
+embarrassment,3,0,0.00117254938188512,CEM main
+embarrassment,4,0,0.00213346188637646,CEM main
+embarrassment,5,0,0.00264041492829092,CEM main
+embarrassment,6,0,0.00240872236181294,CEM main
+embarrassment,7,0,0.00165813595423911,CEM main
+embarrassment,8,0,0.00173005872601431,CEM main
+embarrassment,9,0,0.00150386044794493,CEM main
+embarrassment,10,0,0.00135349227108351,CEM main
+embarrassment,11,0,0.00173776615453914,CEM main
+embarrassment,12,0,0.00150130279066648,CEM main
+embarrassment,13,0,0.00219059443866206,CEM main
+embarrassment,14,0,0.00377112919971107,CEM main
+excitement,-14,0,0.00336569156738341,CEM main
+excitement,-13,0,0.00312096279319477,CEM main
+excitement,-12,0,0.00349605304675787,CEM main
+excitement,-11,0,0.00524192915836931,CEM main
+excitement,-10,0,0.00347797746083183,CEM main
+excitement,-9,0,0.00347247377339656,CEM main
+excitement,-8,0,0.00282546759843884,CEM main
+excitement,-7,0,0.0028274226953097,CEM main
+excitement,-6,0,0.00258235915252844,CEM main
+excitement,-5,0,0.00379360453289159,CEM main
+excitement,-4,0,0.00264000260407066,CEM main
+excitement,-3,0,0.00462851559733148,CEM main
+excitement,-2,0,0.00432828291213922,CEM main
+excitement,-1,0,0.00254687953708279,CEM main
+excitement,1,0,0.00315508442729869,CEM main
+excitement,2,0,0.00385043326985017,CEM main
+excitement,3,0,0.00362915788989094,CEM main
+excitement,4,0,0.00420778545905783,CEM main
+excitement,5,0,0.00376375987623,CEM main
+excitement,6,0,0.00299017755068198,CEM main
+excitement,7,0,0.00775219823827239,CEM main
+excitement,8,0,0.00355720965693527,CEM main
+excitement,9,0,0.00596731649734189,CEM main
+excitement,10,0,0.00405069082109971,CEM main
+excitement,11,0,0.0030739631302822,CEM main
+excitement,12,0,0.00281528337597499,CEM main
+excitement,13,0,0.00493835556587769,CEM main
+excitement,14,0,0.00316545519532352,CEM main
+fear,-14,0,0.00158626102548854,CEM main
+fear,-13,0,0.00677097582304395,CEM main
+fear,-12,0,0.00129605896796705,CEM main
+fear,-11,0,0.00126753179886711,CEM main
+fear,-10,0,0.00194937214258706,CEM main
+fear,-9,0,0.00146489571651971,CEM main
+fear,-8,0,0.00103689638599147,CEM main
+fear,-7,0,0.0018985761528352,CEM main
+fear,-6,0,0.00402543212057544,CEM main
+fear,-5,0,0.00444336169716656,CEM main
+fear,-4,0,0.00193336577379834,CEM main
+fear,-3,0,0.0028757365991374,CEM main
+fear,-2,0,0.00196033928818073,CEM main
+fear,-1,0,0.00308647827390876,CEM main
+fear,1,0,0.00124403702011692,CEM main
+fear,2,0,0.00249702738642743,CEM main
+fear,3,0,0.00220369214173813,CEM main
+fear,4,0,0.00487387815450877,CEM main
+fear,5,0,0.00494003634497601,CEM main
+fear,6,0,0.00117529319588699,CEM main
+fear,7,0,0.0133875503501146,CEM main
+fear,8,0,0.00107634829106885,CEM main
+fear,9,0,0.00131622051924149,CEM main
+fear,10,0,0.00133508262297384,CEM main
+fear,11,0,0.00134831007084024,CEM main
+fear,12,0,0.00457860370772389,CEM main
+fear,13,0,0.00238628465737333,CEM main
+fear,14,0,0.00202077310999815,CEM main
+gratitude,-14,0,0.1378965527569,CEM main
+gratitude,-13,0,0.150480760660881,CEM main
+gratitude,-12,0,0.164035922139612,CEM main
+gratitude,-11,0,0.154022613737997,CEM main
+gratitude,-10,0,0.116357389724078,CEM main
+gratitude,-9,0,0.144906344388032,CEM main
+gratitude,-8,0,0.125704973243374,CEM main
+gratitude,-7,0,0.105989610420021,CEM main
+gratitude,-6,0,0.0883096612000798,CEM main
+gratitude,-5,0,0.0812795255023867,CEM main
+gratitude,-4,0,0.158119899166836,CEM main
+gratitude,-3,0,0.140831264785271,CEM main
+gratitude,-2,0,0.129330897250644,CEM main
+gratitude,-1,0,0.156169673475898,CEM main
+gratitude,1,0,0.075224625050559,CEM main
+gratitude,2,0,0.156129669837584,CEM main
+gratitude,3,0,0.12656059006588,CEM main
+gratitude,4,0,0.1051066221702,CEM main
+gratitude,5,0,0.130884553032029,CEM main
+gratitude,6,0,0.123834226133606,CEM main
+gratitude,7,0,0.135529659018703,CEM main
+gratitude,8,0,0.142914076481356,CEM main
+gratitude,9,0,0.114959094143807,CEM main
+gratitude,10,0,0.143761044347551,CEM main
+gratitude,11,0,0.153912174958138,CEM main
+gratitude,12,0,0.110130457151056,CEM main
+gratitude,13,0,0.132712967195189,CEM main
+gratitude,14,0,0.151809537186226,CEM main
+grief,-14,0,0.000511078845380156,CEM main
+grief,-13,0,0.000518279202779653,CEM main
+grief,-12,0,0.000564525490059736,CEM main
+grief,-11,0,0.000493200000760572,CEM main
+grief,-10,0,0.000554378030565868,CEM main
+grief,-9,0,0.00059968614465369,CEM main
+grief,-8,0,0.000567026372732804,CEM main
+grief,-7,0,0.000458341150588174,CEM main
+grief,-6,0,0.000587781959335753,CEM main
+grief,-5,0,0.000516406892620658,CEM main
+grief,-4,0,0.000468763730538522,CEM main
+grief,-3,0,0.0005758801335173,CEM main
+grief,-2,0,0.000530551659101681,CEM main
+grief,-1,0,0.000541757844515228,CEM main
+grief,1,0,0.000486366795734296,CEM main
+grief,2,0,0.000592428337733223,CEM main
+grief,3,0,0.000461439573206392,CEM main
+grief,4,0,0.000586707421288828,CEM main
+grief,5,0,0.00071972685257944,CEM main
+grief,6,0,0.000638526176417248,CEM main
+grief,7,0,0.00058662362586638,CEM main
+grief,8,0,0.000460094877675956,CEM main
+grief,9,0,0.000646405728234376,CEM main
+grief,10,0,0.000451837421916487,CEM main
+grief,11,0,0.000552374703529822,CEM main
+grief,12,0,0.000490938469806262,CEM main
+grief,13,0,0.000574840375153915,CEM main
+grief,14,0,0.000584875910215576,CEM main
+joy,-14,0,0.00771236704314713,CEM main
+joy,-13,0,0.0193793545431418,CEM main
+joy,-12,0,0.00511406407603734,CEM main
+joy,-11,0,0.00462832763474698,CEM main
+joy,-10,0,0.0101115753023573,CEM main
+joy,-9,0,0.00392423806645727,CEM main
+joy,-8,0,0.00602051475206553,CEM main
+joy,-7,0,0.00731389321979818,CEM main
+joy,-6,0,0.00546621669999694,CEM main
+joy,-5,0,0.00648625697509518,CEM main
+joy,-4,0,0.00550956517233013,CEM main
+joy,-3,0,0.00745033165777804,CEM main
+joy,-2,0,0.00447238148709868,CEM main
+joy,-1,0,0.00422441883603574,CEM main
+joy,1,0,0.00751536706897711,CEM main
+joy,2,0,0.0125163400426432,CEM main
+joy,3,0,0.00499410285602955,CEM main
+joy,4,0,0.00543304396302647,CEM main
+joy,5,0,0.00506031518268294,CEM main
+joy,6,0,0.00692114081720064,CEM main
+joy,7,0,0.00964514830544663,CEM main
+joy,8,0,0.00515325434605248,CEM main
+joy,9,0,0.00554296316317194,CEM main
+joy,10,0,0.0119947768579173,CEM main
+joy,11,0,0.0039086356082356,CEM main
+joy,12,0,0.00362695682660096,CEM main
+joy,13,0,0.00420473667947097,CEM main
+joy,14,0,0.00385027114540589,CEM main
+love,-14,0,0.00187331284496994,CEM main
+love,-13,0,0.00730343586168436,CEM main
+love,-12,0,0.00552002979960672,CEM main
+love,-11,0,0.00202135519278905,CEM main
+love,-10,0,0.00223110732345325,CEM main
+love,-9,0,0.00444775618360594,CEM main
+love,-8,0,0.00178536225510489,CEM main
+love,-7,0,0.00360862385618707,CEM main
+love,-6,0,0.00337063943820374,CEM main
+love,-5,0,0.00265862550950703,CEM main
+love,-4,0,0.00257069878502085,CEM main
+love,-3,0,0.00384697469057896,CEM main
+love,-2,0,0.00618488291078879,CEM main
+love,-1,0,0.00432559492796619,CEM main
+love,1,0,0.0125182764377802,CEM main
+love,2,0,0.0028915265889349,CEM main
+love,3,0,0.00237347463601222,CEM main
+love,4,0,0.00277910271142725,CEM main
+love,5,0,0.00336977359435131,CEM main
+love,6,0,0.00241047910706137,CEM main
+love,7,0,0.0114196825451878,CEM main
+love,8,0,0.0110797856214199,CEM main
+love,9,0,0.00218278384488268,CEM main
+love,10,0,0.00191285456441527,CEM main
+love,11,0,0.00256249574330753,CEM main
+love,12,0,0.00278056929449404,CEM main
+love,13,0,0.00416749546708707,CEM main
+love,14,0,0.00226328393756675,CEM main
+nervousness,-14,0,0.000849971605929859,CEM main
+nervousness,-13,0,0.00123398516925492,CEM main
+nervousness,-12,0,0.00096495483880336,CEM main
+nervousness,-11,0,0.00078014657796411,CEM main
+nervousness,-10,0,0.00124524506801551,CEM main
+nervousness,-9,0,0.00118657313745491,CEM main
+nervousness,-8,0,0.00080999822490334,CEM main
+nervousness,-7,0,0.00155890692256774,CEM main
+nervousness,-6,0,0.00121195941909354,CEM main
+nervousness,-5,0,0.00174532835058672,CEM main
+nervousness,-4,0,0.000948674611426766,CEM main
+nervousness,-3,0,0.00141370282558655,CEM main
+nervousness,-2,0,0.00122705256873282,CEM main
+nervousness,-1,0,0.00152321063779468,CEM main
+nervousness,1,0,0.00101427143675403,CEM main
+nervousness,2,0,0.000950550440250919,CEM main
+nervousness,3,0,0.00110746301369594,CEM main
+nervousness,4,0,0.00115184970013099,CEM main
+nervousness,5,0,0.00203986563863056,CEM main
+nervousness,6,0,0.00104626293343714,CEM main
+nervousness,7,0,0.00171299919072108,CEM main
+nervousness,8,0,0.000977562736526212,CEM main
+nervousness,9,0,0.000851766616193719,CEM main
+nervousness,10,0,0.000924184682890798,CEM main
+nervousness,11,0,0.000901178907096091,CEM main
+nervousness,12,0,0.0010201828103241,CEM main
+nervousness,13,0,0.00125272233214101,CEM main
+nervousness,14,0,0.000824995295519192,CEM main
+optimism,-14,0,0.0291134254799046,CEM main
+optimism,-13,0,0.0188456245099624,CEM main
+optimism,-12,0,0.047248709241373,CEM main
+optimism,-11,0,0.0159660116280792,CEM main
+optimism,-10,0,0.0238520321144731,CEM main
+optimism,-9,0,0.0189781260435505,CEM main
+optimism,-8,0,0.0223949168883597,CEM main
+optimism,-7,0,0.014784596852281,CEM main
+optimism,-6,0,0.0219201816490403,CEM main
+optimism,-5,0,0.0310974108590694,CEM main
+optimism,-4,0,0.023897071487433,CEM main
+optimism,-3,0,0.0153512420909204,CEM main
+optimism,-2,0,0.0182856581833959,CEM main
+optimism,-1,0,0.020613614919642,CEM main
+optimism,1,0,0.0465936571929059,CEM main
+optimism,2,0,0.0240395874686679,CEM main
+optimism,3,0,0.0463793301934449,CEM main
+optimism,4,0,0.0184530016768654,CEM main
+optimism,5,0,0.0197206240029972,CEM main
+optimism,6,0,0.0186783344083674,CEM main
+optimism,7,0,0.035559442568395,CEM main
+optimism,8,0,0.0165896032663566,CEM main
+optimism,9,0,0.0238162438306396,CEM main
+optimism,10,0,0.015171194098524,CEM main
+optimism,11,0,0.0322197831674032,CEM main
+optimism,12,0,0.0132444534496148,CEM main
+optimism,13,0,0.0128114615379591,CEM main
+optimism,14,0,0.0255938064079266,CEM main
+pride,-14,0,0.000702837843393376,CEM main
+pride,-13,0,0.000820541698419679,CEM main
+pride,-12,0,0.000754508396315064,CEM main
+pride,-11,0,0.000746501072152229,CEM main
+pride,-10,0,0.000748141050057799,CEM main
+pride,-9,0,0.00075876019158639,CEM main
+pride,-8,0,0.000693677075685267,CEM main
+pride,-7,0,0.000580033438255941,CEM main
+pride,-6,0,0.00069404751709773,CEM main
+pride,-5,0,0.000699226241751232,CEM main
+pride,-4,0,0.000702109127384813,CEM main
+pride,-3,0,0.00074386363598979,CEM main
+pride,-2,0,0.000602656021302316,CEM main
+pride,-1,0,0.000655159114886627,CEM main
+pride,1,0,0.000742276140715996,CEM main
+pride,2,0,0.000840673183191014,CEM main
+pride,3,0,0.000704776896157538,CEM main
+pride,4,0,0.000700830312778497,CEM main
+pride,5,0,0.000619903353767806,CEM main
+pride,6,0,0.000688703513753132,CEM main
+pride,7,0,0.000865663693878306,CEM main
+pride,8,0,0.000707473431841181,CEM main
+pride,9,0,0.00063299284843339,CEM main
+pride,10,0,0.00074717631283995,CEM main
+pride,11,0,0.000627149014292251,CEM main
+pride,12,0,0.000566669233201113,CEM main
+pride,13,0,0.000715370516156033,CEM main
+pride,14,0,0.000778891046681824,CEM main
+realization,-14,0,0.0272574186963301,CEM main
+realization,-13,0,0.0277106051215615,CEM main
+realization,-12,0,0.0362675057534946,CEM main
+realization,-11,0,0.0306440095133695,CEM main
+realization,-10,0,0.0327826724289674,CEM main
+realization,-9,0,0.0495966214848583,CEM main
+realization,-8,0,0.0275765241404,CEM main
+realization,-7,0,0.0282839686813121,CEM main
+realization,-6,0,0.0326853357605328,CEM main
+realization,-5,0,0.0332662611786203,CEM main
+realization,-4,0,0.02717884518836,CEM main
+realization,-3,0,0.0260976554298899,CEM main
+realization,-2,0,0.0352240478696587,CEM main
+realization,-1,0,0.0308982699961564,CEM main
+realization,1,0,0.027549305661731,CEM main
+realization,2,0,0.0276906431056389,CEM main
+realization,3,0,0.0248086238800323,CEM main
+realization,4,0,0.0282080902940575,CEM main
+realization,5,0,0.0301949533921958,CEM main
+realization,6,0,0.0523772285668631,CEM main
+realization,7,0,0.0280591584337522,CEM main
+realization,8,0,0.0305939859451355,CEM main
+realization,9,0,0.0307965058030013,CEM main
+realization,10,0,0.0259570434164048,CEM main
+realization,11,0,0.0307082657688158,CEM main
+realization,12,0,0.0241818195040087,CEM main
+realization,13,0,0.0313374845121378,CEM main
+realization,14,0,0.026817752660088,CEM main
+relief,-14,0,0.0019490552045938,CEM main
+relief,-13,0,0.0029340024338304,CEM main
+relief,-12,0,0.00248010949398185,CEM main
+relief,-11,0,0.00183328074990705,CEM main
+relief,-10,0,0.0023300458850394,CEM main
+relief,-9,0,0.00168302449312458,CEM main
+relief,-8,0,0.00178443192797737,CEM main
+relief,-7,0,0.00154381119646527,CEM main
+relief,-6,0,0.00198289577895306,CEM main
+relief,-5,0,0.00166732194976498,CEM main
+relief,-4,0,0.00169631468210649,CEM main
+relief,-3,0,0.00189693178084822,CEM main
+relief,-2,0,0.00213533175365744,CEM main
+relief,-1,0,0.00165889678568609,CEM main
+relief,1,0,0.0016048163751908,CEM main
+relief,2,0,0.00200048852571704,CEM main
+relief,3,0,0.00152268046725584,CEM main
+relief,4,0,0.00239012849834868,CEM main
+relief,5,0,0.00144144388073215,CEM main
+relief,6,0,0.0019866478045858,CEM main
+relief,7,0,0.00192588782570572,CEM main
+relief,8,0,0.00149697026201716,CEM main
+relief,9,0,0.00159490656796913,CEM main
+relief,10,0,0.00238129329879814,CEM main
+relief,11,0,0.00157341690637083,CEM main
+relief,12,0,0.00131614838004367,CEM main
+relief,13,0,0.0016074078556669,CEM main
+relief,14,0,0.00161386331241441,CEM main
+remorse,-14,0,0.00932178125881807,CEM main
+remorse,-13,0,0.0104391262359197,CEM main
+remorse,-12,0,0.0146486040160618,CEM main
+remorse,-11,0,0.0132220926081619,CEM main
+remorse,-10,0,0.0204354306062018,CEM main
+remorse,-9,0,0.0102319903132119,CEM main
+remorse,-8,0,0.0105290034361937,CEM main
+remorse,-7,0,0.00982553469571852,CEM main
+remorse,-6,0,0.0215346614459368,CEM main
+remorse,-5,0,0.0150538815293454,CEM main
+remorse,-4,0,0.00776483057976834,CEM main
+remorse,-3,0,0.0166323359650078,CEM main
+remorse,-2,0,0.0124566177851561,CEM main
+remorse,-1,0,0.0239082349928736,CEM main
+remorse,1,0,0.0161599909267645,CEM main
+remorse,2,0,0.0296805662381795,CEM main
+remorse,3,0,0.00712154540140501,CEM main
+remorse,4,0,0.0337627171957658,CEM main
+remorse,5,0,0.015403191785974,CEM main
+remorse,6,0,0.016359918042061,CEM main
+remorse,7,0,0.0201939652094109,CEM main
+remorse,8,0,0.0125591162575081,CEM main
+remorse,9,0,0.01419265431602,CEM main
+remorse,10,0,0.0063471122472618,CEM main
+remorse,11,0,0.0256754615231421,CEM main
+remorse,12,0,0.0191331816501945,CEM main
+remorse,13,0,0.0260811964400022,CEM main
+remorse,14,0,0.0161133373294825,CEM main
+sadness,-14,0,0.0066304021978986,CEM main
+sadness,-13,0,0.00475349071088053,CEM main
+sadness,-12,0,0.00662462311181103,CEM main
+sadness,-11,0,0.00508992305455747,CEM main
+sadness,-10,0,0.00687814665616859,CEM main
+sadness,-9,0,0.00651244480632811,CEM main
+sadness,-8,0,0.00887053647232927,CEM main
+sadness,-7,0,0.00577512554415355,CEM main
+sadness,-6,0,0.0066455882918673,CEM main
+sadness,-5,0,0.00464846056912288,CEM main
+sadness,-4,0,0.00337691475098716,CEM main
+sadness,-3,0,0.00597409598296549,CEM main
+sadness,-2,0,0.00736035481380112,CEM main
+sadness,-1,0,0.00696084149861937,CEM main
+sadness,1,0,0.00563236423246646,CEM main
+sadness,2,0,0.00729977445255787,CEM main
+sadness,3,0,0.00548158838940864,CEM main
+sadness,4,0,0.00907405275055906,CEM main
+sadness,5,0,0.0124015578328085,CEM main
+sadness,6,0,0.00707360257252731,CEM main
+sadness,7,0,0.00709943761707663,CEM main
+sadness,8,0,0.00498989080082048,CEM main
+sadness,9,0,0.0108229651585718,CEM main
+sadness,10,0,0.00381221261756049,CEM main
+sadness,11,0,0.00744902819923314,CEM main
+sadness,12,0,0.00560103951967589,CEM main
+sadness,13,0,0.00715425427024261,CEM main
+sadness,14,0,0.0078716110397195,CEM main
+surprise,-14,0,0.00411086058128461,CEM main
+surprise,-13,0,0.00718902373512201,CEM main
+surprise,-12,0,0.00575039266496983,CEM main
+surprise,-11,0,0.0115508227203901,CEM main
+surprise,-10,0,0.00418608254275358,CEM main
+surprise,-9,0,0.0102354362871888,CEM main
+surprise,-8,0,0.00316847899539648,CEM main
+surprise,-7,0,0.00333435301805407,CEM main
+surprise,-6,0,0.00580958341619803,CEM main
+surprise,-5,0,0.00658494809573508,CEM main
+surprise,-4,0,0.00499678967302364,CEM main
+surprise,-3,0,0.00747739305060989,CEM main
+surprise,-2,0,0.0063238234970278,CEM main
+surprise,-1,0,0.00262772344510012,CEM main
+surprise,1,0,0.00430328472743792,CEM main
+surprise,2,0,0.00363615967624445,CEM main
+surprise,3,0,0.0036455352885041,CEM main
+surprise,4,0,0.00304200879879021,CEM main
+surprise,5,0,0.00852963056138711,CEM main
+surprise,6,0,0.00378105262626687,CEM main
+surprise,7,0,0.00370319269023811,CEM main
+surprise,8,0,0.00765411506961405,CEM main
+surprise,9,0,0.0147069382240759,CEM main
+surprise,10,0,0.00261681049612755,CEM main
+surprise,11,0,0.00461802431420317,CEM main
+surprise,12,0,0.00673643955788848,CEM main
+surprise,13,0,0.010320343964938,CEM main
+surprise,14,0,0.00539873569126875,CEM main
+neutral,-14,0,0.481303157974416,CEM main
+neutral,-13,0,0.449308840318532,CEM main
+neutral,-12,0,0.453700945811362,CEM main
+neutral,-11,0,0.480995598254686,CEM main
+neutral,-10,0,0.458287124474249,CEM main
+neutral,-9,0,0.457498002994667,CEM main
+neutral,-8,0,0.503867776251706,CEM main
+neutral,-7,0,0.528160962656793,CEM main
+neutral,-6,0,0.502208572451473,CEM main
+neutral,-5,0,0.538200731616909,CEM main
+neutral,-4,0,0.504698046823419,CEM main
+neutral,-3,0,0.481457540959327,CEM main
+neutral,-2,0,0.520197849742868,CEM main
+neutral,-1,0,0.4950824948971,CEM main
+neutral,1,0,0.494430325181198,CEM main
+neutral,2,0,0.452948345967032,CEM main
+neutral,3,0,0.495802284783561,CEM main
+neutral,4,0,0.497549444282354,CEM main
+neutral,5,0,0.483163927991385,CEM main
+neutral,6,0,0.478341945022079,CEM main
+neutral,7,0,0.452953989665103,CEM main
+neutral,8,0,0.475778645417165,CEM main
+neutral,9,0,0.492439747526479,CEM main
+neutral,10,0,0.481417430694291,CEM main
+neutral,11,0,0.469429026710069,CEM main
+neutral,12,0,0.53576569924181,CEM main
+neutral,13,0,0.477363846991687,CEM main
+neutral,14,0,0.473983712412225,CEM main
+vader_compound,-14,0,0.229605782564128,CEM main
+vader_compound,-13,0,0.226304179638229,CEM main
+vader_compound,-12,0,0.226321262872463,CEM main
+vader_compound,-11,0,0.248411677912873,CEM main
+vader_compound,-10,0,0.213113299677263,CEM main
+vader_compound,-9,0,0.196363646236837,CEM main
+vader_compound,-8,0,0.188821903525437,CEM main
+vader_compound,-7,0,0.168317905380275,CEM main
+vader_compound,-6,0,0.198804966694418,CEM main
+vader_compound,-5,0,0.222516860114792,CEM main
+vader_compound,-4,0,0.175434737963031,CEM main
+vader_compound,-3,0,0.204713697373856,CEM main
+vader_compound,-2,0,0.18011409689944,CEM main
+vader_compound,-1,0,0.23887177517485,CEM main
+vader_compound,1,0,0.209903153614527,CEM main
+vader_compound,2,0,0.24182174652029,CEM main
+vader_compound,3,0,0.277037894393884,CEM main
+vader_compound,4,0,0.165645750866979,CEM main
+vader_compound,5,0,0.154634915947381,CEM main
+vader_compound,6,0,0.164061357655581,CEM main
+vader_compound,7,0,0.247611843867813,CEM main
+vader_compound,8,0,0.215024718353147,CEM main
+vader_compound,9,0,0.249327546769983,CEM main
+vader_compound,10,0,0.232790386558621,CEM main
+vader_compound,11,0,0.209942973571888,CEM main
+vader_compound,12,0,0.187216609300957,CEM main
+vader_compound,13,0,0.150129094663983,CEM main
+vader_compound,14,0,0.183155117672275,CEM main
+vader_positive,-14,0,0.573465357612437,CEM main
+vader_positive,-13,0,0.597834706734941,CEM main
+vader_positive,-12,0,0.59409080689529,CEM main
+vader_positive,-11,0,0.578784845409499,CEM main
+vader_positive,-10,0,0.552946419888169,CEM main
+vader_positive,-9,0,0.574235068211475,CEM main
+vader_positive,-8,0,0.549014408547332,CEM main
+vader_positive,-7,0,0.540423495200039,CEM main
+vader_positive,-6,0,0.562640776858387,CEM main
+vader_positive,-5,0,0.555198827969551,CEM main
+vader_positive,-4,0,0.491407602457625,CEM main
+vader_positive,-3,0,0.522138988971496,CEM main
+vader_positive,-2,0,0.501044321701133,CEM main
+vader_positive,-1,0,0.590690131590676,CEM main
+vader_positive,1,0,0.523054648662105,CEM main
+vader_positive,2,0,0.590495644023691,CEM main
+vader_positive,3,0,0.639008286509704,CEM main
+vader_positive,4,0,0.534026683019101,CEM main
+vader_positive,5,0,0.466552112691252,CEM main
+vader_positive,6,0,0.516072793360116,CEM main
+vader_positive,7,0,0.578024986453071,CEM main
+vader_positive,8,0,0.565645081398485,CEM main
+vader_positive,9,0,0.599544719859215,CEM main
+vader_positive,10,0,0.611984485767063,CEM main
+vader_positive,11,0,0.568350411522414,CEM main
+vader_positive,12,0,0.535710234892456,CEM main
+vader_positive,13,0,0.476772032681712,CEM main
+vader_positive,14,0,0.505757252988763,CEM main
+vader_negative,-14,0,0.223404831283017,CEM main
+vader_negative,-13,0,0.207357831072193,CEM main
+vader_negative,-12,0,0.192243152086686,CEM main
+vader_negative,-11,0,0.173173706396186,CEM main
+vader_negative,-10,0,0.166235886617295,CEM main
+vader_negative,-9,0,0.20616447685119,CEM main
+vader_negative,-8,0,0.180285765726942,CEM main
+vader_negative,-7,0,0.221314289792041,CEM main
+vader_negative,-6,0,0.194492994852068,CEM main
+vader_negative,-5,0,0.175394948341602,CEM main
+vader_negative,-4,0,0.199441475417346,CEM main
+vader_negative,-3,0,0.221355589101482,CEM main
+vader_negative,-2,0,0.196986074162829,CEM main
+vader_negative,-1,0,0.195763059877198,CEM main
+vader_negative,1,0,0.193083496338401,CEM main
+vader_negative,2,0,0.123939881633255,CEM main
+vader_negative,3,0,0.114598356607844,CEM main
+vader_negative,4,0,0.2103715023385,CEM main
+vader_negative,5,0,0.216926994408703,CEM main
+vader_negative,6,0,0.242269110740866,CEM main
+vader_negative,7,0,0.190065369131372,CEM main
+vader_negative,8,0,0.182970605397647,CEM main
+vader_negative,9,0,0.171583182684709,CEM main
+vader_negative,10,0,0.179275059555288,CEM main
+vader_negative,11,0,0.200894399620681,CEM main
+vader_negative,12,0,0.2109218575165,CEM main
+vader_negative,13,0,0.246427020265867,CEM main
+vader_negative,14,0,0.203999777578428,CEM main
+admiration,-14,1,0.0357407146191573,CEM main
+admiration,-13,1,0.0304208776332602,CEM main
+admiration,-12,1,0.0334879058521279,CEM main
+admiration,-11,1,0.0278221745129303,CEM main
+admiration,-10,1,0.0313808495980347,CEM main
+admiration,-9,1,0.0278869091968107,CEM main
+admiration,-8,1,0.0236449886399817,CEM main
+admiration,-7,1,0.0279248963130492,CEM main
+admiration,-6,1,0.0365495971124889,CEM main
+admiration,-5,1,0.035788974990759,CEM main
+admiration,-4,1,0.0395863260292819,CEM main
+admiration,-3,1,0.0305014642187621,CEM main
+admiration,-2,1,0.0334783151131363,CEM main
+admiration,-1,1,0.0254153179990392,CEM main
+admiration,1,1,0.0294164932086455,CEM main
+admiration,2,1,0.0326791560711545,CEM main
+admiration,3,1,0.0290058560828662,CEM main
+admiration,4,1,0.0319233045221114,CEM main
+admiration,5,1,0.0251200673413877,CEM main
+admiration,6,1,0.0386210280694177,CEM main
+admiration,7,1,0.0336176840548439,CEM main
+admiration,8,1,0.0351038718874369,CEM main
+admiration,9,1,0.0475926124170518,CEM main
+admiration,10,1,0.0338208235465218,CEM main
+admiration,11,1,0.038445530062224,CEM main
+admiration,12,1,0.029308516966649,CEM main
+admiration,13,1,0.029682966618158,CEM main
+admiration,14,1,0.0377763271784044,CEM main
+amusement,-14,1,0.00812247435248329,CEM main
+amusement,-13,1,0.00902357402430339,CEM main
+amusement,-12,1,0.00987535589696977,CEM main
+amusement,-11,1,0.0082290024896655,CEM main
+amusement,-10,1,0.0053163267547578,CEM main
+amusement,-9,1,0.00774869001464497,CEM main
+amusement,-8,1,0.00655268952108024,CEM main
+amusement,-7,1,0.00407467533980581,CEM main
+amusement,-6,1,0.00910560305842561,CEM main
+amusement,-5,1,0.00545316741618737,CEM main
+amusement,-4,1,0.00384809064256082,CEM main
+amusement,-3,1,0.00825114802205032,CEM main
+amusement,-2,1,0.00514980903093648,CEM main
+amusement,-1,1,0.00633275593319377,CEM main
+amusement,1,1,0.00439666781714924,CEM main
+amusement,2,1,0.00412437187680566,CEM main
+amusement,3,1,0.00759765408233487,CEM main
+amusement,4,1,0.00438935795966365,CEM main
+amusement,5,1,0.00648471000235623,CEM main
+amusement,6,1,0.00878244305094278,CEM main
+amusement,7,1,0.0034357783364514,CEM main
+amusement,8,1,0.00812278393248174,CEM main
+amusement,9,1,0.00305840939856967,CEM main
+amusement,10,1,0.00409853572834722,CEM main
+amusement,11,1,0.00674295059127565,CEM main
+amusement,12,1,0.00812315474359029,CEM main
+amusement,13,1,0.00704006065309904,CEM main
+amusement,14,1,0.00550816734444536,CEM main
+anger,-14,1,0.00295396277387636,CEM main
+anger,-13,1,0.00299000398944051,CEM main
+anger,-12,1,0.0038176915384632,CEM main
+anger,-11,1,0.00320751690129006,CEM main
+anger,-10,1,0.00291291835877959,CEM main
+anger,-9,1,0.00293608258779737,CEM main
+anger,-8,1,0.00262665926716297,CEM main
+anger,-7,1,0.00238414366381291,CEM main
+anger,-6,1,0.00288978835184492,CEM main
+anger,-5,1,0.00337052123971583,CEM main
+anger,-4,1,0.00213341507495019,CEM main
+anger,-3,1,0.00424375504267389,CEM main
+anger,-2,1,0.00330141965240003,CEM main
+anger,-1,1,0.002263383284127,CEM main
+anger,1,1,0.00384447753001856,CEM main
+anger,2,1,0.0025908915371691,CEM main
+anger,3,1,0.00241431576373918,CEM main
+anger,4,1,0.00289029055462394,CEM main
+anger,5,1,0.00241394106686662,CEM main
+anger,6,1,0.00300622796642533,CEM main
+anger,7,1,0.00258962579875787,CEM main
+anger,8,1,0.00236023134043071,CEM main
+anger,9,1,0.00249331801791966,CEM main
+anger,10,1,0.00260432547837484,CEM main
+anger,11,1,0.00248577958368796,CEM main
+anger,12,1,0.00470921301887803,CEM main
+anger,13,1,0.00289148710699328,CEM main
+anger,14,1,0.00228231112864244,CEM main
+annoyance,-14,1,0.0203475281761752,CEM main
+annoyance,-13,1,0.0190325611019865,CEM main
+annoyance,-12,1,0.0253134746647299,CEM main
+annoyance,-11,1,0.0230840119210282,CEM main
+annoyance,-10,1,0.0187568650351944,CEM main
+annoyance,-9,1,0.0199890441989998,CEM main
+annoyance,-8,1,0.0185475359511058,CEM main
+annoyance,-7,1,0.0207217957322378,CEM main
+annoyance,-6,1,0.0212195561045676,CEM main
+annoyance,-5,1,0.0211341499687015,CEM main
+annoyance,-4,1,0.0189406648492905,CEM main
+annoyance,-3,1,0.0208643652010637,CEM main
+annoyance,-2,1,0.0201333163966199,CEM main
+annoyance,-1,1,0.0175949775227217,CEM main
+annoyance,1,1,0.0198927268607702,CEM main
+annoyance,2,1,0.0194250748321858,CEM main
+annoyance,3,1,0.0190640729409836,CEM main
+annoyance,4,1,0.02045473250109,CEM main
+annoyance,5,1,0.0187380896672498,CEM main
+annoyance,6,1,0.0236662589540532,CEM main
+annoyance,7,1,0.0207960230056226,CEM main
+annoyance,8,1,0.0176612049251424,CEM main
+annoyance,9,1,0.018346395863745,CEM main
+annoyance,10,1,0.0152539215035542,CEM main
+annoyance,11,1,0.020593940158561,CEM main
+annoyance,12,1,0.0234985961374449,CEM main
+annoyance,13,1,0.0177554239550168,CEM main
+annoyance,14,1,0.0188273593345179,CEM main
+approval,-14,1,0.145167507642764,CEM main
+approval,-13,1,0.142053866809397,CEM main
+approval,-12,1,0.12134207446641,CEM main
+approval,-11,1,0.141845765732085,CEM main
+approval,-10,1,0.125827096014397,CEM main
+approval,-9,1,0.127968657375741,CEM main
+approval,-8,1,0.108630890307544,CEM main
+approval,-7,1,0.121136794454204,CEM main
+approval,-6,1,0.127338919758569,CEM main
+approval,-5,1,0.11396592989701,CEM main
+approval,-4,1,0.115757698470181,CEM main
+approval,-3,1,0.114819195739461,CEM main
+approval,-2,1,0.116955224453441,CEM main
+approval,-1,1,0.108418008811964,CEM main
+approval,1,1,0.119858437415317,CEM main
+approval,2,1,0.119459203312314,CEM main
+approval,3,1,0.110040226372321,CEM main
+approval,4,1,0.120150436282073,CEM main
+approval,5,1,0.125917771787718,CEM main
+approval,6,1,0.129623514789212,CEM main
+approval,7,1,0.110502503245324,CEM main
+approval,8,1,0.118300703121724,CEM main
+approval,9,1,0.130909075571793,CEM main
+approval,10,1,0.129775993774748,CEM main
+approval,11,1,0.111327632721006,CEM main
+approval,12,1,0.114393086839079,CEM main
+approval,13,1,0.119424735630083,CEM main
+approval,14,1,0.112769532038001,CEM main
+caring,-14,1,0.00966028353866212,CEM main
+caring,-13,1,0.00766629115482501,CEM main
+caring,-12,1,0.00704254006256983,CEM main
+caring,-11,1,0.00812229360630509,CEM main
+caring,-10,1,0.0105301993790421,CEM main
+caring,-9,1,0.0104623096422763,CEM main
+caring,-8,1,0.0105459544415828,CEM main
+caring,-7,1,0.00646907620943963,CEM main
+caring,-6,1,0.00974483974801595,CEM main
+caring,-5,1,0.0105928151718503,CEM main
+caring,-4,1,0.00977504272988178,CEM main
+caring,-3,1,0.00993766627873968,CEM main
+caring,-2,1,0.00859980939656312,CEM main
+caring,-1,1,0.00838962910285271,CEM main
+caring,1,1,0.00750340945259358,CEM main
+caring,2,1,0.00539771675976474,CEM main
+caring,3,1,0.0143023663149189,CEM main
+caring,4,1,0.00911259317837938,CEM main
+caring,5,1,0.00877237067552987,CEM main
+caring,6,1,0.010365979603168,CEM main
+caring,7,1,0.00848239269678956,CEM main
+caring,8,1,0.00781010552734928,CEM main
+caring,9,1,0.0074920266422096,CEM main
+caring,10,1,0.00616307927292173,CEM main
+caring,11,1,0.00847668988909513,CEM main
+caring,12,1,0.00837610025226692,CEM main
+caring,13,1,0.00777123187132024,CEM main
+caring,14,1,0.00746757510761872,CEM main
+confusion,-14,1,0.0775364860370486,CEM main
+confusion,-13,1,0.085561864203824,CEM main
+confusion,-12,1,0.0972233907660104,CEM main
+confusion,-11,1,0.0886113192214506,CEM main
+confusion,-10,1,0.0939607645834835,CEM main
+confusion,-9,1,0.104586434794899,CEM main
+confusion,-8,1,0.105384318276824,CEM main
+confusion,-7,1,0.0949599868258153,CEM main
+confusion,-6,1,0.0932195224112867,CEM main
+confusion,-5,1,0.0925645197224101,CEM main
+confusion,-4,1,0.0931300614433032,CEM main
+confusion,-3,1,0.0926057216009979,CEM main
+confusion,-2,1,0.0979995474504498,CEM main
+confusion,-1,1,0.0955984203647193,CEM main
+confusion,1,1,0.0999107641404878,CEM main
+confusion,2,1,0.10345852190641,CEM main
+confusion,3,1,0.0995767850113755,CEM main
+confusion,4,1,0.104574785980266,CEM main
+confusion,5,1,0.107286416558308,CEM main
+confusion,6,1,0.107823810242493,CEM main
+confusion,7,1,0.096213624855863,CEM main
+confusion,8,1,0.108177416689192,CEM main
+confusion,9,1,0.0840218285898034,CEM main
+confusion,10,1,0.104148733211313,CEM main
+confusion,11,1,0.0917078327283832,CEM main
+confusion,12,1,0.0995354236249166,CEM main
+confusion,13,1,0.0941627508666328,CEM main
+confusion,14,1,0.102332462376532,CEM main
+curiosity,-14,1,0.0793514015950732,CEM main
+curiosity,-13,1,0.0770243231879744,CEM main
+curiosity,-12,1,0.0816221289549717,CEM main
+curiosity,-11,1,0.079879270164001,CEM main
+curiosity,-10,1,0.0970154363333302,CEM main
+curiosity,-9,1,0.0937836381298312,CEM main
+curiosity,-8,1,0.0961049607359319,CEM main
+curiosity,-7,1,0.0894201844363862,CEM main
+curiosity,-6,1,0.0908777565574594,CEM main
+curiosity,-5,1,0.103532253904287,CEM main
+curiosity,-4,1,0.0959466209415605,CEM main
+curiosity,-3,1,0.095149879847441,CEM main
+curiosity,-2,1,0.102289946088286,CEM main
+curiosity,-1,1,0.0989408963699404,CEM main
+curiosity,1,1,0.0964616065544047,CEM main
+curiosity,2,1,0.0930704905950067,CEM main
+curiosity,3,1,0.103146997114404,CEM main
+curiosity,4,1,0.109158101641139,CEM main
+curiosity,5,1,0.110511320992714,CEM main
+curiosity,6,1,0.0998714921590832,CEM main
+curiosity,7,1,0.105737970291838,CEM main
+curiosity,8,1,0.0988263346861453,CEM main
+curiosity,9,1,0.0893793778279476,CEM main
+curiosity,10,1,0.112619424028633,CEM main
+curiosity,11,1,0.0940770755539985,CEM main
+curiosity,12,1,0.100008618573293,CEM main
+curiosity,13,1,0.100323758079337,CEM main
+curiosity,14,1,0.0915431403072685,CEM main
+desire,-14,1,0.00839836526759211,CEM main
+desire,-13,1,0.0103115696400869,CEM main
+desire,-12,1,0.00976524432607005,CEM main
+desire,-11,1,0.00720145382640548,CEM main
+desire,-10,1,0.00753839354844799,CEM main
+desire,-9,1,0.00782684562157499,CEM main
+desire,-8,1,0.00590601349183819,CEM main
+desire,-7,1,0.00756515828180396,CEM main
+desire,-6,1,0.0106062014170426,CEM main
+desire,-5,1,0.00840732461413722,CEM main
+desire,-4,1,0.00681397363507485,CEM main
+desire,-3,1,0.0101637655522718,CEM main
+desire,-2,1,0.00872852469320858,CEM main
+desire,-1,1,0.00851140478419489,CEM main
+desire,1,1,0.00742526747197368,CEM main
+desire,2,1,0.00838292594165662,CEM main
+desire,3,1,0.00823474704178896,CEM main
+desire,4,1,0.00840783189509834,CEM main
+desire,5,1,0.00597888444292618,CEM main
+desire,6,1,0.00858824892785437,CEM main
+desire,7,1,0.00901125525918545,CEM main
+desire,8,1,0.00691864750718298,CEM main
+desire,9,1,0.0094389644307926,CEM main
+desire,10,1,0.00684421649761802,CEM main
+desire,11,1,0.00850607100045416,CEM main
+desire,12,1,0.0075105102976461,CEM main
+desire,13,1,0.00700235276458597,CEM main
+desire,14,1,0.00728444588543629,CEM main
+disappointment,-14,1,0.016120971329811,CEM main
+disappointment,-13,1,0.0175749335228957,CEM main
+disappointment,-12,1,0.0197364269590161,CEM main
+disappointment,-11,1,0.0172904201075631,CEM main
+disappointment,-10,1,0.0182428702444839,CEM main
+disappointment,-9,1,0.0178546408296147,CEM main
+disappointment,-8,1,0.0142969712753062,CEM main
+disappointment,-7,1,0.0217828933257574,CEM main
+disappointment,-6,1,0.0196983424035557,CEM main
+disappointment,-5,1,0.0177709684417969,CEM main
+disappointment,-4,1,0.0189111391195026,CEM main
+disappointment,-3,1,0.0197834775681674,CEM main
+disappointment,-2,1,0.0166287191143702,CEM main
+disappointment,-1,1,0.016842961387404,CEM main
+disappointment,1,1,0.0178745074965894,CEM main
+disappointment,2,1,0.0172592658661051,CEM main
+disappointment,3,1,0.0140620674084752,CEM main
+disappointment,4,1,0.0179267438639631,CEM main
+disappointment,5,1,0.018015591396413,CEM main
+disappointment,6,1,0.0197747645855991,CEM main
+disappointment,7,1,0.0165552087405943,CEM main
+disappointment,8,1,0.0191552179717931,CEM main
+disappointment,9,1,0.0171786191830877,CEM main
+disappointment,10,1,0.0136032269053227,CEM main
+disappointment,11,1,0.0221774987159414,CEM main
+disappointment,12,1,0.0195130206768349,CEM main
+disappointment,13,1,0.017063668877778,CEM main
+disappointment,14,1,0.0203164067464736,CEM main
+disapproval,-14,1,0.0609485934447131,CEM main
+disapproval,-13,1,0.0528546546860623,CEM main
+disapproval,-12,1,0.0633176282720275,CEM main
+disapproval,-11,1,0.0640766603044468,CEM main
+disapproval,-10,1,0.0553830266408315,CEM main
+disapproval,-9,1,0.0581346795430414,CEM main
+disapproval,-8,1,0.0543815769179133,CEM main
+disapproval,-7,1,0.0593797129697349,CEM main
+disapproval,-6,1,0.0572895284502235,CEM main
+disapproval,-5,1,0.0542164633763853,CEM main
+disapproval,-4,1,0.052513062076546,CEM main
+disapproval,-3,1,0.0588154418973932,CEM main
+disapproval,-2,1,0.0504687593826282,CEM main
+disapproval,-1,1,0.0500974138759335,CEM main
+disapproval,1,1,0.0504100212819066,CEM main
+disapproval,2,1,0.0526842067899629,CEM main
+disapproval,3,1,0.0587247524517697,CEM main
+disapproval,4,1,0.0507499939495725,CEM main
+disapproval,5,1,0.0533049621698753,CEM main
+disapproval,6,1,0.0568196738816128,CEM main
+disapproval,7,1,0.0517300409371222,CEM main
+disapproval,8,1,0.0526719558297355,CEM main
+disapproval,9,1,0.0511793779208049,CEM main
+disapproval,10,1,0.0459097059566754,CEM main
+disapproval,11,1,0.0666711119218365,CEM main
+disapproval,12,1,0.0589830682147896,CEM main
+disapproval,13,1,0.0534979257494196,CEM main
+disapproval,14,1,0.0495257050360378,CEM main
+disgust,-14,1,0.00218910178130776,CEM main
+disgust,-13,1,0.00220404520561026,CEM main
+disgust,-12,1,0.00265605372943492,CEM main
+disgust,-11,1,0.00274846088481573,CEM main
+disgust,-10,1,0.00200965039754778,CEM main
+disgust,-9,1,0.00262756297324028,CEM main
+disgust,-8,1,0.00207299099151444,CEM main
+disgust,-7,1,0.00208601041006178,CEM main
+disgust,-6,1,0.00234054768999339,CEM main
+disgust,-5,1,0.00271036726122875,CEM main
+disgust,-4,1,0.00213146145252285,CEM main
+disgust,-3,1,0.00250384172545548,CEM main
+disgust,-2,1,0.00234062661712268,CEM main
+disgust,-1,1,0.00210789487316301,CEM main
+disgust,1,1,0.0020392175204277,CEM main
+disgust,2,1,0.00187898941390336,CEM main
+disgust,3,1,0.00203056649526859,CEM main
+disgust,4,1,0.00215480487047745,CEM main
+disgust,5,1,0.0024855292886849,CEM main
+disgust,6,1,0.00227444570410964,CEM main
+disgust,7,1,0.00303255753324996,CEM main
+disgust,8,1,0.00260245331076162,CEM main
+disgust,9,1,0.00296157591608813,CEM main
+disgust,10,1,0.00184952171797707,CEM main
+disgust,11,1,0.0026753390760495,CEM main
+disgust,12,1,0.00268766451029031,CEM main
+disgust,13,1,0.00234083009275518,CEM main
+disgust,14,1,0.00255240354678873,CEM main
+embarrassment,-14,1,0.00162693449990031,CEM main
+embarrassment,-13,1,0.002487939988428,CEM main
+embarrassment,-12,1,0.00213138596857901,CEM main
+embarrassment,-11,1,0.00376448193176567,CEM main
+embarrassment,-10,1,0.00217286667510623,CEM main
+embarrassment,-9,1,0.00193950540094801,CEM main
+embarrassment,-8,1,0.00157519579577666,CEM main
+embarrassment,-7,1,0.00222160152009503,CEM main
+embarrassment,-6,1,0.00184634897190648,CEM main
+embarrassment,-5,1,0.00197638629493064,CEM main
+embarrassment,-4,1,0.00326940842214554,CEM main
+embarrassment,-3,1,0.00177226230978687,CEM main
+embarrassment,-2,1,0.00192727159074433,CEM main
+embarrassment,-1,1,0.00175559154713205,CEM main
+embarrassment,1,1,0.00185288261566899,CEM main
+embarrassment,2,1,0.00215037532925411,CEM main
+embarrassment,3,1,0.00189481908957669,CEM main
+embarrassment,4,1,0.0039512448498337,CEM main
+embarrassment,5,1,0.00240113564875855,CEM main
+embarrassment,6,1,0.00277727973369961,CEM main
+embarrassment,7,1,0.00197053264087961,CEM main
+embarrassment,8,1,0.00179646958948706,CEM main
+embarrassment,9,1,0.0017640589197458,CEM main
+embarrassment,10,1,0.00155852689061815,CEM main
+embarrassment,11,1,0.00291173903835216,CEM main
+embarrassment,12,1,0.00227501771407624,CEM main
+embarrassment,13,1,0.00229202629061698,CEM main
+embarrassment,14,1,0.00234436117113009,CEM main
+excitement,-14,1,0.00584989432855753,CEM main
+excitement,-13,1,0.00401581013484079,CEM main
+excitement,-12,1,0.00341645576870949,CEM main
+excitement,-11,1,0.00349016556553744,CEM main
+excitement,-10,1,0.00373142111152776,CEM main
+excitement,-9,1,0.00378574698382654,CEM main
+excitement,-8,1,0.00372511389538402,CEM main
+excitement,-7,1,0.0048313381003836,CEM main
+excitement,-6,1,0.00436705952601533,CEM main
+excitement,-5,1,0.00418362528704806,CEM main
+excitement,-4,1,0.00515333330189251,CEM main
+excitement,-3,1,0.00340203059415905,CEM main
+excitement,-2,1,0.00546935237756268,CEM main
+excitement,-1,1,0.00365913266942095,CEM main
+excitement,1,1,0.00530915940279345,CEM main
+excitement,2,1,0.00399864333850543,CEM main
+excitement,3,1,0.00321738454714364,CEM main
+excitement,4,1,0.0052740031284279,CEM main
+excitement,5,1,0.00425567849536412,CEM main
+excitement,6,1,0.00396480491038836,CEM main
+excitement,7,1,0.00433295206670911,CEM main
+excitement,8,1,0.00436468487636126,CEM main
+excitement,9,1,0.00376964636335152,CEM main
+excitement,10,1,0.00443590244719167,CEM main
+excitement,11,1,0.00390439670628058,CEM main
+excitement,12,1,0.00548066819610492,CEM main
+excitement,13,1,0.00423105468948917,CEM main
+excitement,14,1,0.00398900481072028,CEM main
+fear,-14,1,0.00170992656123881,CEM main
+fear,-13,1,0.00186512170602325,CEM main
+fear,-12,1,0.00586771345138489,CEM main
+fear,-11,1,0.0029620285688501,CEM main
+fear,-10,1,0.00333225832023141,CEM main
+fear,-9,1,0.00240480778559582,CEM main
+fear,-8,1,0.00187362403484286,CEM main
+fear,-7,1,0.0013262725525697,CEM main
+fear,-6,1,0.00212141152399737,CEM main
+fear,-5,1,0.00264447099083011,CEM main
+fear,-4,1,0.00291141430421606,CEM main
+fear,-3,1,0.00206064253554991,CEM main
+fear,-2,1,0.00164597470025488,CEM main
+fear,-1,1,0.00156128381900591,CEM main
+fear,1,1,0.00202229054214915,CEM main
+fear,2,1,0.00132872580206885,CEM main
+fear,3,1,0.0025763575382017,CEM main
+fear,4,1,0.00482197584250407,CEM main
+fear,5,1,0.00326702999743316,CEM main
+fear,6,1,0.00176545049065672,CEM main
+fear,7,1,0.0048997492175816,CEM main
+fear,8,1,0.00209430399164824,CEM main
+fear,9,1,0.00271779058145209,CEM main
+fear,10,1,0.00163139453140855,CEM main
+fear,11,1,0.00128340002169929,CEM main
+fear,12,1,0.00208658290604081,CEM main
+fear,13,1,0.00229730682050396,CEM main
+fear,14,1,0.00395244564544912,CEM main
+gratitude,-14,1,0.141021401977403,CEM main
+gratitude,-13,1,0.129969129779616,CEM main
+gratitude,-12,1,0.122660722818308,CEM main
+gratitude,-11,1,0.106257431142397,CEM main
+gratitude,-10,1,0.127794359628891,CEM main
+gratitude,-9,1,0.123805140806314,CEM main
+gratitude,-8,1,0.134091549011059,CEM main
+gratitude,-7,1,0.124509438920157,CEM main
+gratitude,-6,1,0.145703619098631,CEM main
+gratitude,-5,1,0.148189034200864,CEM main
+gratitude,-4,1,0.158307844926086,CEM main
+gratitude,-3,1,0.122324988940716,CEM main
+gratitude,-2,1,0.147399565326779,CEM main
+gratitude,-1,1,0.138511278150422,CEM main
+gratitude,1,1,0.155797583984625,CEM main
+gratitude,2,1,0.141627080718843,CEM main
+gratitude,3,1,0.128978217730269,CEM main
+gratitude,4,1,0.143766262454255,CEM main
+gratitude,5,1,0.108753718449944,CEM main
+gratitude,6,1,0.111462736063592,CEM main
+gratitude,7,1,0.107658093940592,CEM main
+gratitude,8,1,0.125999563896348,CEM main
+gratitude,9,1,0.130117821050284,CEM main
+gratitude,10,1,0.12229867127928,CEM main
+gratitude,11,1,0.11913821404054,CEM main
+gratitude,12,1,0.125658963848665,CEM main
+gratitude,13,1,0.122451517026469,CEM main
+gratitude,14,1,0.144167685975971,CEM main
+grief,-14,1,0.000552089824391619,CEM main
+grief,-13,1,0.000551072688170014,CEM main
+grief,-12,1,0.000547681684634838,CEM main
+grief,-11,1,0.000560655970244453,CEM main
+grief,-10,1,0.00058426853717833,CEM main
+grief,-9,1,0.000553298373528178,CEM main
+grief,-8,1,0.000560521457287431,CEM main
+grief,-7,1,0.000609615422103297,CEM main
+grief,-6,1,0.000521603341767859,CEM main
+grief,-5,1,0.000599722516820001,CEM main
+grief,-4,1,0.000607155253915794,CEM main
+grief,-3,1,0.000595251320842321,CEM main
+grief,-2,1,0.000531858483707886,CEM main
+grief,-1,1,0.000585811866731842,CEM main
+grief,1,1,0.000566127925512253,CEM main
+grief,2,1,0.00054083777738901,CEM main
+grief,3,1,0.000560255199324567,CEM main
+grief,4,1,0.000599440460682656,CEM main
+grief,5,1,0.000536918815010669,CEM main
+grief,6,1,0.000577371154346485,CEM main
+grief,7,1,0.000573336786719767,CEM main
+grief,8,1,0.000525050027705936,CEM main
+grief,9,1,0.00053578018922202,CEM main
+grief,10,1,0.000507897958821358,CEM main
+grief,11,1,0.000610986467949739,CEM main
+grief,12,1,0.000576465136215026,CEM main
+grief,13,1,0.000589316665250549,CEM main
+grief,14,1,0.000540807615477813,CEM main
+joy,-14,1,0.00936189549377911,CEM main
+joy,-13,1,0.00783918325720708,CEM main
+joy,-12,1,0.00545315349760527,CEM main
+joy,-11,1,0.0133390620449699,CEM main
+joy,-10,1,0.00418125327485978,CEM main
+joy,-9,1,0.00567506098209302,CEM main
+joy,-8,1,0.00803711347859538,CEM main
+joy,-7,1,0.0064987792116338,CEM main
+joy,-6,1,0.00581928699247934,CEM main
+joy,-5,1,0.00611049731804606,CEM main
+joy,-4,1,0.00540728711358882,CEM main
+joy,-3,1,0.00540021988493905,CEM main
+joy,-2,1,0.00717154668800132,CEM main
+joy,-1,1,0.00750412975730403,CEM main
+joy,1,1,0.00823259557908544,CEM main
+joy,2,1,0.00567734851961659,CEM main
+joy,3,1,0.00500553413944087,CEM main
+joy,4,1,0.00604258293678076,CEM main
+joy,5,1,0.00606117078475815,CEM main
+joy,6,1,0.00843790691880342,CEM main
+joy,7,1,0.00590791122122724,CEM main
+joy,8,1,0.00557546855582092,CEM main
+joy,9,1,0.00554639123744956,CEM main
+joy,10,1,0.00557651852040866,CEM main
+joy,11,1,0.00493515191032551,CEM main
+joy,12,1,0.0063030206812724,CEM main
+joy,13,1,0.00659526142977102,CEM main
+joy,14,1,0.00445260435271682,CEM main
+love,-14,1,0.00735391369024446,CEM main
+love,-13,1,0.00307794863170118,CEM main
+love,-12,1,0.00678231341765547,CEM main
+love,-11,1,0.00694724823672032,CEM main
+love,-10,1,0.00557775744105355,CEM main
+love,-9,1,0.00280255626209892,CEM main
+love,-8,1,0.0043806454711865,CEM main
+love,-7,1,0.00610176654367424,CEM main
+love,-6,1,0.00284093731516943,CEM main
+love,-5,1,0.00346691160940634,CEM main
+love,-4,1,0.00366133065330591,CEM main
+love,-3,1,0.00342842871573288,CEM main
+love,-2,1,0.00600127791997421,CEM main
+love,-1,1,0.00362060636739552,CEM main
+love,1,1,0.00606692924423914,CEM main
+love,2,1,0.00499037724972106,CEM main
+love,3,1,0.00349160361112285,CEM main
+love,4,1,0.00331447689522599,CEM main
+love,5,1,0.00327190339324241,CEM main
+love,6,1,0.0072677411994298,CEM main
+love,7,1,0.00259596048261247,CEM main
+love,8,1,0.00439368874409787,CEM main
+love,9,1,0.00339540293252911,CEM main
+love,10,1,0.0062572488224384,CEM main
+love,11,1,0.00604458479357018,CEM main
+love,12,1,0.00303068515584054,CEM main
+love,13,1,0.00453332301542876,CEM main
+love,14,1,0.00447087669451224,CEM main
+nervousness,-14,1,0.000930837968084826,CEM main
+nervousness,-13,1,0.00154939950046114,CEM main
+nervousness,-12,1,0.00172939710405535,CEM main
+nervousness,-11,1,0.00111501190969722,CEM main
+nervousness,-10,1,0.00166096379686457,CEM main
+nervousness,-9,1,0.00163927056808626,CEM main
+nervousness,-8,1,0.000996546023602648,CEM main
+nervousness,-7,1,0.00104587195640289,CEM main
+nervousness,-6,1,0.00119159401682746,CEM main
+nervousness,-5,1,0.0012227106367742,CEM main
+nervousness,-4,1,0.00135000373807469,CEM main
+nervousness,-3,1,0.00108528702142909,CEM main
+nervousness,-2,1,0.000998127787027032,CEM main
+nervousness,-1,1,0.000897896514287089,CEM main
+nervousness,1,1,0.00197843393352223,CEM main
+nervousness,2,1,0.000992117577660916,CEM main
+nervousness,3,1,0.00117567500450682,CEM main
+nervousness,4,1,0.00138438467465596,CEM main
+nervousness,5,1,0.00119592302996902,CEM main
+nervousness,6,1,0.00109026358190952,CEM main
+nervousness,7,1,0.00119377823143665,CEM main
+nervousness,8,1,0.000979445230959864,CEM main
+nervousness,9,1,0.00113904034142908,CEM main
+nervousness,10,1,0.00104918076808792,CEM main
+nervousness,11,1,0.00110723280679203,CEM main
+nervousness,12,1,0.00114339842842802,CEM main
+nervousness,13,1,0.00130606629504757,CEM main
+nervousness,14,1,0.00108445107357218,CEM main
+optimism,-14,1,0.0261116712178805,CEM main
+optimism,-13,1,0.0228577896518981,CEM main
+optimism,-12,1,0.0267473706559066,CEM main
+optimism,-11,1,0.0268774758447507,CEM main
+optimism,-10,1,0.0228287576492735,CEM main
+optimism,-9,1,0.0293173650127209,CEM main
+optimism,-8,1,0.0229217177275681,CEM main
+optimism,-7,1,0.0233328190350118,CEM main
+optimism,-6,1,0.0249282851429287,CEM main
+optimism,-5,1,0.0323587427878487,CEM main
+optimism,-4,1,0.0174434981405284,CEM main
+optimism,-3,1,0.0232750528842348,CEM main
+optimism,-2,1,0.0219280647879053,CEM main
+optimism,-1,1,0.02565637358069,CEM main
+optimism,1,1,0.0251919878787473,CEM main
+optimism,2,1,0.0197029867744109,CEM main
+optimism,3,1,0.0210419312832685,CEM main
+optimism,4,1,0.0299475650981332,CEM main
+optimism,5,1,0.0194201237255139,CEM main
+optimism,6,1,0.0221333562527941,CEM main
+optimism,7,1,0.0179291665270633,CEM main
+optimism,8,1,0.0214369456611793,CEM main
+optimism,9,1,0.025718564543156,CEM main
+optimism,10,1,0.0240323764244591,CEM main
+optimism,11,1,0.0175985417923891,CEM main
+optimism,12,1,0.0216268326261756,CEM main
+optimism,13,1,0.0252431253199048,CEM main
+optimism,14,1,0.0219976591266804,CEM main
+pride,-14,1,0.000827451978393513,CEM main
+pride,-13,1,0.000736432118446554,CEM main
+pride,-12,1,0.000820328330166406,CEM main
+pride,-11,1,0.0010025741329519,CEM main
+pride,-10,1,0.000679702891968236,CEM main
+pride,-9,1,0.000729163845231335,CEM main
+pride,-8,1,0.000723160117292112,CEM main
+pride,-7,1,0.0008022529112022,CEM main
+pride,-6,1,0.000803861551586893,CEM main
+pride,-5,1,0.000747097136132619,CEM main
+pride,-4,1,0.000736408104398701,CEM main
+pride,-3,1,0.000685405695721605,CEM main
+pride,-2,1,0.000820754189967102,CEM main
+pride,-1,1,0.000682267418404944,CEM main
+pride,1,1,0.000770748655968245,CEM main
+pride,2,1,0.00071975048606347,CEM main
+pride,3,1,0.000644113663912255,CEM main
+pride,4,1,0.000805430137105313,CEM main
+pride,5,1,0.000668319652322449,CEM main
+pride,6,1,0.000743380602521977,CEM main
+pride,7,1,0.000711853829385429,CEM main
+pride,8,1,0.00097626713498831,CEM main
+pride,9,1,0.000815702999305239,CEM main
+pride,10,1,0.000765891017867497,CEM main
+pride,11,1,0.000705671847208935,CEM main
+pride,12,1,0.000759464336100854,CEM main
+pride,13,1,0.000712039936007329,CEM main
+pride,14,1,0.000720967235634543,CEM main
+realization,-14,1,0.0292846484838853,CEM main
+realization,-13,1,0.0260054017526065,CEM main
+realization,-12,1,0.0364018825154483,CEM main
+realization,-11,1,0.0299065288582154,CEM main
+realization,-10,1,0.0300136697530108,CEM main
+realization,-9,1,0.0319383871327328,CEM main
+realization,-8,1,0.0336991282919762,CEM main
+realization,-7,1,0.0350744248315101,CEM main
+realization,-6,1,0.0324655938039942,CEM main
+realization,-5,1,0.0304591608010432,CEM main
+realization,-4,1,0.031180398078306,CEM main
+realization,-3,1,0.0293587908358816,CEM main
+realization,-2,1,0.0328530121298954,CEM main
+realization,-1,1,0.0290819229313023,CEM main
+realization,1,1,0.0274926204779391,CEM main
+realization,2,1,0.0301749222966087,CEM main
+realization,3,1,0.0299250039970137,CEM main
+realization,4,1,0.0321017644097948,CEM main
+realization,5,1,0.0289862780974767,CEM main
+realization,6,1,0.0288828648404222,CEM main
+realization,7,1,0.0297085614600221,CEM main
+realization,8,1,0.034792089719342,CEM main
+realization,9,1,0.0317239424433768,CEM main
+realization,10,1,0.0323433924075116,CEM main
+realization,11,1,0.0319211926901532,CEM main
+realization,12,1,0.0372728388192497,CEM main
+realization,13,1,0.0349847537754421,CEM main
+realization,14,1,0.0254584439787865,CEM main
+relief,-14,1,0.00198247173934886,CEM main
+relief,-13,1,0.00207143761432834,CEM main
+relief,-12,1,0.00189200127951169,CEM main
+relief,-11,1,0.00287193214924036,CEM main
+relief,-10,1,0.00177379425264571,CEM main
+relief,-9,1,0.00183587901179899,CEM main
+relief,-8,1,0.00212300718611188,CEM main
+relief,-7,1,0.0019724490379257,CEM main
+relief,-6,1,0.0020392897952519,CEM main
+relief,-5,1,0.00193653965540298,CEM main
+relief,-4,1,0.00194562513714456,CEM main
+relief,-3,1,0.00169478188391478,CEM main
+relief,-2,1,0.00227947208539124,CEM main
+relief,-1,1,0.0019985174308141,CEM main
+relief,1,1,0.00236218116887454,CEM main
+relief,2,1,0.00179227985177517,CEM main
+relief,3,1,0.00170852756664087,CEM main
+relief,4,1,0.00180000069784752,CEM main
+relief,5,1,0.00173791371018243,CEM main
+relief,6,1,0.00210280849730671,CEM main
+relief,7,1,0.00175261759845182,CEM main
+relief,8,1,0.00190806781043799,CEM main
+relief,9,1,0.00199726842298984,CEM main
+relief,10,1,0.0017747836434932,CEM main
+relief,11,1,0.00171175704461816,CEM main
+relief,12,1,0.00184147451690338,CEM main
+relief,13,1,0.0019292647796168,CEM main
+relief,14,1,0.00162215125953311,CEM main
+remorse,-14,1,0.0132017524414706,CEM main
+remorse,-13,1,0.0213678356721066,CEM main
+remorse,-12,1,0.0108615232952631,CEM main
+remorse,-11,1,0.0164142430750415,CEM main
+remorse,-10,1,0.0211193066658365,CEM main
+remorse,-9,1,0.0154813703016453,CEM main
+remorse,-8,1,0.0139791035866581,CEM main
+remorse,-7,1,0.0128112114831037,CEM main
+remorse,-6,1,0.0140233599842037,CEM main
+remorse,-5,1,0.0124914309408018,CEM main
+remorse,-4,1,0.0190628956360436,CEM main
+remorse,-3,1,0.0158090391540059,CEM main
+remorse,-2,1,0.0113587948157901,CEM main
+remorse,-1,1,0.0149616112103268,CEM main
+remorse,1,1,0.0179664157416248,CEM main
+remorse,2,1,0.0158973090025638,CEM main
+remorse,3,1,0.017226923487034,CEM main
+remorse,4,1,0.0170311633972678,CEM main
+remorse,5,1,0.0145293398956501,CEM main
+remorse,6,1,0.015758553701968,CEM main
+remorse,7,1,0.0161023329222704,CEM main
+remorse,8,1,0.00970303099596273,CEM main
+remorse,9,1,0.0118669743379479,CEM main
+remorse,10,1,0.0133940465715975,CEM main
+remorse,11,1,0.0210917773797638,CEM main
+remorse,12,1,0.0124693328259675,CEM main
+remorse,13,1,0.016426969656173,CEM main
+remorse,14,1,0.0186125138992187,CEM main
+sadness,-14,1,0.00609027549644349,CEM main
+sadness,-13,1,0.00727063412029711,CEM main
+sadness,-12,1,0.00588177065089309,CEM main
+sadness,-11,1,0.00673673892074035,CEM main
+sadness,-10,1,0.0078291101690058,CEM main
+sadness,-9,1,0.00655611939736902,CEM main
+sadness,-8,1,0.00633289862306859,CEM main
+sadness,-7,1,0.00859922382260591,CEM main
+sadness,-6,1,0.0051646995162133,CEM main
+sadness,-5,1,0.007920234435453,CEM main
+sadness,-4,1,0.00826469261230908,CEM main
+sadness,-3,1,0.00878074627811743,CEM main
+sadness,-2,1,0.00566673402423998,CEM main
+sadness,-1,1,0.00833318557942774,CEM main
+sadness,1,1,0.00699808382687043,CEM main
+sadness,2,1,0.00592966901251656,CEM main
+sadness,3,1,0.00717313170381555,CEM main
+sadness,4,1,0.00803301312303419,CEM main
+sadness,5,1,0.00696071781040596,CEM main
+sadness,6,1,0.00693624458262768,CEM main
+sadness,7,1,0.00819588574184382,CEM main
+sadness,8,1,0.00561546681091525,CEM main
+sadness,9,1,0.00671100381956834,CEM main
+sadness,10,1,0.00551794367226093,CEM main
+sadness,11,1,0.0101387439683988,CEM main
+sadness,12,1,0.00710598840360695,CEM main
+sadness,13,1,0.00671539932960363,CEM main
+sadness,14,1,0.00761201806125405,CEM main
+surprise,-14,1,0.00917637815958171,CEM main
+surprise,-13,1,0.00419499992104948,CEM main
+surprise,-12,1,0.00951927460603266,CEM main
+surprise,-11,1,0.00442403299082909,CEM main
+surprise,-10,1,0.00903332056020927,CEM main
+surprise,-9,1,0.00614439183051918,CEM main
+surprise,-8,1,0.00673055624590414,CEM main
+surprise,-7,1,0.00646481756833421,CEM main
+surprise,-6,1,0.00753690951488845,CEM main
+surprise,-5,1,0.00634932178293648,CEM main
+surprise,-4,1,0.00940892729933273,CEM main
+surprise,-3,1,0.00727199195044733,CEM main
+surprise,-2,1,0.00863580497219612,CEM main
+surprise,-1,1,0.00632845972709449,CEM main
+surprise,1,1,0.00588983374410022,CEM main
+surprise,2,1,0.00688219284436442,CEM main
+surprise,3,1,0.00580900281311931,CEM main
+surprise,4,1,0.00997281137727775,CEM main
+surprise,5,1,0.00708914747765093,CEM main
+surprise,6,1,0.0068237605225397,CEM main
+surprise,7,1,0.00824454563117729,CEM main
+surprise,8,1,0.00850140013800726,CEM main
+surprise,9,1,0.00365226679472704,CEM main
+surprise,10,1,0.00742040204368881,CEM main
+surprise,11,1,0.00810773357554264,CEM main
+surprise,12,1,0.00696344703196012,CEM main
+surprise,13,1,0.00848167019795522,CEM main
+surprise,14,1,0.00490436736949472,CEM main
+neutral,-14,1,0.456995889944032,CEM main
+neutral,-13,1,0.484546599041639,CEM main
+neutral,-12,1,0.474267196667364,CEM main
+neutral,-11,1,0.484527597393464,CEM main
+neutral,-10,1,0.469666020606652,CEM main
+neutral,-9,1,0.476094513806611,CEM main
+neutral,-8,1,0.490554371455608,CEM main
+neutral,-7,1,0.488490232352244,CEM main
+neutral,-6,1,0.455984459390101,CEM main
+neutral,-5,1,0.457122122348025,CEM main
+neutral,-4,1,0.461650167684828,CEM main
+neutral,-3,1,0.481878419134489,CEM main
+neutral,-2,1,0.465042442049461,CEM main
+neutral,-1,1,0.491526765122328,CEM main
+neutral,1,1,0.45396155607431,CEM main
+neutral,2,1,0.477748878073166,CEM main
+neutral,3,1,0.484871331419899,CEM main
+neutral,4,1,0.442754289911724,CEM main
+neutral,5,1,0.4874406137526,CEM main
+neutral,6,1,0.468606662687036,CEM main
+neutral,7,1,0.499689214807173,CEM main
+neutral,8,1,0.479502397016581,CEM main
+neutral,9,1,0.484753273862422,CEM main
+neutral,10,1,0.472478581055844,CEM main
+neutral,11,1,0.478161678347702,CEM main
+neutral,12,1,0.474998225365334,CEM main
+neutral,13,1,0.489257042643357,CEM main
+neutral,14,1,0.476069323527738,CEM main
+vader_compound,-14,1,0.245830447666154,CEM main
+vader_compound,-13,1,0.234790334222855,CEM main
+vader_compound,-12,1,0.19115889285364,CEM main
+vader_compound,-11,1,0.178702217799133,CEM main
+vader_compound,-10,1,0.20320573973203,CEM main
+vader_compound,-9,1,0.214158735061903,CEM main
+vader_compound,-8,1,0.212706714014755,CEM main
+vader_compound,-7,1,0.209798334089735,CEM main
+vader_compound,-6,1,0.215240318226673,CEM main
+vader_compound,-5,1,0.232992349171569,CEM main
+vader_compound,-4,1,0.215715159458568,CEM main
+vader_compound,-3,1,0.184245859337882,CEM main
+vader_compound,-2,1,0.234696520837964,CEM main
+vader_compound,-1,1,0.206693751666521,CEM main
+vader_compound,1,1,0.219963081751414,CEM main
+vader_compound,2,1,0.213639355604462,CEM main
+vader_compound,3,1,0.190585158348613,CEM main
+vader_compound,4,1,0.207234892120377,CEM main
+vader_compound,5,1,0.196147956271307,CEM main
+vader_compound,6,1,0.214388797578176,CEM main
+vader_compound,7,1,0.182863616835919,CEM main
+vader_compound,8,1,0.199083367655161,CEM main
+vader_compound,9,1,0.230936557745439,CEM main
+vader_compound,10,1,0.217847872828347,CEM main
+vader_compound,11,1,0.170834181382227,CEM main
+vader_compound,12,1,0.212927787556201,CEM main
+vader_compound,13,1,0.193841663075638,CEM main
+vader_compound,14,1,0.20890612186682,CEM main
+vader_positive,-14,1,0.596770898143177,CEM main
+vader_positive,-13,1,0.571741842632254,CEM main
+vader_positive,-12,1,0.523408076323524,CEM main
+vader_positive,-11,1,0.549216646175561,CEM main
+vader_positive,-10,1,0.543717510939404,CEM main
+vader_positive,-9,1,0.581304121994841,CEM main
+vader_positive,-8,1,0.556701040988844,CEM main
+vader_positive,-7,1,0.555984803425571,CEM main
+vader_positive,-6,1,0.575733139075339,CEM main
+vader_positive,-5,1,0.581335713981659,CEM main
+vader_positive,-4,1,0.566943376421631,CEM main
+vader_positive,-3,1,0.524954889651712,CEM main
+vader_positive,-2,1,0.564473067450363,CEM main
+vader_positive,-1,1,0.547802512418253,CEM main
+vader_positive,1,1,0.579224715434049,CEM main
+vader_positive,2,1,0.568618194573588,CEM main
+vader_positive,3,1,0.529858404227078,CEM main
+vader_positive,4,1,0.561760290565748,CEM main
+vader_positive,5,1,0.537186817149749,CEM main
+vader_positive,6,1,0.567090185649926,CEM main
+vader_positive,7,1,0.524581103147406,CEM main
+vader_positive,8,1,0.552816000973853,CEM main
+vader_positive,9,1,0.577361245763278,CEM main
+vader_positive,10,1,0.5599103821549,CEM main
+vader_positive,11,1,0.502779972142768,CEM main
+vader_positive,12,1,0.561090498674673,CEM main
+vader_positive,13,1,0.538236350311871,CEM main
+vader_positive,14,1,0.549499282197063,CEM main
+vader_negative,-14,1,0.18234355461944,CEM main
+vader_negative,-13,1,0.182552523579921,CEM main
+vader_negative,-12,1,0.230846181427502,CEM main
+vader_negative,-11,1,0.218374017179066,CEM main
+vader_negative,-10,1,0.214184322118877,CEM main
+vader_negative,-9,1,0.199009128030744,CEM main
+vader_negative,-8,1,0.20197646282375,CEM main
+vader_negative,-7,1,0.201089404855344,CEM main
+vader_negative,-6,1,0.212997362524449,CEM main
+vader_negative,-5,1,0.200962159756539,CEM main
+vader_negative,-4,1,0.20982852860761,CEM main
+vader_negative,-3,1,0.208215497572769,CEM main
+vader_negative,-2,1,0.184050060076514,CEM main
+vader_negative,-1,1,0.203676709477282,CEM main
+vader_negative,1,1,0.195069605683622,CEM main
+vader_negative,2,1,0.209989549646208,CEM main
+vader_negative,3,1,0.208635653267599,CEM main
+vader_negative,4,1,0.209830363019974,CEM main
+vader_negative,5,1,0.201478691385219,CEM main
+vader_negative,6,1,0.191253922061862,CEM main
+vader_negative,7,1,0.212896798824991,CEM main
+vader_negative,8,1,0.202750049313184,CEM main
+vader_negative,9,1,0.19159362271457,CEM main
+vader_negative,10,1,0.180174014474659,CEM main
+vader_negative,11,1,0.242080410266885,CEM main
+vader_negative,12,1,0.192190769080103,CEM main
+vader_negative,13,1,0.20150334542902,CEM main
+vader_negative,14,1,0.197717146486946,CEM main

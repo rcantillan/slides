@@ -1,0 +1,146 @@
+<!doctype html><meta charset="utf-8"><title>comprobaciones/policy_revision.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>comprobaciones/policy_revision.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Sensibilidad: concentración de actividad previa</span>
+<span id="L2"><a href="#L2">   2</a> # Se ejecuta desde el script principal; usa los datos preparados en los pasos anteriores.</span>
+<span id="L3"><a href="#L3">   3</a> </span>
+<span id="L4"><a href="#L4">   4</a> # Activity revision: all 26 prior weeks as the comparison, with fixed prior concentration.</span>
+<span id="L5"><a href="#L5">   5</a> # Run with STATUS_LOSS_POLICY_REVISION_ONLY=1 after the expanded matching grid.</span>
+<span id="L6"><a href="#L6">   6</a> if (Sys.getenv(&quot;STATUS_LOSS_POLICY_REVISION_ONLY&quot;) == &quot;1&quot;) {</span>
+<span id="L7"><a href="#L7">   7</a>   library(data.table)</span>
+<span id="L8"><a href="#L8">   8</a>   setDTthreads(1)</span>
+<span id="L9"><a href="#L9">   9</a>   run_dir &lt;- &quot;text_analysis/outputs/reviewed/policy_revision&quot;</span>
+<span id="L10"><a href="#L10">  10</a>   output &lt;- Sys.getenv(&quot;STATUS_LOSS_POLICY_OUTPUT_DIR&quot;, run_dir)</span>
+<span id="L11"><a href="#L11">  11</a>   dir.create(output, recursive = TRUE, showWarnings = FALSE)</span>
+<span id="L12"><a href="#L12">  12</a>   panel &lt;- readRDS(&quot;text_analysis/data/activity_panel.rds&quot;)</span>
+<span id="L13"><a href="#L13">  13</a>   frame &lt;- fread(&quot;text_analysis/data/matching_frame.csv&quot;)</span>
+<span id="L14"><a href="#L14">  14</a>   pre_weeks &lt;- -26L:-1L</span>
+<span id="L15"><a href="#L15">  15</a>   post_weeks &lt;- 1L:26L</span>
+<span id="L16"><a href="#L16">  16</a>   stopifnot(setequal(panel$t_week, c(pre_weeks, post_weeks)),</span>
+<span id="L17"><a href="#L17">  17</a>             !anyDuplicated(panel[, .(user_id, t_week)]))</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a>   # Herfindahl across weekly shares of the user&#x27;s cumulative pre-policy volume.</span>
+<span id="L20"><a href="#L20">  20</a>   # Inactive weeks add zero; HHI is assigned zero if cumulative volume is zero.</span>
+<span id="L21"><a href="#L21">  21</a>   history &lt;- panel[t_week %in% pre_weeks, .(</span>
+<span id="L22"><a href="#L22">  22</a>     prior_volume = sum(weekly_activity_volume),</span>
+<span id="L23"><a href="#L23">  23</a>     prior_hhi = sum((weekly_activity_volume / sum(weekly_activity_volume))^2)</span>
+<span id="L24"><a href="#L24">  24</a>   ), by = user_id]</span>
+<span id="L25"><a href="#L25">  25</a>   panel &lt;- merge(panel, history, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span id="L26"><a href="#L26">  26</a>   panel[is.na(prior_volume), `:=`(prior_volume = 0, prior_hhi = 0)]</span>
+<span id="L27"><a href="#L27">  27</a>   stopifnot(all(panel[prior_volume &gt; 0, prior_hhi] %between% c(1/26, 1)),</span>
+<span id="L28"><a href="#L28">  28</a>             all(panel[prior_volume == 0, prior_hhi] == 0))</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a>   # Sample-level summaries count each user once.</span>
+<span id="L31"><a href="#L31">  31</a>   hhi_summary &lt;- unique(panel[, .(user_id, treated, prior_hhi, prior_volume)])[, .(</span>
+<span id="L32"><a href="#L32">  32</a>     users = .N, no_prior_volume = sum(prior_volume == 0),</span>
+<span id="L33"><a href="#L33">  33</a>     median_hhi = median(prior_hhi), p25_hhi = quantile(prior_hhi, .25),</span>
+<span id="L34"><a href="#L34">  34</a>     p75_hhi = quantile(prior_hhi, .75)), by = treated]</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a>   # Use the repeated-cross-section outcome-regression estimator used by att_gt.</span>
+<span id="L37"><a href="#L37">  37</a>   # Give each observed week equal weight within its treatment group and period.</span>
+<span id="L38"><a href="#L38">  38</a>   estimate_two_periods &lt;- function(z, outcome, adjust_hhi) {</span>
+<span id="L39"><a href="#L39">  39</a>     z[, case_weight := weight / sum(weight), by = .(treated, t_week)]</span>
+<span id="L40"><a href="#L40">  40</a>     z[, case_weight := case_weight / uniqueN(t_week), by = .(treated, post)]</span>
+<span id="L41"><a href="#L41">  41</a>     x &lt;- if (adjust_hhi) cbind(intercept = 1, prior_hhi = z$prior_hhi) else NULL</span>
+<span id="L42"><a href="#L42">  42</a>     fit &lt;- DRDID::reg_did_rc(y = z[[outcome]], post = z$post, D = z$treated,</span>
+<span id="L43"><a href="#L43">  43</a>                            covariates = x, i.weights = z$case_weight, inffunc = TRUE)</span>
+<span id="L44"><a href="#L44">  44</a>     # Sum influence contributions by the original user to account for repeated rows.</span>
+<span id="L45"><a href="#L45">  45</a>     grouped &lt;- z[, .(score = sum(fit$att.inf.func[.I]) / nrow(z)), by = user_id]</span>
+<span id="L46"><a href="#L46">  46</a>     se &lt;- sqrt(sum(grouped$score^2))</span>
+<span id="L47"><a href="#L47">  47</a>     stopifnot(is.finite(fit$ATT), is.finite(se), se &gt; 0)</span>
+<span id="L48"><a href="#L48">  48</a>     list(estimate = fit$ATT, std_error = se, scores = grouped)</span>
+<span id="L49"><a href="#L49">  49</a>   }</span>
+<span id="L50"><a href="#L50">  50</a>   normal_interval &lt;- function(z) {</span>
+<span id="L51"><a href="#L51">  51</a>     z[, `:=`(ci_low = estimate - qnorm(.975) * std_error,</span>
+<span id="L52"><a href="#L52">  52</a>              ci_high = estimate + qnorm(.975) * std_error)]</span>
+<span id="L53"><a href="#L53">  53</a>   }</span>
+<span id="L54"><a href="#L54">  54</a>   outcomes &lt;- c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;)</span>
+<span id="L55"><a href="#L55">  55</a>   activity_results &lt;- function(z, design_name, adjust, include_weekly) {</span>
+<span id="L56"><a href="#L56">  56</a>     z[, post := as.integer(t_week &gt; 0)]</span>
+<span id="L57"><a href="#L57">  57</a>     specification &lt;- if (adjust) &quot;Prior activity concentration&quot; else &quot;No activity adjustment&quot;</span>
+<span id="L58"><a href="#L58">  58</a>     avg &lt;- list()</span>
+<span id="L59"><a href="#L59">  59</a>     curves &lt;- list()</span>
+<span id="L60"><a href="#L60">  60</a>     for (outcome in outcomes) {</span>
+<span id="L61"><a href="#L61">  61</a>       pooled &lt;- estimate_two_periods(z, outcome, adjust)</span>
+<span id="L62"><a href="#L62">  62</a>       avg[[outcome]] &lt;- data.table(design = design_name, outcome = outcome,</span>
+<span id="L63"><a href="#L63">  63</a>         specification = specification, estimate = pooled$estimate, std_error = pooled$std_error,</span>
+<span id="L64"><a href="#L64">  64</a>         users = uniqueN(z$user_id), rows = nrow(z))</span>
+<span id="L65"><a href="#L65">  65</a>       if (!include_weekly) next</span>
+<span id="L66"><a href="#L66">  66</a>       ids &lt;- unique(z$user_id)</span>
+<span id="L67"><a href="#L67">  67</a>       influence &lt;- matrix(0, length(ids), length(post_weeks))</span>
+<span id="L68"><a href="#L68">  68</a>       est &lt;- numeric(length(post_weeks))</span>
+<span id="L69"><a href="#L69">  69</a>       for (t in post_weeks) {</span>
+<span id="L70"><a href="#L70">  70</a>         fit &lt;- estimate_two_periods(z[t_week &lt; 0 | t_week == t], outcome, adjust)</span>
+<span id="L71"><a href="#L71">  71</a>         est[t] &lt;- fit$estimate</span>
+<span id="L72"><a href="#L72">  72</a>         influence[match(fit$scores$user_id, ids), t] &lt;- fit$scores$score</span>
+<span id="L73"><a href="#L73">  73</a>       }</span>
+<span id="L74"><a href="#L74">  74</a>       # Conditional Gaussian multiplier simulation from the user-cluster score covariance.</span>
+<span id="L75"><a href="#L75">  75</a>       covariance &lt;- crossprod(influence)</span>
+<span id="L76"><a href="#L76">  76</a>       se &lt;- sqrt(diag(covariance))</span>
+<span id="L77"><a href="#L77">  77</a>       eig &lt;- eigen(covariance, symmetric = TRUE)</span>
+<span id="L78"><a href="#L78">  78</a>       basis &lt;- sweep(eig$vectors, 2L, sqrt(pmax(eig$values, 0)), &quot;*&quot;)</span>
+<span id="L79"><a href="#L79">  79</a>       set.seed(20261125L)</span>
+<span id="L80"><a href="#L80">  80</a>       draws &lt;- matrix(rnorm(1000L * length(post_weeks)), nrow = 1000L) %*% t(basis)</span>
+<span id="L81"><a href="#L81">  81</a>       critical &lt;- unname(quantile(apply(abs(sweep(draws, 2L, se, &quot;/&quot;)), 1L, max), .95))</span>
+<span id="L82"><a href="#L82">  82</a>       curves[[outcome]] &lt;- data.table(design = design_name, outcome = outcome, t_week = post_weeks,</span>
+<span id="L83"><a href="#L83">  83</a>         specification = specification, estimate = est, std_error = se,</span>
+<span id="L84"><a href="#L84">  84</a>         ci_low = est - critical * se, ci_high = est + critical * se)</span>
+<span id="L85"><a href="#L85">  85</a>     }</span>
+<span id="L86"><a href="#L86">  86</a>     list(average = normal_interval(rbindlist(avg)), weekly = rbindlist(curves))</span>
+<span id="L87"><a href="#L87">  87</a>   }</span>
+<span id="L88"><a href="#L88">  88</a> </span>
+<span id="L89"><a href="#L89">  89</a>   panel[, weight := 1]</span>
+<span id="L90"><a href="#L90">  90</a>   if (Sys.getenv(&quot;STATUS_LOSS_POLICY_MATCHED_ONLY&quot;) != &quot;1&quot;) {</span>
+<span id="L91"><a href="#L91">  91</a>     no_match &lt;- list(activity_results(copy(panel), &quot;Unmatched&quot;, FALSE, TRUE),</span>
+<span id="L92"><a href="#L92">  92</a>                      activity_results(copy(panel), &quot;Unmatched&quot;, TRUE, TRUE))</span>
+<span id="L93"><a href="#L93">  93</a>     fwrite(rbindlist(lapply(no_match, &quot;[[&quot;, &quot;average&quot;)), file.path(output, &quot;unmatched_average.csv&quot;))</span>
+<span id="L94"><a href="#L94">  94</a>     fwrite(rbindlist(lapply(no_match, &quot;[[&quot;, &quot;weekly&quot;)), file.path(output, &quot;unmatched_weekly.csv&quot;))</span>
+<span id="L95"><a href="#L95">  95</a>     fwrite(hhi_summary, file.path(output, &quot;hhi_summary.csv&quot;))</span>
+<span id="L96"><a href="#L96">  96</a>   }</span>
+<span id="L97"><a href="#L97">  97</a>   if (Sys.getenv(&quot;STATUS_LOSS_POLICY_UNMATCHED_ONLY&quot;) == &quot;1&quot;) quit(save = &quot;no&quot;)</span>
+<span id="L98"><a href="#L98">  98</a> </span>
+<span id="L99"><a href="#L99">  99</a>   grid &lt;- fread(file.path(run_dir, &quot;grid_weights.csv&quot;), colClasses = c(design = &quot;character&quot;))</span>
+<span id="L100"><a href="#L100"> 100</a>   saved &lt;- fread(&quot;text_analysis/data/matching_designs.csv&quot;)</span>
+<span id="L101"><a href="#L101"> 101</a>   weights &lt;- rbindlist(list(grid, saved[design %in% c(&quot;CEM main&quot;, &quot;CEM empirical volume&quot;)]), use.names = TRUE)</span>
+<span id="L102"><a href="#L102"> 102</a>   matched &lt;- list()</span>
+<span id="L103"><a href="#L103"> 103</a>   sample_sizes &lt;- list()</span>
+<span id="L104"><a href="#L104"> 104</a>   covariate_means &lt;- list()</span>
+<span id="L105"><a href="#L105"> 105</a>   comment_changes &lt;- list()</span>
+<span id="L106"><a href="#L106"> 106</a>   main_caliper &lt;- &quot;0.30&quot;</span>
+<span id="L107"><a href="#L107"> 107</a>   # Join concentration to each eligible user for balance diagnostics only.</span>
+<span id="L108"><a href="#L108"> 108</a>   frame[history, on = &quot;user_id&quot;, prior_hhi := i.prior_hhi]</span>
+<span id="L109"><a href="#L109"> 109</a>   frame[is.na(prior_hhi), prior_hhi := 0]</span>
+<span id="L110"><a href="#L110"> 110</a>   measured &lt;- c(&quot;pre_comments&quot;, &quot;n_answers_pre&quot;, &quot;reputation_pre&quot;, &quot;tenure&quot;, &quot;prior_hhi&quot;)</span>
+<span id="L111"><a href="#L111"> 111</a>   covariate_scale &lt;- data.table(</span>
+<span id="L112"><a href="#L112"> 112</a>     covariate = measured,</span>
+<span id="L113"><a href="#L113"> 113</a>     pooled_pre_sd = vapply(measured, function(v) {</span>
+<span id="L114"><a href="#L114"> 114</a>       sqrt(mean(frame[, var(get(v)), by = treated]$V1))</span>
+<span id="L115"><a href="#L115"> 115</a>     }, numeric(1))</span>
+<span id="L116"><a href="#L116"> 116</a>   )</span>
+<span id="L117"><a href="#L117"> 117</a>   eligible_means &lt;- melt(frame[, lapply(.SD, mean), by = treated, .SDcols = measured],</span>
+<span id="L118"><a href="#L118"> 118</a>                          id.vars = &quot;treated&quot;, variable.name = &quot;covariate&quot;)</span>
+<span id="L119"><a href="#L119"> 119</a>   eligible_means[, design := &quot;Unmatched&quot;]</span>
+<span id="L120"><a href="#L120"> 120</a>   covariate_means[[&quot;Unmatched&quot;]] &lt;- eligible_means</span>
+<span id="L121"><a href="#L121"> 121</a>   for (name in unique(weights$design)) {</span>
+<span id="L122"><a href="#L122"> 122</a>     chosen &lt;- weights[design == name, .(user_id, weight)]</span>
+<span id="L123"><a href="#L123"> 123</a>     z &lt;- merge(panel[, !&quot;weight&quot;], chosen, by = &quot;user_id&quot;)</span>
+<span id="L124"><a href="#L124"> 124</a>     primary_comparison &lt;- name %in% c(main_caliper, &quot;CEM main&quot;, &quot;CEM empirical volume&quot;)</span>
+<span id="L125"><a href="#L125"> 125</a>     matched[[name]] &lt;- activity_results(z, name, FALSE, primary_comparison)</span>
+<span id="L126"><a href="#L126"> 126</a>     if (primary_comparison) {</span>
+<span id="L127"><a href="#L127"> 127</a>       weekly_comments &lt;- z[, .(mean_comments = weighted.mean(c_log, weight)), by = .(treated, t_week)]</span>
+<span id="L128"><a href="#L128"> 128</a>       comment_changes[[name]] &lt;- weekly_comments[, .(</span>
+<span id="L129"><a href="#L129"> 129</a>         change = mean(mean_comments[t_week %in% post_weeks]) -</span>
+<span id="L130"><a href="#L130"> 130</a>           mean(mean_comments[t_week %in% pre_weeks])</span>
+<span id="L131"><a href="#L131"> 131</a>       ), by = treated][, design := name]</span>
+<span id="L132"><a href="#L132"> 132</a>     }</span>
+<span id="L133"><a href="#L133"> 133</a>     sample_sizes[[name]] &lt;- merge(frame[chosen, on = &quot;user_id&quot;][, .(retained = .N), by = treated],</span>
+<span id="L134"><a href="#L134"> 134</a>       z[, .(users_with_activity = uniqueN(user_id), weekly_records = .N), by = treated], by = &quot;treated&quot;)[, design := name]</span>
+<span id="L135"><a href="#L135"> 135</a>     covariate_means[[name]] &lt;- melt(frame[chosen, on = &quot;user_id&quot;][,</span>
+<span id="L136"><a href="#L136"> 136</a>       lapply(.SD, weighted.mean, w = weight), by = treated, .SDcols = measured],</span>
+<span id="L137"><a href="#L137"> 137</a>       id.vars = &quot;treated&quot;, variable.name = &quot;covariate&quot;)[, design := name]</span>
+<span id="L138"><a href="#L138"> 138</a>     message(&quot;Estimated &quot;, name)</span>
+<span id="L139"><a href="#L139"> 139</a>   }</span>
+<span id="L140"><a href="#L140"> 140</a>   fwrite(rbindlist(lapply(matched, &quot;[[&quot;, &quot;average&quot;)), file.path(output, &quot;matched_average.csv&quot;))</span>
+<span id="L141"><a href="#L141"> 141</a>   fwrite(rbindlist(lapply(matched, &quot;[[&quot;, &quot;weekly&quot;)), file.path(output, &quot;matched_weekly.csv&quot;))</span>
+<span id="L142"><a href="#L142"> 142</a>   fwrite(rbindlist(sample_sizes), file.path(output, &quot;sample_sizes.csv&quot;))</span>
+<span id="L143"><a href="#L143"> 143</a>   fwrite(rbindlist(covariate_means), file.path(output, &quot;covariate_means.csv&quot;))</span>
+<span id="L144"><a href="#L144"> 144</a>   fwrite(covariate_scale, file.path(output, &quot;covariate_scale.csv&quot;))</span>
+<span id="L145"><a href="#L145"> 145</a>   fwrite(rbindlist(comment_changes), file.path(output, &quot;comment_changes.csv&quot;))</span>
+<span id="L146"><a href="#L146"> 146</a> }</span></pre>

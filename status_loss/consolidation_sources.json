@@ -1,6 +1,6 @@
 {
   "built_utc": "2026-11-24T04:09:43.262063+00:00",
-  "slides": 131,
+  "slides": 132,
   "chapter_order": [
     "Activity",
     "PSM without control reuse",
@@ -34,14 +34,14 @@
     }
   },
   "traceability": {
-    "annotated_slides": 131,
+    "annotated_slides": 132,
     "method_slides": 24,
     "mapped_matching_models": 246,
     "source_files": {
       "text_analysis/code/01_treatment.R": "4cd64d3c78742b3ade38a78f95efa0872271a35839ad85ed8e36f03aef533074",
       "text_analysis/code/05_matching.R": "8228aea6114eed44bcc887a22e066d753ce83492b4e28b707ffee9ad3bf9ab41",
       "text_analysis/code/03_build_activity_panel.R": "b38b1c7b1cb0e2cb88d3e7d88780cb1185b9e1d5b9349f43f6e48028bf098467",
-      "text_analysis/code/14_presentation_outputs.R": "fe8781b76cd4dbd9940e9ce806725ccbb524b08269400b8bda33c05942dec3d8",
+      "text_analysis/code/14_presentation_outputs.R": "d4fced46d1001ba4fae38dadb25729b73b81b2ca493b2452b18049ebd25c30fe",
       "text_analysis/code/02_build_dataset.R": "49a18727b05e731300d11d296d586ceba258af1b6c49c5f1c658e394d2dea4b3",
       "text_analysis/code/11_text_models.R": "02a135376ae149aaaa1972a12a97c02db6aad09d84f34211b41d3a55b6c85b50",
       "text_analysis/code/06_activity_models.R": "0ce26df6896632fa6963cb4462f86ea88717d6e5e26651799d81b80fafa067b8",
@@ -93,7 +93,7 @@
     "text_analysis/presentation/merge_caliper_extension.R": "ae32b389a364246acaf374badc9167a350332decb95bef180e79c67983ec6eac",
     "text_analysis/presentation/plain_language.py": "c8271f526e275a9cf9e49a2f0ca916dcbb02d2e347426ca2ea91ddea319788a4",
     "text_analysis/presentation/plain_plot_labels.R": "677fcda603a3f4423cfc29eba70bd328867b0fddcba4e486870359c6f199cc9e",
-    "text_analysis/presentation/refresh_saved_figure_labels.R": "f4710be06cc9edbc763f6a8aaf256302adfc029c309e34cce5defa9b2d0b09c2",
+    "text_analysis/presentation/refresh_saved_figure_labels.R": "64a4cc79c919ec0451213900775e3791ec6d4eaca1585de646de2171045cd49d",
     "text_analysis/presentation/consolidate_current_cem.R": "e878bded11eac732870f336b7d72d7a5f8254b1f069396e600c4d8c04de6401f",
     "text_analysis/presentation/build_current_cem_figures.R": "292f7f2e398ac1ff8e327b15d0be5d1d316713b950f625ed2dc08a0c053d107c",
     "text_analysis/presentation/styles.css": "6176d145e5ab38748349ad706fa8982a8a1a55658ddbadeca72a575f7f5d34b3",
@@ -176,7 +176,7 @@
     "text_analysis/presentation/data/policy_revision_comment_changes.csv": "493ec718fb180e2d70dd85c02924fee44d78e8d18b66e2e2bc6887bb6b70d686",
     "text_analysis/presentation/build_cem_balance_with_herfindahl.R": "2bd09be46ac21cbac7de6f1095defc45413aadbc177f25c6645887b7b3894189",
     "text_analysis/code/07_weekly_shift_grid.R": "0704d8a53886a22f5a1d5623a9e93e7ca9009d86b8d6ffcae4f333e305628af9",
-    "text_analysis/presentation/build_lundberg_shift_grid.R": "f6e1d013e581bacfa3cd06465b8b7355ec66490459f0af9397e1988d426a60aa",
+    "text_analysis/presentation/build_lundberg_shift_grid.R": "68843ef58eb7bf3feab86e2615dfdcca1fb3ccb2ce98dde14ecad0f378a6e41f",
     "text_analysis/presentation/data/full26_shift_weekly_grid.csv": "850a909eede5f43633f080d908e6d35dcaf9ea81a98207c219353b693975dfe6",
     "text_analysis/outputs/reviewed/continuous_weekly_shifts/weekly_validation.csv": "657b3be63de060a4abac7b410d9a5452d9dd8c84186bfeff6443d7da1e3f435c",
     "text_analysis/code/07_continuous_shared_history.R": "1d647708039df0bba1cfdb6077c1a18448263b88f239d521433a031f46369f62",
@@ -188,8 +188,8 @@
     "text_analysis/presentation/data/policy_revision_raw_weekly_comments.csv": "a63e4d2b09bf424f1ea8e504e25044aad8009b2369332888f513cf66bdd00464",
     "text_analysis/presentation/data/original_twfe_weekly.csv": "a6e2a4ccd4db22a3ed23477a6e52adf817393499092a712f8985c4fac218c070",
     "text_analysis/presentation/data/original_twfe_average.csv": "8a32ceb04549543f0e9ffe7b67240361d6bcbe5ca7c066d070f1298cd92de350",
-    "text_analysis/presentation/slides.qmd": "ddc8f542f6dce4abf470321a2340327a269174f32188bb84de7eeab6ba9b47ec",
-    "text_analysis/presentation/data/analysis_traceability.json": "fb1e058ec14be8c635b6d56baa513e4014e44b629792aca59b6fb53bf1f61630",
+    "text_analysis/presentation/slides.qmd": "a9476686c0d00655beaa0611d1752e777458ce27944bb54c32f8df81e328c53a",
+    "text_analysis/presentation/data/analysis_traceability.json": "72e49b86febf8058caa8e1b39b8ddfa22a5681b2f0dbacda8872c7e46d62b2aa",
     "text_analysis/presentation/analysis_code/index.html": "8ea286fefc4b0afb0f49b50b0dae49e1cae65da82c628e4aa85ba5eac57d316b",
     "text_analysis/presentation/data/psm_twfe_weekly.csv": "8fa5aa7854338fee6364a6e02ed701966978a9b246d65f0cfc476d49d8b48222",
     "text_analysis/presentation/build_cem_prior_distributions.R": "592cce77ce4f4b36d248edabe7fed094d4b43056d9176a65b25eb998c3fc53fd",
@@ -220,9 +220,9 @@
     "text_analysis/code/06_matching_attgt.R": "faa9f479832d0e2c17c88d663ea0955ba1c4b77a11a561c51814102136aea90e",
     "text_analysis/presentation/data/matching_attgt_average.csv": "9de4decc8d9faf63889c5ffb2b6ce221490fb0b7b7c6bd6b720bace4afeb77e8",
     "text_analysis/presentation/data/matching_attgt_weekly.csv": "8a81ba5b51a8dc8322a06e63c8dffb7980d2dde5b082ffbf163f7785c02acffc",
-    "text_analysis/presentation/data/summary_slide_index.json": "a2fa7dd3bef9bc4bd538aec7e15b988583c75e6ac25871a0e12c635d1cf38870",
+    "text_analysis/presentation/data/summary_slide_index.json": "82c03c047115fc47ee8dd2b6e382d7a19a8e8db1f53f812fba05cf2d602610e1",
     "text_analysis/code/07_continuous_dose_audit.R": "98bf544694ab8db54ccac32f19ffe006c4b6515a8a1d0d512f4ec7a495e120bc",
-    "text_analysis/presentation/build_continuous_dose_audit_figures.R": "ff4ef01c113c3a11339e62904a8c1a088940487536a1b954535e39d1324730f9",
+    "text_analysis/presentation/build_continuous_dose_audit_figures.R": "bb8ff8f5586e63c8f8300848f93cb27832cfeb7050f6ba22edac0a470603fc2d",
     "text_analysis/presentation/guion_contenido_actual_es.py": "047ceb58b02ecc23f917019061210e1384a28d415db3a2016da89d6d298406be",
     "text_analysis/presentation/data/continuous_dose_quantiles.csv": "781bc3b703cde1e018638a9be5b74305f06d97018ad5d45a853bbe8f25d1b78a",
     "text_analysis/presentation/data/continuous_dose_binary_bridge.csv": "4e847a86c4c14999de8eabe046132bb13d980be0d01897bc8b208a81808ad6be",
@@ -231,7 +231,8 @@
     "text_analysis/presentation/data/continuous_dose_source_audit.csv": "ab47844ad652ba857834da327077d9e4ce8b3468f8f0b9c32774e77e1511af46",
     "text_analysis/presentation/data/continuous_dose_observed_answers.csv": "b2d0e6007424584a7eaa186bbaba7672452914be1cdc2928f9261191dc62071a",
     "text_analysis/presentation/data/continuous_dose_timing_sensitivity.csv": "1a0ad2bc70ee94546070b86ad8498e50d33365af09f1c446c8e98d78f69f6735",
-    "text_analysis/presentation/data/continuous_dose_sample_audit.csv": "f20e7a3d131adafad0fbc99a87f871f113bc7872e5ff79f775429d2c85a7d7f9"
+    "text_analysis/presentation/data/continuous_dose_sample_audit.csv": "f20e7a3d131adafad0fbc99a87f871f113bc7872e5ff79f775429d2c85a7d7f9",
+    "text_analysis/presentation/data/shared_history_less_loss_average.csv": "7ce733f5d2ba4971cfb5776f7c9a57319361842533e527737fe05e93d11fb10e"
   },
   "figures": {
     "figures/cem_balance_with_herfindahl.png": "56775e19149da14a5b3c966d501f971512f81a9215415defa6c4f9440fa2ce61",
@@ -239,21 +240,21 @@
     "figures/consolidated_cck_average.png": "2691e440d6028eeed41109861d2afb7de118b1875f84f2c38eb00d4180d7499f",
     "figures/consolidated_cck_group_changes.png": "514c6a81e1f04ea6eb62034e8ced53c549233eb60fb9ee1afecdaaede6418f3c",
     "figures/consolidated_cem_versions.png": "5ff4eae648cb7346b4df9a64025c6b21dd908cb50eadf5265a74f53309b692a5",
-    "figures/full26_cck_level.png": "ea115219b48daf20a0901cd55cd8f77fa9b2ab830f06da190dcf9b1715c8e770",
-    "figures/full26_cck_slope.png": "e68209443f1f9a958b2f0bdb1ce9753de73634209a5b6c7aa5d6391cd99a727f",
+    "figures/full26_cck_level.png": "17650fceaf2d9923e840daf64e9a015145f54522899a0cffbbb6c3be320140ad",
+    "figures/full26_cck_slope.png": "c1c8cbf74c032b6d45f002a99c962a6a18fa961e7b17cc0814c98b3570c07428",
     "figures/full26_descriptive_cem_a.png": "dfcdb6fee656a44d09678a15de8e0d6be392acd0b9f6b5859da0c55a97cec96a",
     "figures/full26_descriptive_cem_aa.png": "e9887fbaecee31efa3a5d977894703915163306e82b602772fcd919b8ff25508",
     "figures/full26_descriptive_cem_c.png": "c62a4c451757f066577a529f68043897ea258f62b3bfa406ce4d1497c4834a77",
     "figures/full26_shift_gam_15.png": "bdb09f8c72b5f4ab9a05db01695ce2effd7f95b6c22288b88b22debe16391040",
     "figures/full26_shift_gam_20.png": "bdf21e39ae114283087ea35c1cfd6a98a3727b9d16ade90017bc8751db6dac29",
     "figures/full26_shift_gam_25.png": "eb9559e104f4acc7b8bddf1f0fe50502febfd1354a7edb11e975a3a331bb12d5",
-    "figures/lundberg_average_grid.png": "42d5989ff6ccab4d1068a0c50ade2cf3eafe40d8de0ad8f3239ab97502465789",
-    "figures/lundberg_compare_callaway.png": "a20673b76825ad8524533e891c31db9e3c3a528e80c2cc5e432b537dfde8093c",
-    "figures/lundberg_model_grid.png": "5f1174e12e504a974a952ca37a2dbe08b44269d06aac64d2a68e2d223da18e45",
-    "figures/lundberg_support_grid.png": "b8aa2f7397b43942d850303491f31cb8272cd3fa059f8658bcb342860db52f85",
-    "figures/lundberg_weekly_accepted_answers.png": "e24ea91213fb5c2d3fcb1d8ac8365b5a27b5106fdae40f17fef220d7a5251552",
-    "figures/lundberg_weekly_answers.png": "cccea933e13f625fdccedd17ad8caa8af1d6e82b267875eca53822ff0cb6efff",
-    "figures/lundberg_weekly_comments.png": "358ed2b268cc0a75b71e5d48a7681adcf579872ec26eec9c7dfbc21265f660af",
+    "figures/lundberg_average_grid.png": "63131e6c279b24cb65f7a1bf480bf5d0eb8a7832e1cd4c572719d00b055cbbb3",
+    "figures/lundberg_compare_callaway.png": "409a0bd0176b41fa25ff018ef9525cd9d03bf9dd0317dc283cccbd9e4c0fa3b7",
+    "figures/lundberg_model_grid.png": "e6a57c291485ed84b495301e84b83a438f0afe9c0ef89d09d3d643c6e67f95c2",
+    "figures/lundberg_support_grid.png": "5df816218fce028e1c5ec3c963bf7dd3c67c90919c6397de203bda8c0dde1a6a",
+    "figures/lundberg_weekly_accepted_answers.png": "444bb8c3b306a01b18e2be7f94fac903cb25e58f230ee1caf3e8ac43d4c0b603",
+    "figures/lundberg_weekly_answers.png": "c75a48e592ca31de143a7ee8c33d313e6e7108b05d579637d46640b4e436b97e",
+    "figures/lundberg_weekly_comments.png": "54f0973f4d02c5072c0938961d6b421a713fdd381f3b10319cf8df0ec3a73c9f",
     "figures/original_descriptives.png": "ac5b08cd9c64615908f6564b5d3986b964f575f835de4a325368fcc25c905db4",
     "figures/policy_revision_cem_a_log.png": "0f92e06e009ecb3ad00e04c596b38729de3cc27afb0ce2764b2d3941d1a61910",
     "figures/policy_revision_cem_aa_log.png": "3153802ab3c24b1219b0e2d4449e360c4b296134bd4ad91acb6d0ec9373b5333",
@@ -276,10 +277,11 @@
     "figures/lundberg_both_models_25.png": "3b9ae5df6f7aa26c2c738234361c739ae54692bfb91ce18e47e2a39db2f38b97",
     "figures/lundberg_both_models_20.png": "b5eed3fd5358824b1e536680499aa7f3caf365eb6080f2b7b274317bc2933fd5",
     "figures/lundberg_both_models_15.png": "43b19f5e5ff292eb9232fe1283b8b729ad593f4798f293607b56290b6768bf71",
-    "figures/lundberg_model_intuition_15.png": "2c1cb97380a7f7ff69a63460cae37355180e14e1195ac593e40bef512da06b3a",
+    "figures/lundberg_model_intuition_15.png": "057dc281928089e551dabc92fb5781510cde25739f166653766f80302f5c3b69",
     "figures/cem_prior_distributions.png": "737ace6e5d5bb79f4232c083cc5146283ddf8352a862ecdc48cb7aad6817b632",
-    "figures/continuous_dose_observed_answers.png": "628847d151845239b072cb35971247065d45fbeb8048481eeef60ca4efe54478",
-    "figures/continuous_dose_distribution.png": "8746014b9109825bc31f751a23982d836916241132d794eedbbefa91af592136"
+    "figures/continuous_dose_observed_answers.png": "4c00f3e41fc71d0dce3353b0527db36de242bb6756416df6e1ba67bde5dbd137",
+    "figures/continuous_dose_distribution.png": "88332e6f3bf629338e6f52a5f0f00a8f10351a6b961657a87671b5bd4fcc7952",
+    "figures/lundberg_loss_directions.png": "d8de74ffa275c4c78e70b47e5e0b7dbef68526906c8d8d7ec642d17ae49204a7"
   },
   "new_plot_slides": [
     {
@@ -631,8 +633,8 @@
     },
     {
       "slug": "continuous-dose-construction",
-      "title": "How we calculate relative reputation loss",
-      "title_es": "Cómo se calcula la pérdida relativa de reputación",
+      "title": "How we calculate relative reputation change",
+      "title_es": "Cómo se calcula el cambio relativo de reputación",
       "number": 48
     },
     {
@@ -751,20 +753,20 @@
     },
     {
       "slug": "rel-actividad",
-      "title": "Main estimate at +15 points of loss",
-      "title_es": "Comparación principal con +15 puntos",
+      "title": "Main estimate at −15 points of additional reputation change",
+      "title_es": "Cambio adicional de −15 puntos porcentuales",
       "number": 68
     },
     {
       "slug": "rel-sensibilidad-20",
-      "title": "Both models at +20 points of loss",
-      "title_es": "Los dos modelos con +20 puntos",
+      "title": "Both models at −20 points of additional reputation change",
+      "title_es": "Cambio adicional de −20 puntos porcentuales",
       "number": 69
     },
     {
       "slug": "rel-propio-25",
-      "title": "Both models at +25 points of loss",
-      "title_es": "Los dos modelos con +25 puntos",
+      "title": "Both models at −25 points of additional reputation change",
+      "title_es": "Cambio adicional de −25 puntos porcentuales",
       "number": 70
     },
     {
@@ -775,7 +777,7 @@
     },
     {
       "slug": "continuous-dose-timing",
-      "title": "Does the date convention change the +15 estimate?",
+      "title": "Does the date convention change the −15 estimate?",
       "title_es": "Sensibilidad a la fecha de corte",
       "number": 72
     },
@@ -794,19 +796,19 @@
     {
       "slug": "rel-weekly-answers",
       "title": "Weekly additional-loss estimates for answers",
-      "title_es": "Respuestas por semana con +15, +20 y +25 puntos",
+      "title_es": "Respuestas por semana con −15, −20 y −25 puntos",
       "number": 75
     },
     {
       "slug": "rel-weekly-accepted-answers",
       "title": "Weekly additional-loss estimates for accepted answers",
-      "title_es": "Respuestas aceptadas por semana con +15, +20 y +25 puntos",
+      "title_es": "Respuestas aceptadas por semana con −15, −20 y −25 puntos",
       "number": 76
     },
     {
       "slug": "rel-weekly-comments",
       "title": "Weekly additional-loss estimates for comments",
-      "title_es": "Comentarios por semana con +15, +20 y +25 puntos",
+      "title_es": "Comentarios por semana con −15, −20 y −25 puntos",
       "number": 77
     },
     {
@@ -1132,6 +1134,12 @@
       "title": "How quickly the estimated loss curve changes",
       "title_es": "Continuous DiD slope: stronger assumptions are needed",
       "number": 131
+    },
+    {
+      "slug": "continuous-less-loss",
+      "title": "What if the same user had lost less reputation?",
+      "title_es": "¿Qué habría pasado con una pérdida menor?",
+      "number": 132
     }
   ],
   "unmatched_prior_activity": {
@@ -1246,5 +1254,11 @@
     ],
     "raw_users_checked": 96659,
     "checks": "Independent reconstruction of numerator and denominator, common-support refits under alternate dose definitions, and answer contrast with changing sample and reference."
+  },
+  "continuous_reputation_scale": "The deck displays signed relative reputation change, −100 × rel_loss. Saved models and shift magnitudes use positive loss. The slope plot negates the saved per-percentage-point slope and reverses the interval bounds.",
+  "less_loss_sensitivity": {
+    "slide": "continuous-less-loss",
+    "status": "Supplemental comparison from observed loss toward less loss, with support evaluated at each destination dose.",
+    "data": "data/shared_history_less_loss_average.csv"
   }
 }

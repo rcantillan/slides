@@ -1,0 +1,73 @@
+outcome,model,adjustment,support,shift,users,mean_observed_loss,estimate
+answers,Nonlinear additive GAM,original,original,0.15,9066,0.289686224896533,-0.0163514422707129
+answers,Nonlinear additive GAM,original,original,0.2,5930,0.283961317506671,-0.0206677592446923
+answers,Nonlinear additive GAM,original,original,0.25,3522,0.244703822732652,-0.021256347345969
+answers,Nonlinear additive GAM,original,rebuilt,0.15,18438,0.266021397182398,-0.0180680959350407
+answers,Nonlinear additive GAM,original,rebuilt,0.2,15302,0.24360679503317,-0.0211696142423095
+answers,Nonlinear additive GAM,original,rebuilt,0.25,12333,0.223988661228984,-0.0236440358078406
+answers,Linear dose with interactions,original,original,0.15,9066,0.289686224896533,-0.0191391492151473
+answers,Linear dose with interactions,original,original,0.2,5930,0.283961317506671,-0.0254432181664883
+answers,Linear dose with interactions,original,original,0.25,3522,0.244703822732652,-0.0368487417219658
+answers,Linear dose with interactions,original,rebuilt,0.15,18438,0.266021397182398,-0.0146904601207674
+answers,Linear dose with interactions,original,rebuilt,0.2,15302,0.24360679503317,-0.0202721278812704
+answers,Linear dose with interactions,original,rebuilt,0.25,12333,0.223988661228984,-0.0256683219089897
+answers,Nonlinear additive GAM,shared,original,0.15,9066,0.289686224896533,0.0451780289241531
+answers,Nonlinear additive GAM,shared,original,0.2,5930,0.283961317506671,0.0604069933351652
+answers,Nonlinear additive GAM,shared,original,0.25,3522,0.244703822732652,0.0982534942208811
+answers,Nonlinear additive GAM,shared,rebuilt,0.15,18438,0.266021397182398,0.0318557319399328
+answers,Nonlinear additive GAM,shared,rebuilt,0.2,15302,0.24360679503317,0.0503538530981587
+answers,Nonlinear additive GAM,shared,rebuilt,0.25,12333,0.223988661228984,0.0746417996974081
+answers,Linear dose with interactions,shared,original,0.15,9066,0.289686224896533,0.0527459730593702
+answers,Linear dose with interactions,shared,original,0.2,5930,0.283961317506671,0.076422563332744
+answers,Linear dose with interactions,shared,original,0.25,3522,0.244703822732652,0.0964020614453793
+answers,Linear dose with interactions,shared,rebuilt,0.15,18438,0.266021397182398,0.011690092083644
+answers,Linear dose with interactions,shared,rebuilt,0.2,15302,0.24360679503317,0.00879095642661109
+answers,Linear dose with interactions,shared,rebuilt,0.25,12333,0.223988661228984,0.00272462948463351
+accepted_answers,Nonlinear additive GAM,original,original,0.15,9066,0.289686224896533,-0.00502632169613919
+accepted_answers,Nonlinear additive GAM,original,original,0.2,5930,0.283961317506671,-0.00670171919126755
+accepted_answers,Nonlinear additive GAM,original,original,0.25,3522,0.244703822732652,-0.00837713624520934
+accepted_answers,Nonlinear additive GAM,original,rebuilt,0.15,18438,0.266021397182398,-0.00502637510770228
+accepted_answers,Nonlinear additive GAM,original,rebuilt,0.2,15302,0.24360679503317,-0.00670180440194386
+accepted_answers,Nonlinear additive GAM,original,rebuilt,0.25,12333,0.223988661228984,-0.00837722111103891
+accepted_answers,Linear dose with interactions,original,original,0.15,9066,0.289686224896533,-0.00980095168852739
+accepted_answers,Linear dose with interactions,original,original,0.2,5930,0.283961317506671,-0.0117010632334673
+accepted_answers,Linear dose with interactions,original,original,0.25,3522,0.244703822732652,-0.016483872132846
+accepted_answers,Linear dose with interactions,original,rebuilt,0.15,18438,0.266021397182398,-0.0156391654667423
+accepted_answers,Linear dose with interactions,original,rebuilt,0.2,15302,0.24360679503317,-0.0224213861406751
+accepted_answers,Linear dose with interactions,original,rebuilt,0.25,12333,0.223988661228984,-0.0298459025860767
+accepted_answers,Nonlinear additive GAM,shared,original,0.15,9066,0.289686224896533,0.0169018750888827
+accepted_answers,Nonlinear additive GAM,shared,original,0.2,5930,0.283961317506671,0.0230319411106149
+accepted_answers,Nonlinear additive GAM,shared,original,0.25,3522,0.244703822732652,0.0355723631335383
+accepted_answers,Nonlinear additive GAM,shared,rebuilt,0.15,18438,0.266021397182398,0.012853129921815
+accepted_answers,Nonlinear additive GAM,shared,rebuilt,0.2,15302,0.24360679503317,0.0194502250213505
+accepted_answers,Nonlinear additive GAM,shared,rebuilt,0.25,12333,0.223988661228984,0.0280844041977311
+accepted_answers,Linear dose with interactions,shared,original,0.15,9066,0.289686224896533,0.0169889294784303
+accepted_answers,Linear dose with interactions,shared,original,0.2,5930,0.283961317506671,0.024563154551698
+accepted_answers,Linear dose with interactions,shared,original,0.25,3522,0.244703822732652,0.0307221073018024
+accepted_answers,Linear dose with interactions,shared,rebuilt,0.15,18438,0.266021397182398,0.00506530669510169
+accepted_answers,Linear dose with interactions,shared,rebuilt,0.2,15302,0.24360679503317,0.00488487041297898
+accepted_answers,Linear dose with interactions,shared,rebuilt,0.25,12333,0.223988661228984,0.00386770161870558
+comments,Nonlinear additive GAM,original,original,0.15,9066,0.289686224896533,0.00941351855544064
+comments,Nonlinear additive GAM,original,original,0.2,5930,0.283961317506671,0.0164564834535891
+comments,Nonlinear additive GAM,original,original,0.25,3522,0.244703822732652,0.0165431071529308
+comments,Nonlinear additive GAM,original,rebuilt,0.15,18438,0.266021397182398,0.0114597569099438
+comments,Nonlinear additive GAM,original,rebuilt,0.2,15302,0.24360679503317,0.0146231282313853
+comments,Nonlinear additive GAM,original,rebuilt,0.25,12333,0.223988661228984,0.0186648423571571
+comments,Linear dose with interactions,original,original,0.15,9066,0.289686224896533,0.00530690958440557
+comments,Linear dose with interactions,original,original,0.2,5930,0.283961317506671,0.00892620764251973
+comments,Linear dose with interactions,original,original,0.25,3522,0.244703822732652,0.0155944089179361
+comments,Linear dose with interactions,original,rebuilt,0.15,18438,0.266021397182398,0.0113931530885823
+comments,Linear dose with interactions,original,rebuilt,0.2,15302,0.24360679503317,0.0166500614102914
+comments,Linear dose with interactions,original,rebuilt,0.25,12333,0.223988661228984,0.0236168744493873
+comments,Nonlinear additive GAM,shared,original,0.15,9066,0.289686224896533,0.00647565390879326
+comments,Nonlinear additive GAM,shared,original,0.2,5930,0.283961317506671,0.0122506215436478
+comments,Nonlinear additive GAM,shared,original,0.25,3522,0.244703822732652,0.00500372207830966
+comments,Nonlinear additive GAM,shared,rebuilt,0.15,18438,0.266021397182398,0.000161791067314701
+comments,Nonlinear additive GAM,shared,rebuilt,0.2,15302,0.24360679503317,-0.00136363138519636
+comments,Nonlinear additive GAM,shared,rebuilt,0.25,12333,0.223988661228984,-0.00321585541728301
+comments,Linear dose with interactions,shared,original,0.15,9066,0.289686224896533,-0.0406524565801812
+comments,Linear dose with interactions,shared,original,0.2,5930,0.283961317506671,-0.0520352461788236
+comments,Linear dose with interactions,shared,original,0.25,3522,0.244703822732652,-0.0616346289700045
+comments,Linear dose with interactions,shared,rebuilt,0.15,18438,0.266021397182398,-0.0549951562698359
+comments,Linear dose with interactions,shared,rebuilt,0.2,15302,0.24360679503317,-0.0762458419243242
+comments,Linear dose with interactions,shared,rebuilt,0.25,12333,0.223988661228984,-0.0990195140169954

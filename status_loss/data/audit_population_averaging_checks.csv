@@ -1,0 +1,4 @@
+check,max_abs_error
+User-week means weighted by comment counts reproduce corpus means,5.55111512312578e-16
+PSM/Mahalanobis weighted mean reproduces stored curves,6.66133814775094e-16
+CEM main weighted mean reproduces stored curves,3.5527136788005e-15

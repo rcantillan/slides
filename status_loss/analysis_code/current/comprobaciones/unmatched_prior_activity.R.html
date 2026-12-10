@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><title>comprobaciones/unmatched_prior_activity.R</title><style>body{font:16px monospace;padding:24px}span{display:block}a{color:#67767A}span:target{background:#fff3bd}</style><h1>comprobaciones/unmatched_prior_activity.R</h1><pre><span id="L1"><a href="#L1">   1</a> # Sensibilidad: controles de actividad previa</span>
+<span id="L2"><a href="#L2">   2</a> # Se ejecuta desde el script principal; usa los datos preparados en los pasos anteriores.</span>
+<span id="L3"><a href="#L3">   3</a> </span>
+<span id="L4"><a href="#L4">   4</a> # Initial DiD without matching, with fixed summaries of activity before the announcement.</span>
+<span id="L5"><a href="#L5">   5</a> # Run independently with STATUS_LOSS_PRIOR_ACTIVITY_ONLY=1.</span>
+<span id="L6"><a href="#L6">   6</a> if (Sys.getenv(&quot;STATUS_LOSS_POLICY_REVISION_ONLY&quot;) != &quot;1&quot; &amp;&amp; Sys.getenv(&quot;STATUS_LOSS_CEM_PRIMARY_ONLY&quot;) != &quot;1&quot; &amp;&amp;</span>
+<span id="L7"><a href="#L7">   7</a>     Sys.getenv(&quot;STATUS_LOSS_NEW_CALIPERS_ONLY&quot;) != &quot;1&quot;) {</span>
+<span id="L8"><a href="#L8">   8</a>   library(data.table)</span>
+<span id="L9"><a href="#L9">   9</a>   library(did)</span>
+<span id="L10"><a href="#L10">  10</a>   setDTthreads(1)</span>
+<span id="L11"><a href="#L11">  11</a>   root &lt;- normalizePath(&quot;.&quot;, mustWork = TRUE)</span>
+<span id="L12"><a href="#L12">  12</a>   panel_path &lt;- file.path(root, &quot;text_analysis/data/activity_panel.rds&quot;)</span>
+<span id="L13"><a href="#L13">  13</a>   prior_panel &lt;- readRDS(panel_path)</span>
+<span id="L14"><a href="#L14">  14</a>   pre_weeks &lt;- -26L:-1L</span>
+<span id="L15"><a href="#L15">  15</a>   stopifnot(setequal(unique(prior_panel[t_week &lt; 0, t_week]), pre_weeks),</span>
+<span id="L16"><a href="#L16">  16</a>             !anyDuplicated(prior_panel[, .(user_id, t_week)]))</span>
+<span id="L17"><a href="#L17">  17</a>   # Divide by calendar weeks, so weeks without recorded contributions contribute zero.</span>
+<span id="L18"><a href="#L18">  18</a>   # For users with shorter recorded tenure, this measures realized volume over the</span>
+<span id="L19"><a href="#L19">  19</a>   # common window, not contribution intensity per week since entry.</span>
+<span id="L20"><a href="#L20">  20</a>   prior_history &lt;- prior_panel[t_week %in% pre_weeks, .(</span>
+<span id="L21"><a href="#L21">  21</a>     prior_contributions_per_week = sum(weekly_activity_volume) / length(pre_weeks),</span>
+<span id="L22"><a href="#L22">  22</a>     prior_active_days_per_week = sum(days_all) / length(pre_weeks)</span>
+<span id="L23"><a href="#L23">  23</a>   ), by = user_id]</span>
+<span id="L24"><a href="#L24">  24</a>   prior_panel &lt;- merge(prior_panel, prior_history, by = &quot;user_id&quot;, all.x = TRUE)</span>
+<span id="L25"><a href="#L25">  25</a>   prior_panel[is.na(prior_contributions_per_week), prior_contributions_per_week := 0]</span>
+<span id="L26"><a href="#L26">  26</a>   prior_panel[is.na(prior_active_days_per_week), prior_active_days_per_week := 0]</span>
+<span id="L27"><a href="#L27">  27</a>   stopifnot(all(prior_panel$prior_active_days_per_week %between% c(0, 7)),</span>
+<span id="L28"><a href="#L28">  28</a>             all(prior_panel$prior_contributions_per_week &gt;= prior_panel$prior_active_days_per_week))</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a>   prior_panel[, `:=`(observation_id = .I, user_cluster = user_id)]</span>
+<span id="L31"><a href="#L31">  31</a>   prior_formulas &lt;- list(</span>
+<span id="L32"><a href="#L32">  32</a>     &quot;No prior activity adjustment&quot; = ~1,</span>
+<span id="L33"><a href="#L33">  33</a>     &quot;Prior contribution volume&quot; = ~prior_contributions_per_week,</span>
+<span id="L34"><a href="#L34">  34</a>     &quot;Prior volume and active days&quot; = ~prior_contributions_per_week + prior_active_days_per_week</span>
+<span id="L35"><a href="#L35">  35</a>   )</span>
+<span id="L36"><a href="#L36">  36</a>   prior_outcomes &lt;- c(&quot;a_log&quot;, &quot;aa_log&quot;, &quot;c_log&quot;)</span>
+<span id="L37"><a href="#L37">  37</a>   prior_draws &lt;- 1000L</span>
+<span id="L38"><a href="#L38">  38</a>   prior_jobs &lt;- CJ(outcome = prior_outcomes, specification = names(prior_formulas), sorted = FALSE)</span>
+<span id="L39"><a href="#L39">  39</a>   fit_prior_activity &lt;- function(i) {</span>
+<span id="L40"><a href="#L40">  40</a>     job &lt;- prior_jobs[i]</span>
+<span id="L41"><a href="#L41">  41</a>     set.seed(20261000L + i)</span>
+<span id="L42"><a href="#L42">  42</a>     fit &lt;- att_gt(</span>
+<span id="L43"><a href="#L43">  43</a>       yname = job$outcome, tname = &quot;t_week&quot;, idname = &quot;observation_id&quot;,</span>
+<span id="L44"><a href="#L44">  44</a>       gname = &quot;treated&quot;, data = prior_panel, panel = FALSE,</span>
+<span id="L45"><a href="#L45">  45</a>       clustervars = &quot;user_cluster&quot;, xformla = prior_formulas[[job$specification]],</span>
+<span id="L46"><a href="#L46">  46</a>       est_method = &quot;reg&quot;, control_group = &quot;nevertreated&quot;, anticipation = 0,</span>
+<span id="L47"><a href="#L47">  47</a>       base_period = &quot;varying&quot;, bstrap = TRUE, biters = prior_draws, cband = TRUE</span>
+<span id="L48"><a href="#L48">  48</a>     )</span>
+<span id="L49"><a href="#L49">  49</a>     average &lt;- aggte(fit, type = &quot;simple&quot;, na.rm = FALSE)</span>
+<span id="L50"><a href="#L50">  50</a>     dynamic &lt;- aggte(fit, type = &quot;dynamic&quot;, na.rm = FALSE)</span>
+<span id="L51"><a href="#L51">  51</a>     stopifnot(length(dynamic$egt) == 51L, all(is.finite(dynamic$att.egt)),</span>
+<span id="L52"><a href="#L52">  52</a>               all(is.finite(dynamic$se.egt)), is.finite(dynamic$crit.val.egt),</span>
+<span id="L53"><a href="#L53">  53</a>               is.finite(average$overall.att), is.finite(average$overall.se))</span>
+<span id="L54"><a href="#L54">  54</a>     list(</span>
+<span id="L55"><a href="#L55">  55</a>       average = cbind(job, data.table(estimate = average$overall.att,</span>
+<span id="L56"><a href="#L56">  56</a>         std_error = average$overall.se, users = uniqueN(prior_panel$user_id),</span>
+<span id="L57"><a href="#L57">  57</a>         rows = nrow(prior_panel), draws = prior_draws)),</span>
+<span id="L58"><a href="#L58">  58</a>       weekly = cbind(job[rep(1L, length(dynamic$egt))], data.table(</span>
+<span id="L59"><a href="#L59">  59</a>         event_time = dynamic$egt, estimate = dynamic$att.egt,</span>
+<span id="L60"><a href="#L60">  60</a>         std_error = dynamic$se.egt, critical_value = dynamic$crit.val.egt))</span>
+<span id="L61"><a href="#L61">  61</a>     )</span>
+<span id="L62"><a href="#L62">  62</a>   }</span>
+<span id="L63"><a href="#L63">  63</a>   prior_fits &lt;- parallel::mclapply(seq_len(nrow(prior_jobs)), fit_prior_activity, mc.cores = 3L)</span>
+<span id="L64"><a href="#L64">  64</a>   stopifnot(all(vapply(prior_fits, is.list, logical(1))))</span>
+<span id="L65"><a href="#L65">  65</a>   prior_average &lt;- rbindlist(lapply(prior_fits, &quot;[[&quot;, &quot;average&quot;))</span>
+<span id="L66"><a href="#L66">  66</a>   prior_weekly &lt;- rbindlist(lapply(prior_fits, &quot;[[&quot;, &quot;weekly&quot;))</span>
+<span id="L67"><a href="#L67">  67</a>   prior_average[, `:=`(ci_low = estimate - 1.96 * std_error, ci_high = estimate + 1.96 * std_error)]</span>
+<span id="L68"><a href="#L68">  68</a>   prior_weekly[, `:=`(ci_low = estimate - critical_value * std_error,</span>
+<span id="L69"><a href="#L69">  69</a>                        ci_high = estimate + critical_value * std_error)]</span>
+<span id="L70"><a href="#L70">  70</a>   prior_diagnostics &lt;- unique(prior_panel[, .(user_id, treated, tenure,</span>
+<span id="L71"><a href="#L71">  71</a>       prior_contributions_per_week, prior_active_days_per_week)])[, .(</span>
+<span id="L72"><a href="#L72">  72</a>     users = .N,</span>
+<span id="L73"><a href="#L73">  73</a>     p25_tenure_weeks = quantile(tenure, .25),</span>
+<span id="L74"><a href="#L74">  74</a>     median_tenure_weeks = median(tenure),</span>
+<span id="L75"><a href="#L75">  75</a>     p75_tenure_weeks = quantile(tenure, .75),</span>
+<span id="L76"><a href="#L76">  76</a>     zero_prior_volume = sum(prior_contributions_per_week == 0),</span>
+<span id="L77"><a href="#L77">  77</a>     p25_volume = quantile(prior_contributions_per_week, .25),</span>
+<span id="L78"><a href="#L78">  78</a>     median_volume = median(prior_contributions_per_week),</span>
+<span id="L79"><a href="#L79">  79</a>     p75_volume = quantile(prior_contributions_per_week, .75),</span>
+<span id="L80"><a href="#L80">  80</a>     p95_volume = quantile(prior_contributions_per_week, .95),</span>
+<span id="L81"><a href="#L81">  81</a>     p25_active_days = quantile(prior_active_days_per_week, .25),</span>
+<span id="L82"><a href="#L82">  82</a>     median_active_days = median(prior_active_days_per_week),</span>
+<span id="L83"><a href="#L83">  83</a>     p75_active_days = quantile(prior_active_days_per_week, .75),</span>
+<span id="L84"><a href="#L84">  84</a>     p95_active_days = quantile(prior_active_days_per_week, .95)</span>
+<span id="L85"><a href="#L85">  85</a>   ), by = treated]</span>
+<span id="L86"><a href="#L86">  86</a>   prior_dir &lt;- file.path(root, &quot;text_analysis/outputs/reviewed/unmatched_prior_activity&quot;)</span>
+<span id="L87"><a href="#L87">  87</a>   dir.create(prior_dir, recursive = TRUE, showWarnings = FALSE)</span>
+<span id="L88"><a href="#L88">  88</a>   fwrite(prior_average, file.path(prior_dir, &quot;average_estimates.csv&quot;))</span>
+<span id="L89"><a href="#L89">  89</a>   fwrite(prior_weekly, file.path(prior_dir, &quot;weekly_estimates.csv&quot;))</span>
+<span id="L90"><a href="#L90">  90</a>   fwrite(prior_diagnostics, file.path(prior_dir, &quot;prior_activity_diagnostics.csv&quot;))</span>
+<span id="L91"><a href="#L91">  91</a>   print(prior_average)</span>
+<span id="L92"><a href="#L92">  92</a>   print(prior_diagnostics)</span>
+<span id="L93"><a href="#L93">  93</a> }</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> </span></pre>

@@ -1,0 +1,4 @@
+specification,treated_in,controls_in,treated_matched,controls_matched
+"Historical restriction, six predictors",16079,1671,1207,1207
+"Full corrected base, six predictors",16083,4690,1219,1219
+"Full corrected base, four predictors",16083,4690,3746,3746

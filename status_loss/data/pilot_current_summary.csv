@@ -1,0 +1,4 @@
+model,valid_comments,target,missing_comments,valid_batches,failed_batches,total_batches
+gemma3:12b,288,300,12,36,2,38
+mistral-nemo:12b,276,300,24,35,3,38
+qwen3:14b,276,300,24,35,3,38

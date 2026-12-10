@@ -1,0 +1,61 @@
+family,outcome,role,block,unit,group,period,mean,sd,n_comments,n_users
+VADER,Valence,Primary,,Valence points,control,pre,0.174534644503899,0.412231696696658,52701,8963
+VADER,Valence,Primary,,Valence points,treated,pre,0.200324022838136,0.416938670821998,287414,24906
+VADER,Valence,Primary,,Valence points,treated,post,0.185286464347714,0.412161061039907,233295,16940
+VADER,Valence,Primary,,Valence points,control,post,0.170471215525382,0.408954048858081,61422,5918
+VADER,Positive intensity,Decomposition,,Valence points,control,pre,0.0964372972049866,0.110759474264924,52701,8963
+VADER,Positive intensity,Decomposition,,Valence points,treated,pre,0.110617958763317,0.123632176590664,287414,24906
+VADER,Positive intensity,Decomposition,,Valence points,treated,post,0.10707459654086,0.122240916166725,233295,16940
+VADER,Positive intensity,Decomposition,,Valence points,control,post,0.0970132362996972,0.112410506689885,61422,5918
+VADER,Negative intensity,Decomposition,,Valence points,control,pre,0.0421849490522001,0.0699347101726829,52701,8963
+VADER,Negative intensity,Decomposition,,Valence points,treated,pre,0.0427060094497832,0.0721923132653622,287414,24906
+VADER,Negative intensity,Decomposition,,Valence points,treated,post,0.0432457403716325,0.0732181952190906,233295,16940
+VADER,Negative intensity,Decomposition,,Valence points,control,post,0.0428692813649832,0.070827706445019,61422,5918
+VADER,Neutral intensity,Decomposition,,Valence points,control,pre,0.861035691922355,0.124756700440538,52701,8963
+VADER,Neutral intensity,Decomposition,,Valence points,treated,pre,0.846459647059642,0.135122874710418,287414,24906
+VADER,Neutral intensity,Decomposition,,Valence points,treated,post,0.849397226687242,0.134733049006266,233295,16940
+VADER,Neutral intensity,Decomposition,,Valence points,control,post,0.85977353391293,0.12702963020882,61422,5918
+VADER,Emotionality,Decomposition,,Valence points,control,pre,0.138964308077646,0.124756700440538,52701,8963
+VADER,Emotionality,Decomposition,,Valence points,treated,pre,0.153540352940358,0.135122874710418,287414,24906
+VADER,Emotionality,Decomposition,,Valence points,treated,post,0.150602773312759,0.134733049006266,233295,16940
+VADER,Emotionality,Decomposition,,Valence points,control,post,0.14022646608707,0.12702963020882,61422,5918
+VADER,Positive prevalence,Primary,,Percentage points,control,pre,52.2001480047817,49.9520439545196,52701,8963
+VADER,Positive prevalence,Primary,,Percentage points,treated,pre,54.5919822973133,49.7887770837932,287414,24906
+VADER,Positive prevalence,Primary,,Percentage points,treated,post,52.9012623502433,49.9158627771461,233295,16940
+VADER,Positive prevalence,Primary,,Percentage points,control,post,51.6443619549998,49.973360227519,61422,5918
+VADER,Negative prevalence,Primary,,Percentage points,control,pre,21.6599305516024,41.1931142519143,52701,8963
+VADER,Negative prevalence,Primary,,Percentage points,treated,pre,20.2293555637512,40.1710635215127,287414,24906
+VADER,Negative prevalence,Primary,,Percentage points,treated,post,20.6596798045393,40.4864500409952,233295,16940
+VADER,Negative prevalence,Primary,,Percentage points,control,post,21.5346292859236,41.1065710150368,61422,5918
+GoEmotions,Admiration,Primary,A,SD units,control,pre,-1.0899979151855e-17,1,52701,8963
+GoEmotions,Admiration,Primary,A,SD units,treated,pre,0.0955926010131984,1.21731801452024,287414,24906
+GoEmotions,Admiration,Primary,A,SD units,treated,post,0.0810051997258754,1.19428114324568,233295,16940
+GoEmotions,Admiration,Primary,A,SD units,control,post,0.0163450857493454,1.04153146102857,61422,5918
+GoEmotions,Approval,Primary,A,SD units,control,pre,-8.47870732127365e-18,1,52701,8963
+GoEmotions,Approval,Primary,A,SD units,treated,pre,-0.0341748389623543,0.972212566329456,287414,24906
+GoEmotions,Approval,Primary,A,SD units,treated,post,-0.047101271666569,0.954644762142767,233295,16940
+GoEmotions,Approval,Primary,A,SD units,control,post,-0.026308962563113,0.960818993872527,61422,5918
+GoEmotions,Confusion,Primary,A,SD units,control,pre,2.96196715811559e-18,1,52701,8963
+GoEmotions,Confusion,Primary,A,SD units,treated,pre,0.0417238092952046,1.05030533991208,287414,24906
+GoEmotions,Confusion,Primary,A,SD units,treated,post,0.0467204298350314,1.04993135137295,233295,16940
+GoEmotions,Confusion,Primary,A,SD units,control,post,0.0207448484155977,1.01607344089257,61422,5918
+GoEmotions,Curiosity,Primary,A,SD units,control,pre,-3.25116478222857e-17,1,52701,8963
+GoEmotions,Curiosity,Primary,A,SD units,treated,pre,0.0320713298395667,1.01073824084185,287414,24906
+GoEmotions,Curiosity,Primary,A,SD units,treated,post,0.0442436381625145,1.02286557877019,233295,16940
+GoEmotions,Curiosity,Primary,A,SD units,control,post,0.0229723462006465,1.01531176233434,61422,5918
+GoEmotions,Disappointment,Primary,A,SD units,control,pre,2.99944857095503e-18,1,52701,8963
+GoEmotions,Disappointment,Primary,A,SD units,treated,pre,0.0598016712891883,1.17782273308563,287414,24906
+GoEmotions,Disappointment,Primary,A,SD units,treated,post,0.0543601158564608,1.17836034629122,233295,16940
+GoEmotions,Disappointment,Primary,A,SD units,control,post,-0.0152593497934759,0.943305211893527,61422,5918
+GoEmotions,Disapproval,Primary,A,SD units,control,pre,-4.07403763230131e-18,1,52701,8963
+GoEmotions,Disapproval,Primary,A,SD units,treated,pre,-0.0247766863631602,0.972393251089069,287414,24906
+GoEmotions,Disapproval,Primary,A,SD units,treated,post,-0.0172802629695246,0.981850190328567,233295,16940
+GoEmotions,Disapproval,Primary,A,SD units,control,post,0.00141417423560405,1.00547248999032,61422,5918
+GoEmotions,Gratitude,Primary,A,SD units,control,pre,3.58414328458442e-17,1,52701,8963
+GoEmotions,Gratitude,Primary,A,SD units,treated,pre,0.206058038960691,1.24914526200668,287414,24906
+GoEmotions,Gratitude,Primary,A,SD units,treated,post,0.125360261934055,1.16290064994055,233295,16940
+GoEmotions,Gratitude,Primary,A,SD units,control,post,-0.0319316027780301,0.956015070210139,61422,5918
+GoEmotions,Neutral,Primary,A,SD units,control,pre,-8.87084050496395e-17,1,52701,8963
+GoEmotions,Neutral,Primary,A,SD units,treated,pre,-0.206899494888045,1.03236600662979,287414,24906
+GoEmotions,Neutral,Primary,A,SD units,treated,post,-0.141192079867046,1.02341587279451,233295,16940
+GoEmotions,Neutral,Primary,A,SD units,control,post,0.0155368824040166,0.989908291911775,61422,5918

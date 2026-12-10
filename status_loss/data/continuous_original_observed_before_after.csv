@@ -1,0 +1,157 @@
+t_week,outcome,mean,active_users,phase
+-8,Answers,0.656492087331022,4854,Before policy
+-1,Answers,0.584695040525555,5534,Before policy
+26,Answers,0.5770443744036,3701,After policy
+-11,Answers,0.659901405735661,3844,Before policy
+-10,Answers,0.6583297405824,4561,Before policy
+-7,Answers,0.632412701748808,5028,Before policy
+-5,Answers,0.6290517623733,5102,Before policy
+-4,Answers,0.618591305925767,5318,Before policy
+-2,Answers,0.606710109292944,5477,Before policy
+8,Answers,0.577333483707429,4295,After policy
+9,Answers,0.584489381862217,4320,After policy
+16,Answers,0.563481476802269,3866,After policy
+23,Answers,0.584508359827682,3939,After policy
+24,Answers,0.592645597580359,3770,After policy
+1,Answers,0.588896182944546,5278,After policy
+-17,Answers,0.678082011075375,4010,Before policy
+4,Answers,0.58043388931729,4698,After policy
+12,Answers,0.559997308979859,4262,After policy
+-21,Answers,0.699095757844235,3549,Before policy
+7,Answers,0.569386845926014,4310,After policy
+10,Answers,0.57142588527069,4202,After policy
+3,Answers,0.570743727516119,4419,After policy
+11,Answers,0.560614245779096,4169,After policy
+13,Answers,0.566077454630116,4077,After policy
+-26,Answers,0.688555063438014,2952,Before policy
+-24,Answers,0.687950283370587,3157,Before policy
+-22,Answers,0.686203247621347,3366,Before policy
+-19,Answers,0.696155158025795,3967,Before policy
+-6,Answers,0.648551648684007,5055,Before policy
+5,Answers,0.558300625412355,4716,After policy
+14,Answers,0.562538292515061,4035,After policy
+15,Answers,0.574871056257384,4047,After policy
+19,Answers,0.578311699448171,3968,After policy
+-18,Answers,0.682051314555012,4063,Before policy
+21,Answers,0.574601037054854,3982,After policy
+20,Answers,0.562923986883011,3957,After policy
+-14,Answers,0.667077544285477,4174,Before policy
+-12,Answers,0.673128624680766,2896,Before policy
+-9,Answers,0.656874126561545,4732,Before policy
+6,Answers,0.572024969843519,4528,After policy
+-15,Answers,0.684184269524272,4114,Before policy
+17,Answers,0.575519802749467,4123,After policy
+18,Answers,0.577992772487661,4101,After policy
+-16,Answers,0.670185797481418,3949,Before policy
+-23,Answers,0.689464512249002,3293,Before policy
+2,Answers,0.580662751384825,4864,After policy
+-20,Answers,0.685895361801889,3671,Before policy
+-13,Answers,0.670513311490183,3749,Before policy
+-3,Answers,0.614510792141936,5315,Before policy
+-25,Answers,0.672645427093399,3058,Before policy
+25,Answers,0.570441969304572,3609,After policy
+22,Answers,0.58722754481698,3949,After policy
+-8,Accepted answers,0.26946986176675,4854,Before policy
+-1,Accepted answers,0.253284105802756,5534,Before policy
+26,Accepted answers,0.263078557656098,3701,After policy
+-11,Accepted answers,0.25830573952603,3844,Before policy
+-10,Accepted answers,0.267167271053161,4561,Before policy
+-7,Accepted answers,0.25501421889836,5028,Before policy
+-5,Accepted answers,0.269039939567462,5102,Before policy
+-4,Accepted answers,0.267890837100243,5318,Before policy
+-2,Accepted answers,0.256892622917167,5477,Before policy
+8,Accepted answers,0.247109478151517,4295,After policy
+9,Accepted answers,0.251258067819492,4320,After policy
+16,Accepted answers,0.248538356706734,3866,After policy
+23,Accepted answers,0.263826953483787,3939,After policy
+24,Accepted answers,0.27282386603275,3770,After policy
+1,Accepted answers,0.241481325944578,5278,After policy
+-17,Accepted answers,0.263499914586196,4010,Before policy
+4,Accepted answers,0.237984892954116,4698,After policy
+12,Accepted answers,0.250900679659292,4262,After policy
+-21,Accepted answers,0.271165399355848,3549,Before policy
+7,Accepted answers,0.24244655284112,4310,After policy
+10,Accepted answers,0.25313839677843,4202,After policy
+3,Accepted answers,0.234136809867511,4419,After policy
+11,Accepted answers,0.248114132910005,4169,After policy
+13,Accepted answers,0.250539091647807,4077,After policy
+-26,Accepted answers,0.255191595372227,2952,Before policy
+-24,Accepted answers,0.262239637275621,3157,Before policy
+-22,Accepted answers,0.270596908582809,3366,Before policy
+-19,Accepted answers,0.261197941857387,3967,Before policy
+-6,Accepted answers,0.267727540675089,5055,Before policy
+5,Accepted answers,0.240753712332669,4716,After policy
+14,Accepted answers,0.25164882749458,4035,After policy
+15,Accepted answers,0.254622509315706,4047,After policy
+19,Accepted answers,0.249349893098929,3968,After policy
+-18,Accepted answers,0.261289589673778,4063,Before policy
+21,Accepted answers,0.260234432292319,3982,After policy
+20,Accepted answers,0.254111396670033,3957,After policy
+-14,Accepted answers,0.260042801253726,4174,Before policy
+-12,Accepted answers,0.261692008939514,2896,Before policy
+-9,Accepted answers,0.276910700646282,4732,Before policy
+6,Accepted answers,0.244355806882229,4528,After policy
+-15,Accepted answers,0.253702364933792,4114,Before policy
+17,Accepted answers,0.255042840539729,4123,After policy
+18,Accepted answers,0.257719102818715,4101,After policy
+-16,Accepted answers,0.257994668726272,3949,Before policy
+-23,Accepted answers,0.262274237734589,3293,Before policy
+2,Accepted answers,0.238671850239141,4864,After policy
+-20,Accepted answers,0.26920797349394,3671,Before policy
+-13,Accepted answers,0.251335846979985,3749,Before policy
+-3,Accepted answers,0.254708776475294,5315,Before policy
+-25,Accepted answers,0.251027914774725,3058,Before policy
+25,Accepted answers,0.249218524987381,3609,After policy
+22,Accepted answers,0.261062360182496,3949,After policy
+-8,Comments,0.917873910778779,4854,Before policy
+-1,Comments,0.867043628761964,5534,Before policy
+26,Comments,0.891369574434813,3701,After policy
+-11,Comments,0.892181439983228,3844,Before policy
+-10,Comments,0.908029511820689,4561,Before policy
+-7,Comments,0.898809819132244,5028,Before policy
+-5,Comments,0.890835697970068,5102,Before policy
+-4,Comments,0.868970862702953,5318,Before policy
+-2,Comments,0.868263671260546,5477,Before policy
+8,Comments,0.841366459653915,4295,After policy
+9,Comments,0.844908541437985,4320,After policy
+16,Comments,0.853869322805533,3866,After policy
+23,Comments,0.890873612359531,3939,After policy
+24,Comments,0.866502233999366,3770,After policy
+1,Comments,0.85571990438393,5278,After policy
+-17,Comments,0.865780974657283,4010,Before policy
+4,Comments,0.841195498987506,4698,After policy
+12,Comments,0.860336022769592,4262,After policy
+-21,Comments,0.879472586268705,3549,Before policy
+7,Comments,0.844732934543716,4310,After policy
+10,Comments,0.847070277162545,4202,After policy
+3,Comments,0.817991546266189,4419,After policy
+11,Comments,0.827657106479136,4169,After policy
+13,Comments,0.840644140746576,4077,After policy
+-26,Comments,0.862568593518537,2952,Before policy
+-24,Comments,0.856039441628985,3157,Before policy
+-22,Comments,0.857161890030442,3366,Before policy
+-19,Comments,0.890855626047242,3967,Before policy
+-6,Comments,0.908732343590992,5055,Before policy
+5,Comments,0.831887872579895,4716,After policy
+14,Comments,0.849589308679212,4035,After policy
+15,Comments,0.867259566051548,4047,After policy
+19,Comments,0.892723249750447,3968,After policy
+-18,Comments,0.882653493164102,4063,Before policy
+21,Comments,0.852574014278156,3982,After policy
+20,Comments,0.872065703137911,3957,After policy
+-14,Comments,0.892550745547886,4174,Before policy
+-12,Comments,0.86111809571962,2896,Before policy
+-9,Comments,0.905915414424022,4732,Before policy
+6,Comments,0.837891300877056,4528,After policy
+-15,Comments,0.903261099061381,4114,Before policy
+17,Comments,0.871971789664672,4123,After policy
+18,Comments,0.863068162118533,4101,After policy
+-16,Comments,0.865465241634134,3949,Before policy
+-23,Comments,0.886242871227315,3293,Before policy
+2,Comments,0.829838572573812,4864,After policy
+-20,Comments,0.880125822367194,3671,Before policy
+-13,Comments,0.872691394727051,3749,Before policy
+-3,Comments,0.888494492404223,5315,Before policy
+-25,Comments,0.832489573595212,3058,Before policy
+25,Comments,0.866738493247155,3609,After policy
+22,Comments,0.879568186422279,3949,After policy

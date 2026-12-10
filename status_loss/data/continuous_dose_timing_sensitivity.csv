@@ -1,0 +1,25 @@
+alternative,definition,outcome,training_users,target_users,model,estimate
+announcement,recorded,answers,34450,15420,Smooth,0.0521784376835167
+announcement,recorded,answers,34450,15420,Linear with interactions,0.00076713050020335
+announcement,recorded,accepted_answers,34450,15420,Smooth,0.0184031649217661
+announcement,recorded,accepted_answers,34450,15420,Linear with interactions,0.00163972310460836
+announcement,recorded,comments,34450,15420,Smooth,-0.0101753698327144
+announcement,recorded,comments,34450,15420,Linear with interactions,-0.0574820362055518
+announcement,announcement,answers,34450,15420,Smooth,0.0498579139343677
+announcement,announcement,answers,34450,15420,Linear with interactions,0.00288121928499397
+announcement,announcement,accepted_answers,34450,15420,Smooth,0.0152869973186952
+announcement,announcement,accepted_answers,34450,15420,Linear with interactions,0.00218939296821712
+announcement,announcement,comments,34450,15420,Smooth,-0.0131113467879221
+announcement,announcement,comments,34450,15420,Linear with interactions,-0.0605742713763124
+legacy,recorded,answers,34436,14654,Smooth,0.0563358646533065
+legacy,recorded,answers,34436,14654,Linear with interactions,-0.00240818210272629
+legacy,recorded,accepted_answers,34436,14654,Smooth,0.0196773963508137
+legacy,recorded,accepted_answers,34436,14654,Linear with interactions,0.000651431582236957
+legacy,recorded,comments,34436,14654,Smooth,-0.0128029103797067
+legacy,recorded,comments,34436,14654,Linear with interactions,-0.0586967360194011
+legacy,legacy,answers,34436,14654,Smooth,0.0605592264848637
+legacy,legacy,answers,34436,14654,Linear with interactions,-0.00228624685502125
+legacy,legacy,accepted_answers,34436,14654,Smooth,0.0182494181410592
+legacy,legacy,accepted_answers,34436,14654,Linear with interactions,0.000549051738427169
+legacy,legacy,comments,34436,14654,Smooth,-0.00593130325316815
+legacy,legacy,comments,34436,14654,Linear with interactions,-0.059924189950465
