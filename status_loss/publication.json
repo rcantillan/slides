@@ -7,7 +7,7 @@
   "weeks_before": 26,
   "weeks_after": 26,
   "source_html_sha256": "10bae265b91a875e31db66324f62b0958dd2a4486529a46832fe9db773510862",
-  "published_html_sha256": "422bb666fd6c7f4c4034491272129680e0902718753b122ae886d09d25789cc1",
+  "published_html_sha256": "416c5f532102f132b27ed4000f81d10585765f94242ef4bae8f42fbb7248910a",
   "traceability": {
     "annotated_slides": 132,
     "method_slides": 24,
@@ -36,10 +36,9 @@
   },
   "files": {
     "consolidation_sources.json": "b60d1eba801081d5bd95265ed58f4d51d836685c81bea13c5d55b50558d3713b",
-    "slides.html": "422bb666fd6c7f4c4034491272129680e0902718753b122ae886d09d25789cc1",
+    "slides.html": "416c5f532102f132b27ed4000f81d10585765f94242ef4bae8f42fbb7248910a",
     "index.html": "084515e1fd0af0a168614cdebe3f22cb5574b5a494377a41de6c90c0a466f2af",
-    "guion_detallado_actual_es.html": "a785d4b1b75e87fffbf57988494ee18e18140c9823aeb17a3453bc11b4f5f967",
-    "README.md": "e26ea600dac34712be7c16e04a9ae76382cb53f3634c10c81a3d3d63c8e7dbaf",
+    "README.md": "b65aff42f7ab1f38895525a86189996349caf2593dcc90608f14a9eb846f7882",
     "results/index.html": "a2ee9b50773873aff99a095d9481304683ffeae133f3fe42e8810be322ddc680",
     "data/cem_prior_distribution_bins.csv": "f9c6f680f19e51a937e78afb6cdfc57992ddc04455c6d3a1a7aced838f59855c",
     "data/policy_revision_questions_descriptive.csv": "5ef8cae5f734568a18eb5771fb5ab5eb10f9b79737df28e04ff1c019ceed58fa",
