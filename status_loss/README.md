@@ -1,6 +1,6 @@
 # Status loss and participation
 
-[Open the presentation](slides.html#/portada) · [Guion en español](guion_detallado_actual_es.html) · [Figures](results/index.html)
+[Open the presentation](slides.html#/portada) · [Guion en español](guion_oral_actual_es.html) · [Figures](results/index.html)
 
 The current presentation has 200 slides and covers 26 weeks before and after the announcement. It includes the original panel comparison, matching by probability and by history ranges, the continuous loss analysis, and the text analysis.
 
