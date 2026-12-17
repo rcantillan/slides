@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-11-28T14:00:43.303069+00:00",
-  "slides": 132,
+  "updated_utc": "2026-12-17T11:45:52.559586+00:00",
+  "slides": 200,
   "current_figures": 41,
   "source_commit": "aa2e0e7d3077c1e124934ce6fd4d956cd4e4b006",
   "source": "Current workspace render",
   "weeks_before": 26,
   "weeks_after": 26,
-  "source_html_sha256": "10bae265b91a875e31db66324f62b0958dd2a4486529a46832fe9db773510862",
-  "published_html_sha256": "416c5f532102f132b27ed4000f81d10585765f94242ef4bae8f42fbb7248910a",
+  "source_html_sha256": "e3f1a61f0753d168dfabe97028fcc022a9042e8bab80354066e2202874e46f70",
+  "published_html_sha256": "8e262474d064cfdec59ef8e3c813cc532bbbb469831260bb7a4604941f80f21b",
   "traceability": {
     "annotated_slides": 132,
     "method_slides": 24,
@@ -36,7 +36,7 @@
   },
   "files": {
     "consolidation_sources.json": "b60d1eba801081d5bd95265ed58f4d51d836685c81bea13c5d55b50558d3713b",
-    "slides.html": "416c5f532102f132b27ed4000f81d10585765f94242ef4bae8f42fbb7248910a",
+    "slides.html": "8e262474d064cfdec59ef8e3c813cc532bbbb469831260bb7a4604941f80f21b",
     "index.html": "084515e1fd0af0a168614cdebe3f22cb5574b5a494377a41de6c90c0a466f2af",
     "README.md": "b65aff42f7ab1f38895525a86189996349caf2593dcc90608f14a9eb846f7882",
     "results/index.html": "a2ee9b50773873aff99a095d9481304683ffeae133f3fe42e8810be322ddc680",
@@ -189,5 +189,6 @@
     "results/figures/full26_shift_models_25.png": "5334fcff6086ba5eb25944f5e3c0085f1e036d5111527d5cd45b6584ce5774f4",
     "results/figures/policy_revision_cem_a_log.png": "0f92e06e009ecb3ad00e04c596b38729de3cc27afb0ce2764b2d3941d1a61910",
     "results/figures/lundberg_loss_directions.png": "d8de74ffa275c4c78e70b47e5e0b7dbef68526906c8d8d7ec642d17ae49204a7"
-  }
+  },
+  "changes_for_web": "Use the published code reference for the original panel model."
 }
